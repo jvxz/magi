@@ -86,6 +86,9 @@ importers:
       '@tiptap/vue-3':
         specifier: 3.34.0
         version: 3.34.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.34.0(@tiptap/pm@3.34.0))(@tiptap/pm@3.34.0)(vue@3.6.0-rc.15)
+      '@twemoji/api':
+        specifier: ^17.0.3
+        version: 17.0.3
       '@vite-pwa/nuxt':
         specifier: ^1.1.1
         version: 1.1.1(magicast@0.5.5)(supports-color@8.1.1)(vite@8.4.4)(workbox-build@7.4.0(supports-color@8.1.1))(workbox-window@7.4.1)
