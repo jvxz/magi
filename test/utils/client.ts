@@ -10,6 +10,7 @@ interface MockClientOptions {
 export function mockClient({ userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOptions = {}) {
   const baseClient = createClient({ baseUrl: generateFakeHomeserver() })
   const client = Object.assign(baseClient, {
+    getJoinedRooms: () => baseClient.store.getRooms().map(r => r.roomId),
     getRoom: (id: string) => baseClient.store.getRooms().find(r => r.roomId === id) ?? null,
     getRooms: () => baseClient.store.getRooms(),
     getSafeUserId: () => userId,
