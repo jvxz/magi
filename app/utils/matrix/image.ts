@@ -1,4 +1,7 @@
 import type { MatrixEvent, Room } from 'matrix-js-sdk'
+import type { StickerEventContent } from 'matrix-js-sdk/lib/types'
+
+import { EventType } from 'matrix-js-sdk'
 
 export interface ImagePack extends ImagePackMeta {
   id: string
@@ -40,4 +43,9 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
     images: images ?? {},
     roomId: event.getRoomId(),
   }
+}
+
+export function getStickerName(event: MatrixEvent) {
+  assert(event.getType() === EventType.Sticker, 'event type was not sticker when getting sticker name')
+  return event.getContent<StickerEventContent>().body
 }

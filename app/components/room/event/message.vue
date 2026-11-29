@@ -80,7 +80,7 @@ const shouldRender = computed(() => {
                 replyEvent?.isDecryptionFailure() || !replyEventBody || isReplyEventRedacted,
             }"
           >
-            <RoomEventMessageBody reply :event="replyEvent" />
+            <RoomEventMessageReplyBody :event="replyEvent" />
           </p>
         </template>
         <template v-else>
