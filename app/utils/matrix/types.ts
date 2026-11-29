@@ -83,7 +83,7 @@ export interface RoomSettings extends StateRoomSettings {
 
 export type ImagePackUsage = 'emoticon' | 'sticker'
 
-export interface ImagePackImage {
+export interface PackImage {
   url: string
   body?: string
   info?: ImageInfo
@@ -98,7 +98,7 @@ export interface ImagePackMeta {
 
 export interface ImagePackContent {
   pack?: ImagePackMeta
-  images: Record<string, ImagePackImage>
+  images: Record<string, PackImage>
 }
 
 export interface ImagePackRoomsContent {
