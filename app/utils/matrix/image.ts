@@ -8,7 +8,7 @@ export interface ImagePack extends ImagePackMeta {
   roomId: string | undefined
   creator: string | undefined
   createdAt: number
-  images: Record<string, ImagePackImage>
+  images: Record<string, PackImage>
 }
 
 export function getRoomImagePacks(room: Room) {
