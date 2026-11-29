@@ -5,15 +5,19 @@ import { EventType } from 'matrix-js-sdk'
 
 const cache = new WeakMap<object, MessageNode[]>()
 
+const MESSAGE_BODY_EVENT_TYPES: string[] = [EventType.RoomMessage, EventType.RoomMessageEncrypted]
+
+export function isMessageBodyEvent(event: Pick<MatrixEvent, 'getType'>) {
+  return MESSAGE_BODY_EVENT_TYPES.includes(event.getType())
+}
+
 export function useMessageBodyNodes(event: MaybeRefOrGetter<MatrixEvent>) {
   const eventRef = toRef(event)
 
   const messageNodes = computed<MessageNode[]>(() => {
     assert(
-      [EventType.RoomMessage, EventType.Sticker, EventType.RoomMessageEncrypted].includes(
-        eventRef.value.getType() as EventType,
-      ),
-      `invalid event type when formatting message body. was \`\${eventRef.value.getType()}\``,
+      isMessageBodyEvent(eventRef.value),
+      `invalid event type when formatting message body. was \`${eventRef.value.getType()}\``,
     )
 
     const content = eventRef.value.getContent<RoomMessageTextEventContent>()
