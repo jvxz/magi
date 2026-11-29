@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { MsgType } from 'matrix-js-sdk'
+import { MsgType, EventType } from 'matrix-js-sdk'
 
 import { injectRoomInstanceContext } from '../instance.vue'
 import { injectEventListItemContext } from './generic.vue'
@@ -23,13 +23,15 @@ const replyEventProfile = useUserProfile(replySenderId)
 
 const hasReactions = useRoomEventHasReactions(room, event)
 
+const isSticker = computed(() => event.value.getType() === EventType.Sticker)
+
 const shouldRender = computed(() => {
   const isValid = [MsgType.Text, MsgType.Image, MsgType.Notice, 'm.bad.encrypted'].includes(
     messageType.value as MsgType,
   )
   const isEdit = isEditEvent(event.value)
 
-  return (isValid || eventState.value === 'decrypting') && !isEdit
+  return (isValid || isSticker.value || eventState.value === 'decrypting') && !isEdit
 })
 </script>
 
@@ -121,8 +123,9 @@ const shouldRender = computed(() => {
               <RoomEventMessageTimestamp :datetime="event.getTs()" />
             </template>
 
-            <RoomEventMessageImage v-if="messageType === MsgType.Image" />
-            <RoomEventMessageText />
+            <RoomEventMessageSticker v-if="isSticker" />
+            <RoomEventMessageImage v-else-if="messageType === MsgType.Image" />
+            <RoomEventMessageText v-if="!isSticker" />
           </RoomEventMessageContent>
 
           <RoomEventMessageReactions v-if="hasReactions" />

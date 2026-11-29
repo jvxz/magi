@@ -46,6 +46,8 @@ const type = computed(() => props.event.getType())
 <template>
   <RoomEventDateSeparator v-if="dateDiffed" />
 
-  <RoomEventMessage v-if="type === EventType.RoomMessage || type === EventType.RoomMessageEncrypted" />
+  <RoomEventMessage
+    v-if="type === EventType.RoomMessage || type === EventType.RoomMessageEncrypted || type === EventType.Sticker"
+  />
   <RoomEventMember v-else-if="type === EventType.RoomMember" />
 </template>
