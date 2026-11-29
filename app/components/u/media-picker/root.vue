@@ -2,23 +2,13 @@
 import type { EventHookOn, EventHookTrigger } from '@vueuse/core'
 import type { PrimitiveProps } from 'reka-ui'
 
-import { useForwardPropsEmits } from 'reka-ui'
-
 type Dir = 'up' | 'down' | 'left' | 'right'
 
 export interface InputMoveEvent {
   dir: Dir
 }
 
-export function getEmojiNodeAttrs(emoji: Emoji): EmojiNodeAttrs {
-  if (emoji.type === 'unicode') {
-    return { hexcode: emoji.hexcode, label: emoji.label, unicode: emoji.unicode }
-  }
-
-  return { label: emoji.body ?? null, shortcode: emoji.shortcode, url: emoji.url }
-}
-
-export interface EmojiPickerContext {
+export interface MediaPickerContext {
   activeEmoji: Ref<Emoji | undefined>
   searchQuery: Ref<string>
   isInputFocused: Ref<boolean>
@@ -34,10 +24,11 @@ export interface EmojiPickerContext {
   roomEmoji: ReturnType<typeof useRoomEmoji>
 }
 
-export const [injectEmojiPickerContext, provideEmojiPickerContext] =
-  createContext<EmojiPickerContext>('EmojiPickerRoot')
+export const [injectMediaPickerContext, provideMediaPickerContext] =
+  createContext<MediaPickerContext>('UMediaPickerRoot')
 
-export interface EmojiPickerRootProps extends PrimitiveProps {
+export interface UMediaPickerRootProps extends PrimitiveProps {
+  class?: HTMLAttributes['class']
   padding?: number
   userEmojis?: boolean
   userRoomPacks?: boolean
@@ -45,18 +36,18 @@ export interface EmojiPickerRootProps extends PrimitiveProps {
   spaceIds?: string[]
 }
 
-export interface EmojiPickerRootEmits {
+export interface UMediaPickerRootEmits {
   pick: [emoji: Emoji]
 }
 </script>
 
 <script lang="ts" setup>
-const props = withDefaults(defineProps<EmojiPickerRootProps>(), {
+const props = withDefaults(defineProps<UMediaPickerRootProps>(), {
   padding: 0.625,
   userEmojis: true,
   userRoomPacks: true,
 })
-const emits = defineEmits<EmojiPickerRootEmits>()
+const emits = defineEmits<UMediaPickerRootEmits>()
 
 const inputMoveHook = createEventHook<InputMoveEvent>()
 
@@ -69,16 +60,12 @@ const isInputFocused = shallowRef(false)
 
 const roomEmoji = useRoomEmoji(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
 
-const onPick = (emoji: Emoji) => {
-  emits('pick', emoji)
-}
-
-provideEmojiPickerContext({
+provideMediaPickerContext({
   activeEmoji,
   gridId,
   isInputFocused,
   onInputMove: inputMoveHook.on,
-  onPick,
+  onPick: emoji => emits('pick', emoji),
   roomEmoji,
   roomIds: toRef(() => props.roomIds ?? []),
   scopeId,
@@ -88,17 +75,19 @@ provideEmojiPickerContext({
   userEmojis: toRef(props, 'userEmojis'),
   userRoomPacks: toRef(props, 'userRoomPacks'),
 })
-
-const forwarded = useForwardPropsEmits(props, emits)
 </script>
 
 <template>
   <Primitive
-    v-bind="forwarded"
-    :style="{
-      '--emoji-picker-padding': `${padding}rem`,
-    }"
+    :as="props.as"
+    :as-child="props.asChild"
+    :class="cn(popoverContentBase(), 'p-0 flex h-96 w-102', props.class)"
+    :style="{ '--media-picker-padding': `${props.padding}rem` }"
+    data-slot="media-picker-root"
   >
-    <slot />
+    <div class="shrink-0 bg-black h-full w-12">test</div>
+    <div class="gap-[calc(var(--media-picker-padding)*1.25)] flex-col flex w-full">
+      <slot />
+    </div>
   </Primitive>
 </template>
