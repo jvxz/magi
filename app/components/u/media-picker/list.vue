@@ -2,7 +2,7 @@
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
 import { useFilter } from 'reka-ui'
 
-import { injectEmojiPickerContext } from './root.vue'
+import { injectMediaPickerContext } from './root.vue'
 
 const COLUMN_COUNT = 9
 const HEADER_SIZE = 24
@@ -12,7 +12,7 @@ const { categories, isLoading } = useEmojibase()
 const { unicodeByGroup } = useEmoji()
 const { getTwemojiUrl } = useTwemoji()
 const { activeEmoji, gridId, isInputFocused, onInputMove, onPick, scopeId, searchQuery, ...ctx } =
-  injectEmojiPickerContext()
+  injectMediaPickerContext()
 
 const scrollEl = useTemplateRef('scrollEl')
 
@@ -285,7 +285,7 @@ watchDebounced(
 
 <template>
   <div
-    class="pl-[calc(var(--emoji-picker-padding)*0.5)] rounded shrink size-full relative overflow-hidden"
+    class="pl-[calc(var(--media-picker-padding)*0.5)] rounded shrink size-full relative overflow-hidden"
     :style="{
       '--active-color': `color-mix(in srgb, var(--selected) ${isInputFocused ? '80%' : '100%'}, transparent)`,
     }"

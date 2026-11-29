@@ -10,8 +10,6 @@ import { Fragment, Slice } from '@tiptap/pm/model'
 import { toRef } from '@vueuse/core'
 import { useFilter } from 'reka-ui'
 
-import { getEmojiNodeAttrs } from '~/components/emoji-picker/root.vue'
-
 type SuggestionItem = { id: string; label: string } & (
   | {
       user: RoomMember

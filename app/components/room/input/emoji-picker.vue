@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { getEmojiNodeAttrs } from '~/components/emoji-picker/root.vue'
-
 import { injectRoomInstanceContext } from '../instance.vue'
 
 const { inputEditor, room, space } = injectRoomInstanceContext()
@@ -27,10 +25,10 @@ function onPick(emoji: Emoji) {
 
     <PopoverContent as-child>
       <KeepAlive>
-        <UEmojiPickerRoot :room-ids="[room.roomId]" :space-ids="space ? [space.roomId] : []" @pick="onPick">
-          <UEmojiPickerSearch />
-          <UEmojiPickerList />
-        </UEmojiPickerRoot>
+        <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="space ? [space.roomId] : []" @pick="onPick">
+          <UMediaPickerSearch />
+          <UMediaPickerList />
+        </UMediaPickerRoot>
       </KeepAlive>
     </PopoverContent>
   </PopoverRoot>

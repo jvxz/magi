@@ -1,6 +1,6 @@
 <template>
-  <UEmojiPickerRoot>
-    <UEmojiPickerSearch />
-    <UEmojiPickerList />
-  </UEmojiPickerRoot>
+  <UMediaPickerRoot>
+    <UMediaPickerSearch />
+    <UMediaPickerList />
+  </UMediaPickerRoot>
 </template>
