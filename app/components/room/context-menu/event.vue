@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { ContextMenuSubContent } from '#components'
-
 const props = defineProps<ContextMenuRegions['event']>()
 
 const { openDialog } = useGlobalDialog()
@@ -67,12 +65,14 @@ const { messageNodes } = useMessageBodyNodes(props.event)
     <UContextMenuSub>
       <UContextMenuSubTrigger> Add reaction </UContextMenuSubTrigger>
 
-      <UMediaPickerRoot :as="ContextMenuSubContent" :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
-        <UMediaPickerSearch />
-        <ContextMenuItem as-child>
-          <UMediaPickerList />
-        </ContextMenuItem>
-      </UMediaPickerRoot>
+      <ContextMenuSubContent as-child>
+        <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
+          <UMediaPickerSearch />
+          <ContextMenuItem as-child>
+            <UMediaPickerList />
+          </ContextMenuItem>
+        </UMediaPickerRoot>
+      </ContextMenuSubContent>
     </UContextMenuSub>
     <UContextMenuItem
       :disabled="!reactions || !reactions.size"
