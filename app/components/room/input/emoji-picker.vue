@@ -23,13 +23,15 @@ function onPick(emoji: Emoji) {
       </UButton>
     </PopoverTrigger>
 
-    <PopoverContent as-child>
-      <KeepAlive>
-        <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="space ? [space.roomId] : []" @pick="onPick">
-          <UMediaPickerSearch />
-          <UMediaPickerList />
-        </UMediaPickerRoot>
-      </KeepAlive>
-    </PopoverContent>
+    <PopoverPortal>
+      <PopoverContent as-child>
+        <KeepAlive>
+          <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="space ? [space.roomId] : []" @pick="onPick">
+            <UMediaPickerSearch />
+            <UMediaPickerList />
+          </UMediaPickerRoot>
+        </KeepAlive>
+      </PopoverContent>
+    </PopoverPortal>
   </PopoverRoot>
 </template>
