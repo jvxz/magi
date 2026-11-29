@@ -77,6 +77,14 @@ export function isEmoji(input: string): boolean {
   return REGEX__EMOJI_STRICT.test(input)
 }
 
+export function getEmojiNodeAttrs(emoji: Emoji): EmojiNodeAttrs {
+  if (emoji.type === 'unicode') {
+    return { hexcode: emoji.hexcode, label: emoji.label, unicode: emoji.unicode }
+  }
+
+  return { label: emoji.body ?? null, shortcode: emoji.shortcode, url: emoji.url }
+}
+
 export function resolveEmojiReadableName(emoji: Emoji) {
   if (emoji.type === 'custom') return emoji.label
   return getShortcodesFromUnicode(emoji.unicode)[0]

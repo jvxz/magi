@@ -67,12 +67,12 @@ const { messageNodes } = useMessageBodyNodes(props.event)
     <UContextMenuSub>
       <UContextMenuSubTrigger> Add reaction </UContextMenuSubTrigger>
 
-      <UEmojiPickerRoot :as="ContextMenuSubContent" :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
-        <UEmojiPickerSearch />
+      <UMediaPickerRoot :as="ContextMenuSubContent" :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
+        <UMediaPickerSearch />
         <ContextMenuItem as-child>
-          <UEmojiPickerList />
+          <UMediaPickerList />
         </ContextMenuItem>
-      </UEmojiPickerRoot>
+      </UMediaPickerRoot>
     </UContextMenuSub>
     <UContextMenuItem
       :disabled="!reactions || !reactions.size"
