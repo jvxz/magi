@@ -23,8 +23,6 @@ const shared = computed(() => ({
   'data-slot': 'emoji',
 }))
 
-const { getTwemojiUrl } = useTwemoji()
-
 const imageUrl = useResolveImageUrl(() => ('url' in props ? props.url : undefined), {
   resizeMethod: 'scale',
   size: 'small',
