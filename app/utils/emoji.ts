@@ -43,7 +43,7 @@ export function fromCompactEmoji(emoji: CompactEmoji): Extract<Emoji, { type: 'u
   }
 }
 
-export function fromPackImage(packId: string, shortcode: string, packImage: PackImage): Emoji {
+export function getEmojiFromPackImage(packId: string, shortcode: string, packImage: PackImage): Emoji {
   return {
     key: `${packId}/${shortcode}`,
     label: shortcode,
@@ -55,8 +55,8 @@ export function fromPackImage(packId: string, shortcode: string, packImage: Pack
   }
 }
 
-export function fromImagePack(pack: ImagePack): Emoji[] {
-  return objectEntries(pack.images).map(([shortcode, image]) => fromPackImage(pack.id, shortcode, image))
+export function getEmojiFromImagePack(pack: ImagePack): Emoji[] {
+  return objectEntries(pack.images).map(([shortcode, image]) => getEmojiFromPackImage(pack.id, shortcode, image))
 }
 
 export function emojiListToMap(emojis: Emoji[]) {
