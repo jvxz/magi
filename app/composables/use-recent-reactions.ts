@@ -42,7 +42,7 @@ export const useRecentReactions = createGlobalState(() => {
 
 export function useRoomRecentReactions(roomIds: MaybeRefOrGetter<string[]>) {
   const { sortedRecentReactions } = useRecentReactions()
-  const { getEmojiById } = useRoomEmoji(roomIds)
+  const { getEmojiById } = useRoomPackImage(roomIds)
 
   return computed(() => sortedRecentReactions.value.map(r => getEmojiById(r.key)).filter(isDefined) as Emoji[])
 }
