@@ -53,7 +53,7 @@ export function useRoomInput(roomInput: MaybeRefOrGetter<Room>, spaceInput?: May
     return new Map(roomSpace.children_state.filter(c => c.content.via?.length).map(c => [c.state_key, c.content.via]))
   })
 
-  const { allEmojis, getEmojisByShortcode } = useRoomEmoji(() =>
+  const { allEmojis, getEmojisByShortcode } = useRoomPackImage(() =>
     space.value ? [room.value.roomId, space.value.roomId] : [room.value.roomId],
   )
 
