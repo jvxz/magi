@@ -322,7 +322,7 @@ watchEffect(() => {
             :style="{ zIndex: v.index }"
           >
             <p class="text-xs text-muted-foreground font-medium ps-1.5">
-              {{ upperFirst((flatList[v.index] as FlatHeader).label) }}
+              {{ (flatList[v.index] as FlatHeader).label }}
             </p>
           </div>
 
