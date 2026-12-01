@@ -1,0 +1,95 @@
+<script lang="ts" setup>
+import type { UMediaPickerGridSection } from './grid.vue'
+
+import { injectMediaPickerContext } from './root.vue'
+
+const { categories, isLoading, groupedEmojis } = useEmojibase()
+const { unicodeByGroup } = useEmoji()
+const ctx = injectMediaPickerContext()
+
+const { client } = useMatrixClient()
+const reducedMotion = usePreferredReducedMotion()
+
+const customSections = computed(() => {
+  const opts: ResolveImageUrlOpts = {
+    allowDirectLinks: true,
+    animated: reducedMotion.value !== 'reduce',
+    baseUrl: client.value.getHomeserverUrl(),
+    resizeMethod: 'scale',
+    size: 'small',
+  }
+
+  const srcs = new Map<string, string | undefined>()
+  const sections: UMediaPickerGridSection<Emoji>[] = []
+
+  const contextRoomIds = new Set([...ctx.roomIds.value, ...ctx.spaceIds.value])
+  for (const pack of ctx.roomEmoji.packs.value) {
+    const isEnabled = pack.roomId
+      ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
+      : toValue(ctx.userEmojis)
+    if (!isEnabled) continue
+
+    const emojis = getEmojiFromImagePack(pack)
+    for (const emoji of emojis) {
+      if (emoji.type === 'custom') srcs.set(emoji.key, resolveImageUrl(emoji.url, opts))
+    }
+
+    const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
+    sections.push({
+      avatarUrl: resolveImageUrl(pack.avatar_url, opts),
+      items: emojis,
+      key: `pack-${pack.id}`,
+      label: pack.display_name ?? fallbackLabel ?? pack.id,
+    })
+  }
+
+  return { sections, srcs }
+})
+
+const sections = computed(() => [
+  // customs first
+  ...customSections.value.sections,
+  // then emojibase
+  ...objectEntries(categories.value).map(
+    ([key, category]) =>
+      ({
+        avatarUrl: getTwemojiUrl({
+          unicode: groupedEmojis.value[key]![0]!.unicode,
+        }),
+        items: unicodeByGroup.value[key] ?? [],
+        key: category.key,
+        label: category.label,
+      }) satisfies UMediaPickerGridSection<Emoji>,
+  ),
+])
+</script>
+
+<template>
+  <UMediaPickerGrid
+    :sections
+    :columns="9"
+    :cell-size="32"
+    label="Emoji"
+    :loading="isLoading"
+    :item-title="resolveEmojiReadableName"
+  >
+    <template #cell="{ item: emoji }">
+      <img
+        v-if="emoji.type === 'unicode'"
+        :src="getTwemojiUrl(emoji.unicode)"
+        :alt="emoji.unicode"
+        class="size-4.5"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        v-else
+        :src="customSections.srcs.get(emoji.key)"
+        :alt="emoji.shortcode"
+        class="size-4.5 object-contain"
+        decoding="async"
+        draggable="false"
+      />
+    </template>
+  </UMediaPickerGrid>
+</template>

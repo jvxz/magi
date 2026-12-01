@@ -2,26 +2,44 @@
 import type { EventHookOn, EventHookTrigger } from '@vueuse/core'
 import type { PrimitiveProps } from 'reka-ui'
 
+import type { UMediaPickerGridSection } from './grid.vue'
+
 type Dir = 'up' | 'down' | 'left' | 'right'
 
 export interface InputMoveEvent {
   dir: Dir
 }
 
+export type MediaPickerItem = Emoji
+
+export interface MediaPickerActiveSection {
+  label: string
+  key: string
+  avatarUrl?: string
+}
+
+export function getMediaPickerItemId(scopeId: string, item: MediaPickerItem) {
+  return `${scopeId}-${item.key}`
+}
+
 export interface MediaPickerContext {
-  activeEmoji: Ref<Emoji | undefined>
+  activeItem: Ref<MediaPickerItem | undefined>
+  activeSection: ShallowRef<MediaPickerActiveSection | undefined>
+  setActiveSection: Ref<(section: MediaPickerActiveSection, scroll: boolean) => void>
+  currentSections: Ref<UMediaPickerGridSection<any>[]>
   searchQuery: Ref<string>
+  sectionList: Ref<boolean>
   isInputFocused: Ref<boolean>
   scopeId: string
   gridId: string
   onInputMove: EventHookOn<InputMoveEvent>
   triggerInputMove: EventHookTrigger<InputMoveEvent>
-  onPick?: (emoji: Emoji) => void
+  onPick?: (item: MediaPickerItem) => void
   userEmojis: Ref<boolean>
   userRoomPacks: Ref<boolean>
   roomIds: Ref<string[]>
   spaceIds: Ref<string[]>
-  roomEmoji: ReturnType<typeof useRoomEmoji>
+  roomEmoji: ReturnType<typeof useRoomPackImage>
 }
 
 export const [injectMediaPickerContext, provideMediaPickerContext] =
@@ -34,16 +52,18 @@ export interface UMediaPickerRootProps extends PrimitiveProps {
   userRoomPacks?: boolean
   roomIds?: string[]
   spaceIds?: string[]
+  sectionList?: boolean
 }
 
 export interface UMediaPickerRootEmits {
-  pick: [emoji: Emoji]
+  pick: [item: MediaPickerItem]
 }
 </script>
 
 <script lang="ts" setup>
 const props = withDefaults(defineProps<UMediaPickerRootProps>(), {
   padding: 0.625,
+  sectionList: true,
   userEmojis: true,
   userRoomPacks: true,
 })
@@ -51,25 +71,36 @@ const emits = defineEmits<UMediaPickerRootEmits>()
 
 const inputMoveHook = createEventHook<InputMoveEvent>()
 
-const activeEmoji = shallowRef<Emoji>()
+const activeItem = shallowRef<MediaPickerItem>()
+const activeSection = shallowRef<UMediaPickerGridSection<any>>()
+const currentSections = shallowRef<UMediaPickerGridSection<any>[]>([])
+const setActiveSection = shallowRef<(section: MediaPickerActiveSection, scroll: boolean) => void>(() => {})
 const searchQuery = shallowRef('')
 const scopeId = useId()
 const gridId = `${scopeId}-grid`
 
 const isInputFocused = shallowRef(false)
 
-const roomEmoji = useRoomEmoji(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
+const roomEmoji = useRoomPackImage(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
+
+watch(searchQuery, q => {
+  if (q) activeSection.value = undefined
+})
 
 provideMediaPickerContext({
-  activeEmoji,
+  activeItem,
+  activeSection,
+  currentSections,
   gridId,
   isInputFocused,
   onInputMove: inputMoveHook.on,
-  onPick: emoji => emits('pick', emoji),
+  onPick: item => emits('pick', item),
   roomEmoji,
   roomIds: toRef(() => props.roomIds ?? []),
   scopeId,
   searchQuery,
+  sectionList: toRef(props, 'sectionList'),
+  setActiveSection,
   spaceIds: toRef(() => props.spaceIds ?? []),
   triggerInputMove: inputMoveHook.trigger,
   userEmojis: toRef(props, 'userEmojis'),
@@ -85,7 +116,8 @@ provideMediaPickerContext({
     :style="{ '--media-picker-padding': `${props.padding}rem` }"
     data-slot="media-picker-root"
   >
-    <div class="shrink-0 bg-black h-full w-12">test</div>
+    <UMediaPickerSectionList v-if="sectionList" />
+
     <div class="gap-[calc(var(--media-picker-padding)*1.25)] flex-col flex w-full">
       <slot />
     </div>

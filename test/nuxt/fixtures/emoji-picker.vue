@@ -1,6 +1,6 @@
 <template>
   <UMediaPickerRoot>
     <UMediaPickerSearch />
-    <UMediaPickerList />
+    <UMediaPickerEmojiList />
   </UMediaPickerRoot>
 </template>

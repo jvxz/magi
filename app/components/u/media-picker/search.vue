@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { injectMediaPickerContext } from './root.vue'
+import { getMediaPickerItemId, injectMediaPickerContext } from './root.vue'
 
 export interface UMediaPickerSearchProps {
   class?: HTMLAttributes['class']
@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<UMediaPickerSearchProps>(), { variant: 'top' })
 
-const { activeEmoji, gridId, isInputFocused, onPick, scopeId, searchQuery, triggerInputMove } =
+const { activeItem, gridId, isInputFocused, onPick, scopeId, searchQuery, triggerInputMove, sectionList } =
   injectMediaPickerContext()
 
 const inputEl = useTemplateRef('inputEl')
@@ -29,17 +29,25 @@ function onKeydown(e: KeyboardEvent) {
     e.preventDefault()
     triggerInputMove({ dir: 'down' })
   } else if (e.key === 'Enter' && onPick) {
-    if (activeEmoji.value) {
+    if (activeItem.value) {
       e.preventDefault()
       e.stopPropagation()
-      onPick(activeEmoji.value)
+      onPick(activeItem.value)
     }
   }
 }
 </script>
 
 <template>
-  <div :class="cn('px-(--media-picker-padding) pt-(--media-picker-padding)', props.ui?.wrapper)">
+  <div
+    :class="
+      cn(
+        'pr-(--media-picker-padding) pt-(--media-picker-padding)',
+        !sectionList && 'pl-[var(--media-picker-padding)]',
+        props.ui?.wrapper,
+      )
+    "
+  >
     <input
       ref="inputEl"
       v-bind="$attrs"
@@ -51,7 +59,7 @@ function onKeydown(e: KeyboardEvent) {
       aria-expanded="true"
       aria-autocomplete="list"
       aria-label="Search emoji"
-      :aria-activedescendant="activeEmoji ? getEmojiKey(scopeId, activeEmoji) : undefined"
+      :aria-activedescendant="activeItem ? getMediaPickerItemId(scopeId, activeItem) : undefined"
       data-slot="media-picker-search"
       :class="cn(inputStyles({ variant }), props.class, props.ui?.input)"
       @keydown="onKeydown"

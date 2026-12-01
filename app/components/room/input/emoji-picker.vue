@@ -28,7 +28,7 @@ function onPick(emoji: Emoji) {
         <KeepAlive>
           <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="space ? [space.roomId] : []" @pick="onPick">
             <UMediaPickerSearch />
-            <UMediaPickerList />
+            <UMediaPickerEmojiList />
           </UMediaPickerRoot>
         </KeepAlive>
       </PopoverContent>
