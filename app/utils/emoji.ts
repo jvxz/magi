@@ -1,5 +1,7 @@
+import type { ParseCallback, TwemojiOptions } from '@twemoji/api'
 import type { CompactEmoji } from 'emojibase'
 
+import twemoji from '@twemoji/api'
 import { fromUnicodeToHexcode, fromHexcodeToCodepoint, fromCodepointToUnicode } from 'emojibase'
 import shortcodes from 'emojibase-data/en/shortcodes/joypixels.json'
 
@@ -63,6 +65,34 @@ export function emojiListToMap(emojis: Emoji[]) {
     map.set(emoji.key, emoji)
   }
   return map
+}
+
+export type TwemojiFn<T> = (
+  input:
+    | string
+    | {
+        unicode: string
+        hexcode?: never
+      }
+    | {
+        hexcode: string
+        unicode?: never
+      },
+  options?: TwemojiOptions | ParseCallback,
+) => T
+
+export const getTwemojiUrl: TwemojiFn<string | undefined> = (input, options = { ext: '.png', folder: '72x72' }) => {
+  let unicode: string | undefined
+
+  if (isString(input)) {
+    if (isEmojiHexcode(input)) unicode = getUnicodeFromHexcode(input)
+    else if (isEmojiCodepoint(input))
+      unicode = twemoji.convert.fromCodePoint(input.replace(REGEX__EMOJI_HEXCODE_UPLUS, ''))
+    else if (isEmoji(input)) unicode = input
+  } else if (input.hexcode) unicode = getUnicodeFromHexcode(input.hexcode)
+  else if (input.unicode) unicode = input.unicode
+
+  return unicode ? twemoji.parse(unicode, options).match(REGEX__SRC_URL)?.[1] : undefined
 }
 
 export function isEmojiHexcode(input: string): boolean {
