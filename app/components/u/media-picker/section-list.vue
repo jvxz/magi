@@ -20,16 +20,31 @@ const sectionListValue = computed({
     if (section) setActiveSection.value(section, true)
   },
 })
+
+const container = useTemplateRef<HTMLElement>('container')
+watch(activeSection, section => {
+  if (!section) return
+
+  const sectionEl = unrefElement(container)?.querySelector(`[data-key="${section.key}"]`)
+  if (sectionEl) sectionEl.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+})
 </script>
 
 <template>
   <UToggleGroupRoot
     v-model:model-value="sectionListValue"
-    :class="cn('shrink-0 border-r h-full w-12 flex flex-col gap-1 items-center py-2 rounded-none', props.class)"
+    ref="container"
+    :class="
+      cn(
+        'shrink-0 border-r w-12 h-full flex items-center gap-1 flex-col py-2 rounded-none overflow-y-auto scrollbar-none',
+        props.class,
+      )
+    "
     data-slot="media-picker-section-list"
   >
     <UToggleGroupItem
       v-for="section of currentSections"
+      :data-key="section.key"
       :value="section.key"
       size="icon"
       variant="ghost"
