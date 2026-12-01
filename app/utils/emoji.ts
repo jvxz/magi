@@ -25,11 +25,7 @@ export function getShortcodesFromUnicode(unicode: string) {
   return toArray(maybeArr)
 }
 
-export function getEmojiKey(scopeId: string, emoji: Emoji) {
-  return `${scopeId}-${emoji.key}`
-}
-
-export function fromCompactEmoji(emoji: CompactEmoji): Extract<Emoji, { type: 'unicode' }> {
+export function getEmojiFromCompactEmoji(emoji: CompactEmoji): Extract<Emoji, { type: 'unicode' }> {
   return {
     // resolve unknown groups to symbols category (8)
     group: emoji.group ?? 8,

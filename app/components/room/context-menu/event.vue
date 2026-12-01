@@ -69,7 +69,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
         <UMediaPickerRoot :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
           <UMediaPickerSearch />
           <ContextMenuItem as-child>
-            <UMediaPickerList />
+            <UMediaPickerEmojiList />
           </ContextMenuItem>
         </UMediaPickerRoot>
       </ContextMenuSubContent>
