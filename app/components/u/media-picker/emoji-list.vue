@@ -58,7 +58,7 @@ const sections = computed(() => [
         }),
         items: unicodeByGroup.value[key] ?? [],
         key: category.key,
-        label: category.label,
+        label: upperFirst(category.label),
       }) satisfies UMediaPickerGridSection<Emoji>,
   ),
 ])
