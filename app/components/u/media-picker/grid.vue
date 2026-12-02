@@ -124,6 +124,8 @@ const flatItems = computed(() => {
   return items
 })
 
+const getCellId = (idx: number) => getMediaPickerItemId(scopeId, String(idx))
+
 const activeIdx = ref(0)
 watch(activeIdx, idx => {
   const item = flatItems.value[idx]
@@ -140,7 +142,6 @@ watch(activeIdx, idx => {
 })
 
 const cellIdx = (rowIdx: number, i: number) => (flatList.value[rowIdx] as FlatCells).start + i
-const getCellId = (idx: number) => getMediaPickerItemId(scopeId, String(idx))
 
 function move(key: string) {
   const idx = activeIdx.value
