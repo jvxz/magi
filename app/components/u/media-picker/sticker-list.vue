@@ -46,7 +46,14 @@ const sections = computed(() => {
 </script>
 
 <template>
-  <UMediaPickerGrid :sections :columns="4" :cell-size="84" label="Sticker" :item-title="s => s.name" :to-pick-item="sticker => ({ type: 'sticker', sticker })">
+  <UMediaPickerGrid
+    :sections
+    :columns="4"
+    :cell-size="84"
+    label="Sticker"
+    :item-title="s => s.name"
+    :to-pick-item="sticker => ({ type: 'sticker', sticker })"
+  >
     <template #cell="{ item: sticker }">
       <img :src="sticker.url" :alt="sticker.name" class="size-16" decoding="async" draggable="false" />
     </template>

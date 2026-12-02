@@ -32,8 +32,8 @@ watch(activeSection, section => {
 
 <template>
   <UToggleGroupRoot
-    v-model:model-value="sectionListValue"
     ref="container"
+    v-model:model-value="sectionListValue"
     :class="
       cn(
         'shrink-0 border-r w-12 h-full flex items-center gap-1 flex-col py-2 rounded-none overflow-y-auto scrollbar-none',
@@ -44,11 +44,11 @@ watch(activeSection, section => {
   >
     <UToggleGroupItem
       v-for="section of currentSections"
+      :key="section.key"
       :data-key="section.key"
       :value="section.key"
       size="icon"
       variant="ghost"
-      :key="section.key"
       class="flex items-center justify-center"
     >
       <Img :src="section.avatarUrl" :alt="section.label" class="size-4" />
