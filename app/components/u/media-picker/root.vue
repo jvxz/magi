@@ -23,16 +23,13 @@ export interface MediaPickerGridItem {
   terms: string
 }
 
-export function getMediaPickerItemKey(item: MediaPickerItem) {
-  return item.type === 'emoji' ? item.emoji.key : item.sticker.key
-}
-
 export function getMediaPickerItemId(scopeId: string, key: string) {
   return `${scopeId}-${key}`
 }
 
 export interface MediaPickerContext {
   activeItem: Ref<MediaPickerItem | undefined>
+  activeCellId: Ref<string | undefined>
   activeSection: ShallowRef<MediaPickerActiveSection | undefined>
   activeTab: Ref<StringOrNumber | undefined>
   setActiveSection: Ref<(section: MediaPickerActiveSection, scroll: boolean) => void>
@@ -82,6 +79,7 @@ const emits = defineEmits<UMediaPickerRootEmits>()
 const inputMoveHook = createEventHook<InputMoveEvent>()
 
 const activeItem = shallowRef<MediaPickerItem>()
+const activeCellId = shallowRef<string>()
 const activeSection = shallowRef<UMediaPickerGridSection<any>>()
 const currentSections = shallowRef<UMediaPickerGridSection<any>[]>([])
 const activeTab = shallowRef<StringOrNumber>()
@@ -99,6 +97,7 @@ watch(searchQuery, q => {
 })
 
 provideMediaPickerContext({
+  activeCellId,
   activeItem,
   activeSection,
   activeTab,
