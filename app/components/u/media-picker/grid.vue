@@ -10,6 +10,7 @@ export interface UMediaPickerGridSection<T> {
   key: string
   label: string
   avatarUrl?: string
+  icon?: string
   items: T[]
 }
 

@@ -3,24 +3,30 @@ import type { UMediaPickerGridSection } from './grid.vue'
 
 import { injectMediaPickerContext } from './root.vue'
 
+const { client } = useMatrixClient()
 const { categories, isLoading, groupedEmojis } = useEmojibase()
 const { unicodeByGroup } = useEmoji()
 const ctx = injectMediaPickerContext()
 
-const { client } = useMatrixClient()
-const reducedMotion = usePreferredReducedMotion()
-
+const recentEmojis = useRoomRecentEmojis(ctx.roomIds)
 const customSections = computed(() => {
-  const opts: ResolveImageUrlOpts = {
-    allowDirectLinks: true,
-    animated: reducedMotion.value !== 'reduce',
-    baseUrl: client.value.getHomeserverUrl(),
-    resizeMethod: 'scale',
-    size: 'small',
-  }
+  const opts = getResolveImageUrlOpts()
 
   const srcs = new Map<string, string | undefined>()
   const sections: UMediaPickerGridSection<Emoji>[] = []
+
+  if (recentEmojis.value.length) {
+    for (const emoji of recentEmojis.value) {
+      if (emoji.type === 'custom') srcs.set(emoji.key, resolveImageUrl(emoji.url, opts))
+    }
+
+    sections.push({
+      icon: ICON__RECENT,
+      items: recentEmojis.value,
+      key: 'recents',
+      label: 'Recents',
+    })
+  }
 
   const contextRoomIds = new Set(ctx.roomIds.value)
   for (const pack of ctx.roomPackImages.packs.value) {
@@ -62,6 +68,17 @@ const sections = computed(() => [
       }) satisfies UMediaPickerGridSection<Emoji>,
   ),
 ])
+
+const reducedMotion = usePreferredReducedMotion()
+function getResolveImageUrlOpts() {
+  return {
+    allowDirectLinks: true,
+    animated: reducedMotion.value !== 'reduce',
+    baseUrl: client.value.getHomeserverUrl(),
+    resizeMethod: 'scale',
+    size: 'small',
+  } satisfies ResolveImageUrlOpts
+}
 </script>
 
 <template>

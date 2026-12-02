@@ -6,18 +6,19 @@ import { injectMediaPickerContext } from './root.vue'
 const ctx = injectMediaPickerContext()
 
 const { client } = useMatrixClient()
-const reducedMotion = usePreferredReducedMotion()
 
-const opts = computed<ResolveImageUrlOpts>(() => ({
-  allowDirectLinks: true,
-  animated: reducedMotion.value !== 'reduce',
-  baseUrl: client.value.getHomeserverUrl(),
-  resizeMethod: 'scale',
-  size: 'small',
-}))
-
+const recentStickers = useRoomRecentStickers(ctx.roomIds)
 const sections = computed(() => {
   const sections: UMediaPickerGridSection<Sticker>[] = []
+
+  if (recentStickers.value.length) {
+    sections.push({
+      icon: ICON__RECENT,
+      items: recentStickers.value,
+      key: 'recents',
+      label: 'Recents',
+    })
+  }
 
   const contextRoomIds = new Set(ctx.roomIds.value)
   for (const pack of ctx.roomPackImages.packs.value) {
@@ -28,7 +29,7 @@ const sections = computed(() => {
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
     sections.push({
-      avatarUrl: resolveImageUrl(pack.avatar_url, opts.value),
+      avatarUrl: resolveImageUrl(pack.avatar_url, getResolveImageUrlOpts()),
       items: getStickerFromImagePack(pack),
       key: `pack-${pack.id}`,
       label: pack.display_name ?? fallbackLabel ?? pack.id,
@@ -37,6 +38,17 @@ const sections = computed(() => {
 
   return sections
 })
+
+const reducedMotion = usePreferredReducedMotion()
+function getResolveImageUrlOpts() {
+  return {
+    allowDirectLinks: true,
+    animated: reducedMotion.value !== 'reduce',
+    baseUrl: client.value.getHomeserverUrl(),
+    resizeMethod: 'scale',
+    size: 'small',
+  } satisfies ResolveImageUrlOpts
+}
 </script>
 
 <template>
@@ -50,7 +62,7 @@ const sections = computed(() => {
   >
     <template #cell="{ item: sticker }">
       <img
-        :src="resolveImageUrl(sticker.url, opts) ?? sticker.url"
+        :src="resolveImageUrl(sticker.url, getResolveImageUrlOpts()) ?? sticker.url"
         :alt="sticker.name"
         class="size-16"
         decoding="async"
