@@ -10,7 +10,7 @@ export interface InputMoveEvent {
   dir: Dir
 }
 
-export type MediaPickerItem = Emoji
+export type MediaPickerItem = { type: 'emoji'; emoji: Emoji } | { type: 'sticker'; sticker: Sticker }
 
 export interface MediaPickerActiveSection {
   label: string
@@ -18,8 +18,17 @@ export interface MediaPickerActiveSection {
   avatarUrl?: string
 }
 
-export function getMediaPickerItemId(scopeId: string, item: MediaPickerItem) {
-  return `${scopeId}-${item.key}`
+export interface MediaPickerGridItem {
+  key: string
+  terms: string
+}
+
+export function getMediaPickerItemKey(item: MediaPickerItem) {
+  return item.type === 'emoji' ? item.emoji.key : item.sticker.key
+}
+
+export function getMediaPickerItemId(scopeId: string, key: string) {
+  return `${scopeId}-${key}`
 }
 
 export interface MediaPickerContext {
@@ -95,8 +104,8 @@ provideMediaPickerContext({
   isInputFocused,
   onInputMove: inputMoveHook.on,
   onPick: item => emits('pick', item),
-  roomPackImages,
   roomIds: toRef(() => props.roomIds ?? []),
+  roomPackImages,
   scopeId,
   searchQuery,
   sectionList: toRef(props, 'sectionList'),
