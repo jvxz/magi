@@ -40,10 +40,10 @@ export const useUserImagePacks = createGlobalState(() => {
     const stickers: ImagePack[] = []
 
     for (const pack of allPacks.value) {
-      if (!pack || !pack.usage?.length) continue
+      if (!pack) continue
 
-      if (pack.usage.includes('emoticon')) emojis.push(pack)
-      if (pack.usage.includes('sticker')) stickers.push(pack)
+      if (isPackUsableAs(pack, 'emoticon')) emojis.push(pack)
+      if (isPackUsableAs(pack, 'sticker')) stickers.push(pack)
     }
 
     allEmojiPacks.value = emojis
