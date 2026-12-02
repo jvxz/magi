@@ -72,6 +72,7 @@ const sections = computed(() => [
     label="Emoji"
     :loading="isLoading"
     :item-title="resolveEmojiReadableName"
+    :to-pick-item="emoji => ({ type: 'emoji', emoji })"
   >
     <template #cell="{ item: emoji }">
       <img

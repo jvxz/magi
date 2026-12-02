@@ -1,10 +1,10 @@
-<script lang="ts" setup generic="T extends MediaPickerItem">
+<script lang="ts" setup generic="T extends MediaPickerGridItem">
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
 import { useFilter } from 'reka-ui'
 
-import type { MediaPickerActiveSection, MediaPickerItem } from './root.vue'
+import type { MediaPickerActiveSection, MediaPickerGridItem, MediaPickerItem } from './root.vue'
 
-import { getMediaPickerItemId, injectMediaPickerContext } from './root.vue'
+import { getMediaPickerItemId, getMediaPickerItemKey, injectMediaPickerContext } from './root.vue'
 
 export interface UMediaPickerGridSection<T> {
   key: string
@@ -20,6 +20,7 @@ export interface UMediaPickerGridProps<T> {
   label: string
   loading?: boolean
   itemTitle?: (item: T) => string | undefined
+  toPickItem: (item: T) => MediaPickerItem
 }
 
 const HEADER_SIZE = 24
@@ -109,10 +110,11 @@ const flatItems = computed(() => {
 
 const activeIdx = ref(0)
 watch(activeIdx, idx => {
-  activeItem.value = flatItems.value[idx]
-  if (!activeItem.value) return
+  const item = flatItems.value[idx]
+  activeItem.value = item && props.toPickItem(item)
+  if (!item) return
 
-  const id = getMediaPickerItemId(scopeId, activeItem.value)
+  const id = getMediaPickerItemId(scopeId, item.key)
 
   nextTick(() => {
     const el = document.getElementById(id)
@@ -218,7 +220,8 @@ watch(
   searchQuery,
   () => {
     activeIdx.value = 0
-    activeItem.value = flatItems.value[0]
+    const item = flatItems.value[0]
+    activeItem.value = item && props.toPickItem(item)
     virtualizer.value.scrollToIndex(0)
   },
   { immediate: true },
@@ -329,16 +332,16 @@ watchEffect(() => {
           <div v-else role="row" class="grid" :style="gridStyle">
             <button
               v-for="item in (flatList[v.index] as FlatCells).items"
-              :id="getMediaPickerItemId(scopeId, item)"
+              :id="getMediaPickerItemId(scopeId, item.key)"
               :key="item.key"
               :title="props.itemTitle?.(item)"
               role="gridcell"
               tabindex="-1"
               type="button"
-              :data-active="activeItem?.key === item.key ? '' : undefined"
+              :data-active="activeItem && getMediaPickerItemKey(activeItem) === item.key ? '' : undefined"
               class="text-base rounded grid aspect-square transition-transform place-items-center data-[active]:bg-[var(--active-color)]"
               :style="cellStyle"
-              @click="onPick?.(item)"
+              @click="onPick?.(props.toPickItem(item))"
               @mouseover="activeIdx = getItemFlatIdx(item)"
             >
               <slot name="cell" :item />

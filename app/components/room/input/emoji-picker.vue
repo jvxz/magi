@@ -1,14 +1,18 @@
 <script lang="ts" setup>
+import type { MediaPickerItem } from '~/components/u/media-picker/root.vue'
+
 import { injectRoomInstanceContext } from '../instance.vue'
 
 const { inputEditor, room, space } = injectRoomInstanceContext()
 
-function onPick(emoji: Emoji) {
+function onPick(item: MediaPickerItem) {
+  if (item.type !== 'emoji') return
+
   inputEditor.value
     ?.chain()
     .focus()
     .insertContent([
-      { attrs: getEmojiNodeAttrs(emoji), type: 'emoji' },
+      { attrs: getEmojiNodeAttrs(item.emoji), type: 'emoji' },
       { text: ' ', type: 'text' },
     ])
     .run()
