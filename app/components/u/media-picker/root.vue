@@ -35,11 +35,11 @@ export interface MediaPickerContext {
   onInputMove: EventHookOn<InputMoveEvent>
   triggerInputMove: EventHookTrigger<InputMoveEvent>
   onPick?: (item: MediaPickerItem) => void
-  userEmojis: Ref<boolean>
+  userPackImages: Ref<boolean>
   userRoomPacks: Ref<boolean>
   roomIds: Ref<string[]>
   spaceIds: Ref<string[]>
-  roomEmoji: ReturnType<typeof useRoomPackImage>
+  roomPackImages: ReturnType<typeof useRoomPackImage>
 }
 
 export const [injectMediaPickerContext, provideMediaPickerContext] =
@@ -48,7 +48,7 @@ export const [injectMediaPickerContext, provideMediaPickerContext] =
 export interface UMediaPickerRootProps extends PrimitiveProps {
   class?: HTMLAttributes['class']
   padding?: number
-  userEmojis?: boolean
+  userPackImages?: boolean
   userRoomPacks?: boolean
   roomIds?: string[]
   spaceIds?: string[]
@@ -64,7 +64,7 @@ export interface UMediaPickerRootEmits {
 const props = withDefaults(defineProps<UMediaPickerRootProps>(), {
   padding: 0.625,
   sectionList: true,
-  userEmojis: true,
+  userPackImages: true,
   userRoomPacks: true,
 })
 const emits = defineEmits<UMediaPickerRootEmits>()
@@ -81,7 +81,7 @@ const gridId = `${scopeId}-grid`
 
 const isInputFocused = shallowRef(false)
 
-const roomEmoji = useRoomPackImage(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
+const roomPackImages = useRoomPackImage(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
 
 watch(searchQuery, q => {
   if (q) activeSection.value = undefined
@@ -95,7 +95,7 @@ provideMediaPickerContext({
   isInputFocused,
   onInputMove: inputMoveHook.on,
   onPick: item => emits('pick', item),
-  roomEmoji,
+  roomPackImages,
   roomIds: toRef(() => props.roomIds ?? []),
   scopeId,
   searchQuery,
@@ -103,7 +103,7 @@ provideMediaPickerContext({
   setActiveSection,
   spaceIds: toRef(() => props.spaceIds ?? []),
   triggerInputMove: inputMoveHook.trigger,
-  userEmojis: toRef(props, 'userEmojis'),
+  userPackImages: toRef(props, 'userPackImages'),
   userRoomPacks: toRef(props, 'userRoomPacks'),
 })
 </script>
