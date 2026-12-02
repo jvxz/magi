@@ -24,8 +24,7 @@ const sections = computed(() => {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
       : toValue(ctx.userPackImages)
-    const isStickerPack = pack.usage?.includes('sticker')
-    if (!isEnabled || !isStickerPack) continue
+    if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
     sections.push({

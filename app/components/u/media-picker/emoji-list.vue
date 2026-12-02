@@ -27,7 +27,7 @@ const customSections = computed(() => {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
       : toValue(ctx.userPackImages)
-    if (!isEnabled) continue
+    if (!isEnabled || !isPackUsableAs(pack, 'emoticon')) continue
 
     const emojis = getEmojiFromImagePack(pack)
     for (const emoji of emojis) {
