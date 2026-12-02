@@ -18,11 +18,15 @@ export function useRoomPackImage(roomIds: MaybeRefOrGetter<string[]>) {
 
     const imagePackEvents = rooms.flatMap(getRoomImagePacks)
     const formattedPacks = imagePackEvents.map(e => formatImagePack(e)).filter(isDefined) as ImagePack[]
-    return formattedPacks.filter(p => !p.usage?.length)
+    return formattedPacks
   })
 
-  const roomEmojis = computed(() => roomPacks.value.flatMap(getEmojiFromImagePack))
-  const roomStickers = computed(() => roomPacks.value.flatMap(getStickerFromImagePack))
+  const roomEmojis = computed(() =>
+    roomPacks.value.filter(p => isPackUsableAs(p, 'emoticon')).flatMap(getEmojiFromImagePack),
+  )
+  const roomStickers = computed(() =>
+    roomPacks.value.filter(p => isPackUsableAs(p, 'sticker')).flatMap(getStickerFromImagePack),
+  )
 
   // skip account packs already shown as room packs
   const packs = computed(() => {

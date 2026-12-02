@@ -45,6 +45,11 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
   }
 }
 
+// empty usage means the pack is both kinds
+export function isPackUsableAs(pack: ImagePack, usage: ImagePackUsage) {
+  return !pack.usage?.length || pack.usage.includes(usage)
+}
+
 export function getStickerName(event: MatrixEvent) {
   assert(event.getType() === EventType.Sticker, 'event type was not sticker when getting sticker name')
   return event.getContent<StickerEventContent>().body
