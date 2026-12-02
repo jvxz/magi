@@ -8,11 +8,24 @@ export interface UMediaPickerCompositeProps extends Pick<UMediaPickerRootProps, 
 export interface UMediaPickerCompositeEmits extends UMediaPickerRootEmits {}
 
 defineProps<UMediaPickerCompositeProps>()
-defineEmits<UMediaPickerCompositeEmits>()
+const emit = defineEmits<UMediaPickerCompositeEmits>()
+
+const { bump: bumpRecentEmoji } = useRecentEmojis()
+const { bump: bumpRecentSticker } = useRecentStickers()
+const handlePick = (item: MediaPickerItem) => {
+  emit('pick', item)
+
+  switch (item.type) {
+    case 'emoji':
+      return bumpRecentEmoji(item.emoji.key)
+    case 'sticker':
+      return bumpRecentSticker(item.sticker.key)
+  }
+}
 </script>
 
 <template>
-  <UMediaPickerRoot :room-ids :space-ids @pick="$emit('pick', $event)">
+  <UMediaPickerRoot :room-ids :space-ids @pick="handlePick">
     <template #tab-list>
       <UMediaPickerTabList :default-value>
         <UMediaPickerTabListItem value="emoji"> Emojis </UMediaPickerTabListItem>
