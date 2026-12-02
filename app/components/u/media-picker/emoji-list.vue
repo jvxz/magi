@@ -23,10 +23,10 @@ const customSections = computed(() => {
   const sections: UMediaPickerGridSection<Emoji>[] = []
 
   const contextRoomIds = new Set([...ctx.roomIds.value, ...ctx.spaceIds.value])
-  for (const pack of ctx.roomEmoji.packs.value) {
+  for (const pack of ctx.roomPackImages.packs.value) {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
-      : toValue(ctx.userEmojis)
+      : toValue(ctx.userPackImages)
     if (!isEnabled) continue
 
     const emojis = getEmojiFromImagePack(pack)
