@@ -8,8 +8,8 @@ import type { UButtonProps } from '../button.vue'
 export type UTabsTriggerProps = TabsTriggerProps & UButtonProps & { class?: HTMLAttributes['class'] }
 
 const props = withDefaults(defineProps<UTabsTriggerProps>(), {
-  variant: 'ghost',
   size: 'default',
+  variant: 'ghost',
 })
 
 const delegated = reactiveOmit(props, 'class')

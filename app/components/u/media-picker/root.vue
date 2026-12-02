@@ -132,7 +132,7 @@ provideMediaPickerContext({
 
     <div class="flex flex-1 gap-2">
       <UMediaPickerSectionList v-if="sectionList" />
-      <div class="gap-[calc(var(--media-picker-padding)*1.25)] flex-col flex w-full">
+      <div class="flex flex-col gap-[calc(var(--media-picker-padding)*1.25)] w-full">
         <slot :active-tab />
       </div>
     </div>
