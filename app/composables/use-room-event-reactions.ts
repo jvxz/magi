@@ -10,7 +10,7 @@ export function useRoomEventReactions(
 ) {
   const room = useRoom(roomOrId)
   const event = useRoomLiveEvent(roomOrId, eventOrId)
-  const { bumpRecentReaction } = useRecentReactions()
+  const { bump: bumpRecentReaction } = useRecentReactions()
   const { getEmojiByReaction } = useRoomPackImage(() => (room.value ? [room.value.roomId] : []))
 
   const reactions = computed(() => {
