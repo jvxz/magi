@@ -53,6 +53,7 @@ export const $mk = {
   renameDevice: () => defineKey('renameDevice'),
   scrollEvents: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('scrollEvents', toRef(roomId)),
   setRoomSettings: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('setRoomSettings', toRef(roomId)),
+  sticker: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('sticker', toRef(roomId)),
   uploadContent: () => defineKey('uploadContent'),
 } as const
 

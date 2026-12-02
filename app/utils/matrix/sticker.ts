@@ -1,5 +1,6 @@
 export function getStickerFromPackImage(packId: string, name: string, packImage: PackImage): Sticker {
   return {
+    info: packImage.info,
     key: `${packId}/${name}`,
     name,
     packId,

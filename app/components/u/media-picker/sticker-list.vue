@@ -8,15 +8,15 @@ const ctx = injectMediaPickerContext()
 const { client } = useMatrixClient()
 const reducedMotion = usePreferredReducedMotion()
 
-const sections = computed(() => {
-  const opts: ResolveImageUrlOpts = {
-    allowDirectLinks: true,
-    animated: reducedMotion.value !== 'reduce',
-    baseUrl: client.value.getHomeserverUrl(),
-    resizeMethod: 'scale',
-    size: 'small',
-  }
+const opts = computed<ResolveImageUrlOpts>(() => ({
+  allowDirectLinks: true,
+  animated: reducedMotion.value !== 'reduce',
+  baseUrl: client.value.getHomeserverUrl(),
+  resizeMethod: 'scale',
+  size: 'small',
+}))
 
+const sections = computed(() => {
   const sections: UMediaPickerGridSection<Sticker>[] = []
 
   const contextRoomIds = new Set([...ctx.roomIds.value, ...ctx.spaceIds.value])
@@ -27,15 +27,10 @@ const sections = computed(() => {
     const isStickerPack = pack.usage?.includes('sticker')
     if (!isEnabled || !isStickerPack) continue
 
-    const stickers = getStickerFromImagePack(pack).flatMap(s => ({
-      ...s,
-      url: resolveImageUrl(s.url, opts) ?? s.url,
-    }))
-
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
     sections.push({
-      avatarUrl: resolveImageUrl(pack.avatar_url, opts),
-      items: stickers,
+      avatarUrl: resolveImageUrl(pack.avatar_url, opts.value),
+      items: getStickerFromImagePack(pack),
       key: `pack-${pack.id}`,
       label: pack.display_name ?? fallbackLabel ?? pack.id,
     })
@@ -55,7 +50,13 @@ const sections = computed(() => {
     :to-pick-item="sticker => ({ type: 'sticker', sticker })"
   >
     <template #cell="{ item: sticker }">
-      <img :src="sticker.url" :alt="sticker.name" class="size-16" decoding="async" draggable="false" />
+      <img
+        :src="resolveImageUrl(sticker.url, opts) ?? sticker.url"
+        :alt="sticker.name"
+        class="size-16"
+        decoding="async"
+        draggable="false"
+      />
     </template>
   </UMediaPickerGrid>
 </template>

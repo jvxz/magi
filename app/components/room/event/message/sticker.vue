@@ -15,7 +15,7 @@ const { openDialog } = useGlobalDialog()
   <div
     class="max-h-64 max-w-40"
     :style="{
-      aspectRatio: content?.info.h && content.info.w ? `${content.info.w}/${content.info.h}` : '1 / 1',
+      aspectRatio: content?.info?.h && content.info?.w ? `${content.info.w}/${content.info.h}` : '1 / 1',
     }"
   >
     <Img
