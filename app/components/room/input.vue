@@ -102,11 +102,8 @@ watch(inputHighlightedSuggestionItem, idx => vlist.value?.scrollToIndex(idx, { a
       </div>
 
       <div class="mt-[calc((var(--spacing-user-card-height)-2rem)/2)] flex gap-1 h-full items-center">
-        <!-- sticker button -->
-        <RoomInputStickerPicker />
-
-        <!-- emoji button -->
-        <RoomInputEmojiPicker />
+        <!-- emoji/sticker buttons -->
+        <RoomInputMediaPicker />
 
         <!-- send button -->
         <UButton variant="ghost-raised" size="icon" :disabled="!inputContent">
