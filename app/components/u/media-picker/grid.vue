@@ -286,7 +286,7 @@ watchEffect(() => {
       '--active-color': `color-mix(in srgb, var(--selected) ${isInputFocused ? '80%' : '100%'}, transparent)`,
     }"
   >
-    <div ref="scrollEl" class="overscroll-none size-full overflow-y-auto scrollbar-gutter-stable">
+    <div ref="scrollEl" class="overscroll-none size-full overflow-x-hidden overflow-y-auto scrollbar-gutter-stable">
       <div
         v-if="!props.loading"
         :id="gridId"
