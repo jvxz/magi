@@ -86,7 +86,7 @@ export type ImagePackUsage = 'emoticon' | 'sticker'
 export interface PackImage {
   url: string
   body?: string
-  info?: ImageInfo
+  info: ImageInfo
 }
 
 export interface ImagePackMeta {
