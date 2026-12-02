@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 
 import type { UTabsListProps } from '../tabs/list.vue'
-import type { UTabsRootEmits, UTabsRootProps } from '../tabs/root.vue'
+import type { UTabsRootProps } from '../tabs/root.vue'
 
 import { injectMediaPickerContext } from './root.vue'
 
@@ -22,11 +22,11 @@ const delegated = reactiveOmit(props, ['loop', 'modelValue'])
   <UTabsRoot
     v-bind="delegated"
     :class="cn('border-b', props.class)"
+    data-slot="media-picker-tab-list"
     @before-update:model-value="() => (searchQuery = '')"
     @update:model-value="v => (activeTab = v)"
-    data-slot="media-picker-tab-list"
   >
-    <UTabsList :loop class="bg-transparent border-transparent gap-1">
+    <UTabsList :loop class="border-transparent bg-transparent gap-1">
       <slot />
     </UTabsList>
   </UTabsRoot>

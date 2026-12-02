@@ -23,10 +23,11 @@ export interface UMediaPickerGridProps<T> {
   toPickItem: (item: T) => MediaPickerItem
 }
 
-const HEADER_SIZE = 24
-
 const props = defineProps<UMediaPickerGridProps<T>>()
+
 defineSlots<{ cell: (props: { item: T }) => any }>()
+
+const HEADER_SIZE = 24
 
 const { activeItem, gridId, isInputFocused, onInputMove, onPick, scopeId, searchQuery, activeSection, ...ctx } =
   injectMediaPickerContext()
