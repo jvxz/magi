@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { EventHookOn, EventHookTrigger } from '@vueuse/core'
-import type { PrimitiveProps } from 'reka-ui'
+import type { PrimitiveProps, StringOrNumber } from 'reka-ui'
 
 import type { UMediaPickerGridSection } from './grid.vue'
 
@@ -34,6 +34,7 @@ export function getMediaPickerItemId(scopeId: string, key: string) {
 export interface MediaPickerContext {
   activeItem: Ref<MediaPickerItem | undefined>
   activeSection: ShallowRef<MediaPickerActiveSection | undefined>
+  activeTab: Ref<StringOrNumber | undefined>
   setActiveSection: Ref<(section: MediaPickerActiveSection, scroll: boolean) => void>
   currentSections: Ref<UMediaPickerGridSection<any>[]>
   searchQuery: Ref<string>
@@ -83,6 +84,7 @@ const inputMoveHook = createEventHook<InputMoveEvent>()
 const activeItem = shallowRef<MediaPickerItem>()
 const activeSection = shallowRef<UMediaPickerGridSection<any>>()
 const currentSections = shallowRef<UMediaPickerGridSection<any>[]>([])
+const activeTab = shallowRef<StringOrNumber>()
 const setActiveSection = shallowRef<(section: MediaPickerActiveSection, scroll: boolean) => void>(() => {})
 const searchQuery = shallowRef('')
 const scopeId = useId()
@@ -99,6 +101,7 @@ watch(searchQuery, q => {
 provideMediaPickerContext({
   activeItem,
   activeSection,
+  activeTab,
   currentSections,
   gridId,
   isInputFocused,
@@ -121,14 +124,17 @@ provideMediaPickerContext({
   <Primitive
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn(popoverContentBase(), 'p-0 flex h-96 w-102', props.class)"
+    :class="cn(popoverContentBase(), 'p-0 h-96 w-102 flex flex-col gap-0 *:shrink-0', props.class)"
     :style="{ '--media-picker-padding': `${props.padding}rem` }"
     data-slot="media-picker-root"
   >
-    <UMediaPickerSectionList v-if="sectionList" />
+    <slot name="tab-list" />
 
-    <div class="gap-[calc(var(--media-picker-padding)*1.25)] flex-col flex w-full">
-      <slot />
+    <div class="flex flex-1 gap-2">
+      <UMediaPickerSectionList v-if="sectionList" />
+      <div class="gap-[calc(var(--media-picker-padding)*1.25)] flex-col flex w-full">
+        <slot :active-tab />
+      </div>
     </div>
   </Primitive>
 </template>
