@@ -1,5 +1,8 @@
+import type { ImageInfo } from 'matrix-js-sdk'
+
 export interface Sticker {
   key: string
+  info: ImageInfo
   terms: string
   url: string
   name: string
