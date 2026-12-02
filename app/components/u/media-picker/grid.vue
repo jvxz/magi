@@ -4,7 +4,7 @@ import { useFilter } from 'reka-ui'
 
 import type { MediaPickerActiveSection, MediaPickerGridItem, MediaPickerItem } from './root.vue'
 
-import { getMediaPickerItemId, getMediaPickerItemKey, injectMediaPickerContext } from './root.vue'
+import { getMediaPickerItemId, injectMediaPickerContext } from './root.vue'
 
 export interface UMediaPickerGridSection<T> {
   key: string
@@ -29,8 +29,18 @@ defineSlots<{ cell: (props: { item: T }) => any }>()
 
 const HEADER_SIZE = 24
 
-const { activeItem, gridId, isInputFocused, onInputMove, onPick, scopeId, searchQuery, activeSection, ...ctx } =
-  injectMediaPickerContext()
+const {
+  activeCellId,
+  activeItem,
+  gridId,
+  isInputFocused,
+  onInputMove,
+  onPick,
+  scopeId,
+  searchQuery,
+  activeSection,
+  ...ctx
+} = injectMediaPickerContext()
 
 const scrollEl = useTemplateRef('scrollEl')
 
@@ -44,6 +54,7 @@ interface FlatCells {
   type: 'cells'
   items: T[]
   key: string
+  start: number
 }
 type FlatRow = FlatHeader | FlatCells
 
@@ -56,12 +67,15 @@ const filteredSections = computed(() =>
 
 const flatList = computed(() => {
   const flat: FlatRow[] = []
+  let count = 0
 
   for (const { items, ...section } of filteredSections.value) {
     flat.push({ key: section.key, label: section.label, type: 'header' })
 
     for (let i = 0; i < items.length; i += props.columns) {
-      flat.push({ items: items.slice(i, i + props.columns), key: makeKey([i, section.key]), type: 'cells' })
+      const rowItems = items.slice(i, i + props.columns)
+      flat.push({ items: rowItems, key: makeKey([i, section.key]), start: count, type: 'cells' })
+      count += rowItems.length
     }
   }
 
@@ -113,9 +127,10 @@ const activeIdx = ref(0)
 watch(activeIdx, idx => {
   const item = flatItems.value[idx]
   activeItem.value = item && props.toPickItem(item)
+  activeCellId.value = item && getCellId(idx)
   if (!item) return
 
-  const id = getMediaPickerItemId(scopeId, item.key)
+  const id = getCellId(idx)
 
   nextTick(() => {
     const el = document.getElementById(id)
@@ -123,7 +138,8 @@ watch(activeIdx, idx => {
   })
 })
 
-const itemFlatIdxMap = computed(() => new Map(flatItems.value.map((item, i) => [item.key, i])))
+const cellIdx = (rowIdx: number, i: number) => (flatList.value[rowIdx] as FlatCells).start + i
+const getCellId = (idx: number) => getMediaPickerItemId(scopeId, String(idx))
 
 function move(key: string) {
   const idx = activeIdx.value
@@ -223,6 +239,7 @@ watch(
     activeIdx.value = 0
     const item = flatItems.value[0]
     activeItem.value = item && props.toPickItem(item)
+    activeCellId.value = item && getCellId(0)
     virtualizer.value.scrollToIndex(0)
   },
   { immediate: true },
@@ -243,10 +260,6 @@ function getFilteredItems(items: T[]): T[] {
   return filtered
 }
 syncRef(filteredSections, ctx.currentSections, { direction: 'ltr' })
-
-function getItemFlatIdx(item: T) {
-  return itemFlatIdxMap.value.get(item.key) ?? -1
-}
 
 function clampIdx(idx: number) {
   return clamp(idx, 0, flatItems.value.length - 1)
@@ -332,18 +345,18 @@ watchEffect(() => {
 
           <div v-else role="row" class="grid" :style="gridStyle">
             <button
-              v-for="item in (flatList[v.index] as FlatCells).items"
-              :id="getMediaPickerItemId(scopeId, item.key)"
+              v-for="(item, i) in (flatList[v.index] as FlatCells).items"
+              :id="getCellId(cellIdx(v.index, i))"
               :key="item.key"
               :title="props.itemTitle?.(item)"
               role="gridcell"
               tabindex="-1"
               type="button"
-              :data-active="activeItem && getMediaPickerItemKey(activeItem) === item.key ? '' : undefined"
+              :data-active="cellIdx(v.index, i) === activeIdx ? '' : undefined"
               class="text-base rounded grid aspect-square transition-transform place-items-center data-[active]:bg-[var(--active-color)]"
               :style="cellStyle"
               @click="onPick?.(props.toPickItem(item))"
-              @mouseover="activeIdx = getItemFlatIdx(item)"
+              @mouseover="activeIdx = cellIdx(v.index, i)"
             >
               <slot name="cell" :item />
             </button>
