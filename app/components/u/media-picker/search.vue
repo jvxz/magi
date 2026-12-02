@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { getMediaPickerItemId, injectMediaPickerContext } from './root.vue'
+import { getMediaPickerItemId, getMediaPickerItemKey, injectMediaPickerContext } from './root.vue'
 
 export interface UMediaPickerSearchProps {
   class?: HTMLAttributes['class']
@@ -59,7 +59,7 @@ function onKeydown(e: KeyboardEvent) {
       aria-expanded="true"
       aria-autocomplete="list"
       aria-label="Search emoji"
-      :aria-activedescendant="activeItem ? getMediaPickerItemId(scopeId, activeItem) : undefined"
+      :aria-activedescendant="activeItem ? getMediaPickerItemId(scopeId, getMediaPickerItemKey(activeItem)) : undefined"
       data-slot="media-picker-search"
       :class="cn(inputStyles({ variant }), props.class, props.ui?.input)"
       @keydown="onKeydown"
