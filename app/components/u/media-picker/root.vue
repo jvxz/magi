@@ -45,7 +45,6 @@ export interface MediaPickerContext {
   userPackImages: Ref<boolean>
   userRoomPacks: Ref<boolean>
   roomIds: Ref<string[]>
-  spaceIds: Ref<string[]>
   roomPackImages: ReturnType<typeof useRoomPackImage>
 }
 
@@ -106,13 +105,12 @@ provideMediaPickerContext({
   isInputFocused,
   onInputMove: inputMoveHook.on,
   onPick: item => emits('pick', item),
-  roomIds: toRef(() => props.roomIds ?? []),
+  roomIds: toRef(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])]),
   roomPackImages,
   scopeId,
   searchQuery,
   sectionList: toRef(props, 'sectionList'),
   setActiveSection,
-  spaceIds: toRef(() => props.spaceIds ?? []),
   triggerInputMove: inputMoveHook.trigger,
   userPackImages: toRef(props, 'userPackImages'),
   userRoomPacks: toRef(props, 'userRoomPacks'),

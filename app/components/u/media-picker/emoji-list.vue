@@ -22,7 +22,7 @@ const customSections = computed(() => {
   const srcs = new Map<string, string | undefined>()
   const sections: UMediaPickerGridSection<Emoji>[] = []
 
-  const contextRoomIds = new Set([...ctx.roomIds.value, ...ctx.spaceIds.value])
+  const contextRoomIds = new Set(ctx.roomIds.value)
   for (const pack of ctx.roomPackImages.packs.value) {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
