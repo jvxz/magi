@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { EventType } from 'matrix-js-sdk'
+
 const props = defineProps<ContextMenuRegions['event']>()
 
 const { openDialog } = useGlobalDialog()
@@ -99,6 +101,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
       </UContextMenuItem>
 
       <UContextMenuItem
+        v-if="[EventType.RoomMessage, EventType.RoomMessageEncrypted].includes(event.getType() as EventType)"
         @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(messageNodes, null, 2) })"
       >
         View node structure
