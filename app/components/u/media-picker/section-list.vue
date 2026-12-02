@@ -48,10 +48,13 @@ watch(activeSection, section => {
       :data-key="section.key"
       :value="section.key"
       size="icon"
+      :title="section.label"
       variant="ghost"
       class="flex items-center justify-center"
     >
-      <Img :src="section.avatarUrl" :alt="section.label" class="size-4" />
+      <Img v-if="section.avatarUrl" :src="section.avatarUrl" :alt="section.label" class="size-4" />
+      <Icon v-else-if="section.icon" :name="section.icon" class="size-4" />
+      <p v-else>{{ section.label.charAt(0).toUpperCase() }}</p>
     </UToggleGroupItem>
   </UToggleGroupRoot>
 </template>
