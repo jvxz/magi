@@ -54,3 +54,7 @@ export function getStickerName(event: MatrixEvent) {
   assert(event.getType() === EventType.Sticker, 'event type was not sticker when getting sticker name')
   return event.getContent<StickerEventContent>().body
 }
+
+export function getPackScopeRoomIds(room: Room) {
+  return [room.roomId, ...getRoomParentSpaceIds(room)]
+}
