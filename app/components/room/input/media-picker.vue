@@ -3,7 +3,7 @@ import type { MediaPickerItem } from '~/components/u/media-picker/root.vue'
 
 import { injectRoomInstanceContext } from '../instance.vue'
 
-const { inputEditor, room, space } = injectRoomInstanceContext()
+const { inputEditor, room } = injectRoomInstanceContext()
 const { sendSticker } = useRoomMessaging(room)
 
 const open = ref(false)
@@ -50,12 +50,7 @@ function onPick(item: MediaPickerItem) {
 
     <PopoverPortal>
       <PopoverContent :side-offset="27" :align-offset="-50" align="end" as-child>
-        <UMediaPickerComposite
-          :room-ids="[room.roomId]"
-          :space-ids="space ? [space.roomId] : undefined"
-          :default-value
-          @pick="onPick"
-        />
+        <UMediaPickerComposite :room :default-value @pick="onPick" />
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>
