@@ -22,7 +22,7 @@ function onEmojiPick(emoji: Emoji) {
   close()
 }
 
-const recentReactions = useRoomRecentReactions(() => [props.room.roomId])
+const recentReactions = useRoomRecentReactions(() => props.room)
 const firstFourRecentReactions = computed(() => recentReactions.value.slice(0, 4))
 
 const { canRedactOwnMessages, canRedactMessages } = useRoomMemberPermissions(
@@ -68,11 +68,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
       <UContextMenuSubTrigger> Add reaction </UContextMenuSubTrigger>
 
       <ContextMenuSubContent as-child>
-        <UMediaPickerRoot
-          :room-ids="[room.roomId]"
-          :space-ids="[]"
-          @pick="item => item.type === 'emoji' && onEmojiPick(item.emoji)"
-        >
+        <UMediaPickerRoot :room @pick="item => item.type === 'emoji' && onEmojiPick(item.emoji)">
           <UMediaPickerSearch />
           <ContextMenuItem as-child>
             <UMediaPickerEmojiList />

@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { EventHookOn, EventHookTrigger } from '@vueuse/core'
+import type { Room } from 'matrix-js-sdk'
 import type { PrimitiveProps, StringOrNumber } from 'reka-ui'
 
 import type { UMediaPickerGridSection } from './grid.vue'
@@ -44,7 +45,7 @@ export interface MediaPickerContext {
   onPick?: (item: MediaPickerItem) => void
   userPackImages: Ref<boolean>
   userRoomPacks: Ref<boolean>
-  roomIds: Ref<string[]>
+  room: Ref<Room>
   roomPackImages: ReturnType<typeof useRoomPackImage>
 }
 
@@ -56,8 +57,7 @@ export interface UMediaPickerRootProps extends PrimitiveProps {
   padding?: number
   userPackImages?: boolean
   userRoomPacks?: boolean
-  roomIds?: string[]
-  spaceIds?: string[]
+  room: Room
   sectionList?: boolean
 }
 
@@ -89,7 +89,7 @@ const gridId = `${scopeId}-grid`
 
 const isInputFocused = shallowRef(false)
 
-const roomPackImages = useRoomPackImage(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])])
+const roomPackImages = useRoomPackImage(() => getPackScopeRoomIds(props.room))
 
 watch(searchQuery, q => {
   if (q) activeSection.value = undefined
@@ -105,7 +105,7 @@ provideMediaPickerContext({
   isInputFocused,
   onInputMove: inputMoveHook.on,
   onPick: item => emits('pick', item),
-  roomIds: toRef(() => [...(props.roomIds ?? []), ...(props.spaceIds ?? [])]),
+  room: toRef(props, 'room'),
   roomPackImages,
   scopeId,
   searchQuery,
