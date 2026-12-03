@@ -17,11 +17,7 @@ export interface RoomEventMessageBodyProps {
 const props = defineProps<RoomEventMessageBodyProps>()
 
 const { messageNodes: rawMessageNodes } = useMessageBodyNodes(() => props.event)
-const messageNodes = computed(() => {
-  if (!props.reply) return rawMessageNodes.value
-  // get first line of message
-  return takeWhile(rawMessageNodes.value, n => n.type !== 'element' || (n.type === 'element' && n.tag !== 'br'))
-})
+const messageNodes = computed(() => (props.reply ? getFirstLineNodes(rawMessageNodes.value) : rawMessageNodes.value))
 
 const isJumboEmoji = computed(() => !props.reply && isEmojiOnly(messageNodes.value))
 
