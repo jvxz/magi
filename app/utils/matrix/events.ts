@@ -201,6 +201,34 @@ export function createMessageNodes(el: HTMLElement) {
   return nodes
 }
 
+export function getFirstLineNodes(nodes: MessageNode[]): MessageNode[] {
+  let done = false
+
+  function resolve(nodes: MessageNode[]): MessageNode[] {
+    const out: MessageNode[] = []
+    for (const node of nodes) {
+      if (done) break
+
+      if (node.type === 'codeblock') {
+        out.push({ type: 'codespan', value: node.value.trimStart().split('\n', 1)[0]! })
+        done = true
+      } else if (node.type === 'element' && node.tag === 'br') {
+        done = true
+      } else if (node.type === 'element' && BLOCK_TAGS.has(node.tag)) {
+        out.push(...resolve(node.children))
+        if (out.length) done = true
+      } else if ('children' in node) {
+        out.push({ ...node, children: resolve(node.children) })
+      } else {
+        out.push(node)
+      }
+    }
+    return out
+  }
+
+  return resolve(nodes)
+}
+
 export function getEventChildren(room: Room, event: MaybeEventOrId) {
   if (!room) return
 
