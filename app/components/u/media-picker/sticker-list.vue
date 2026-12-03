@@ -7,7 +7,7 @@ const ctx = injectMediaPickerContext()
 
 const { client } = useMatrixClient()
 
-const recentStickers = useRoomRecentStickers(ctx.roomIds)
+const recentStickers = useRoomRecentStickers(ctx.room)
 const sections = computed(() => {
   const sections: UMediaPickerGridSection<Sticker>[] = []
 
@@ -20,7 +20,7 @@ const sections = computed(() => {
     })
   }
 
-  const contextRoomIds = new Set(ctx.roomIds.value)
+  const contextRoomIds = new Set(getPackScopeRoomIds(ctx.room.value))
   for (const pack of ctx.roomPackImages.packs.value) {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)

@@ -1,3 +1,5 @@
+import type { Room } from 'matrix-js-sdk'
+
 interface RecentsItem {
   usageCount: number
   lastUsed: number
@@ -30,17 +32,17 @@ const createRecentsComposable = (storageKey: string, initialValue = new Map<stri
   })
 
 export const useRecentEmojis = createRecentsComposable('recentEmojis')
-export function useRoomRecentEmojis(roomIds: MaybeRefOrGetter<string[]>) {
+export function useRoomRecentEmojis(room: MaybeRefOrGetter<Room>) {
   const { sortedItems } = useRecentEmojis()
-  const { getEmojiById } = useRoomPackImage(roomIds)
+  const { getEmojiById } = useRoomPackImage(() => getPackScopeRoomIds(toValue(room)))
 
   return computed(() => sortedItems.value.map(r => getEmojiById(r.key)).filter(isDefined) as Emoji[])
 }
 
 export const useRecentStickers = createRecentsComposable('recentStickers')
-export function useRoomRecentStickers(roomIds: MaybeRefOrGetter<string[]>) {
+export function useRoomRecentStickers(room: MaybeRefOrGetter<Room>) {
   const { sortedItems } = useRecentStickers()
-  const { getStickerById } = useRoomPackImage(roomIds)
+  const { getStickerById } = useRoomPackImage(() => getPackScopeRoomIds(toValue(room)))
 
   return computed(() => sortedItems.value.map(r => getStickerById(r.key)).filter(isDefined) as Sticker[])
 }
@@ -49,9 +51,9 @@ export const useRecentReactions = createRecentsComposable(
   'recentReactions',
   new Map(GENERAL__DEFAULT_RECENT_REACTIONS.map(e => [getHexcodeFromUnicode(e), { lastUsed: 0, usageCount: 0 }])),
 )
-export function useRoomRecentReactions(roomIds: MaybeRefOrGetter<string[]>) {
+export function useRoomRecentReactions(room: MaybeRefOrGetter<Room>) {
   const { sortedItems } = useRecentReactions()
-  const { getEmojiById } = useRoomPackImage(roomIds)
+  const { getEmojiById } = useRoomPackImage(() => getPackScopeRoomIds(toValue(room)))
 
   return computed(() => sortedItems.value.map(r => getEmojiById(r.key)).filter(isDefined) as Emoji[])
 }
