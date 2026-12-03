@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { MediaPickerItem, UMediaPickerRootEmits, UMediaPickerRootProps } from './root.vue'
 
-export interface UMediaPickerCompositeProps extends Pick<UMediaPickerRootProps, 'roomIds' | 'spaceIds'> {
+export interface UMediaPickerCompositeProps extends Pick<UMediaPickerRootProps, 'room'> {
   defaultValue: MediaPickerItem['type']
 }
 
@@ -25,7 +25,7 @@ const handlePick = (item: MediaPickerItem) => {
 </script>
 
 <template>
-  <UMediaPickerRoot :room-ids :space-ids @pick="handlePick">
+  <UMediaPickerRoot :room @pick="handlePick">
     <template #tab-list>
       <UMediaPickerTabList :default-value>
         <UMediaPickerTabListItem value="emoji"> Emojis </UMediaPickerTabListItem>

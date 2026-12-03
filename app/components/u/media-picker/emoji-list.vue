@@ -8,7 +8,7 @@ const { categories, isLoading, groupedEmojis } = useEmojibase()
 const { unicodeByGroup } = useEmoji()
 const ctx = injectMediaPickerContext()
 
-const recentEmojis = useRoomRecentEmojis(ctx.roomIds)
+const recentEmojis = useRoomRecentEmojis(ctx.room)
 const customSections = computed(() => {
   const opts = getResolveImageUrlOpts()
 
@@ -28,7 +28,7 @@ const customSections = computed(() => {
     })
   }
 
-  const contextRoomIds = new Set(ctx.roomIds.value)
+  const contextRoomIds = new Set(getPackScopeRoomIds(ctx.room.value))
   for (const pack of ctx.roomPackImages.packs.value) {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
