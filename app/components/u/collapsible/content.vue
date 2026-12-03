@@ -15,7 +15,7 @@ const delegated = reactiveOmit(props, 'class')
     v-bind="delegated"
     :class="cn(bar ? 'pl-2.5 pt-2 flex flex-row gap-0 group/collapsible' : 'flex flex-col gap-2', props.class)"
     data-slot="collapsible-content"
-    @content-found="emits('contentFound')"
+    @content-found="emits('contentFound', $event)"
   >
     <slot />
   </CollapsibleContent>
