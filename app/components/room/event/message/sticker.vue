@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { ImageContent } from 'matrix-js-sdk'
 import type { StickerEventContent } from 'matrix-js-sdk/lib/types'
 
 import { injectEventListItemContext } from '../generic.vue'
@@ -14,13 +13,13 @@ const { openDialog } = useGlobalDialog()
 
 <template>
   <div
-    class="max-w-40 max-h-64"
+    class="max-h-64 max-w-40"
     :style="{
       aspectRatio: content?.info.h && content.info.w ? `${content.info.w}/${content.info.h}` : '1 / 1',
     }"
   >
     <Img
-      class="my-1 rounded cursor-pointer size-full"
+      class="my-1 rounded size-full cursor-pointer"
       :alt="content?.body"
       :src="url"
       :width="content?.info?.w"
