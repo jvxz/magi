@@ -1,5 +1,5 @@
 <script lang="ts" setup generic="T extends MediaPickerGridItem">
-import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
+import { defaultRangeExtractor } from '@tanstack/vue-virtual'
 import { useFilter } from 'reka-ui'
 
 import type { MediaPickerActiveSection, MediaPickerGridItem, MediaPickerItem } from './root.vue'
@@ -95,22 +95,18 @@ watchEffect(() => {
 const isSticky = (idx: number) => headerIndices.value.includes(idx)
 const isActiveSticky = (idx: number) => activeHeaderIdx.value === idx
 
-const virtualizer = useVirtualizer(
-  computed(() => ({
-    count: flatList.value.length,
-    estimateSize: i => (flatList.value[i]?.type === 'header' ? HEADER_SIZE : props.cellSize),
-    getItemKey: i => flatList.value[i]?.key ?? i,
-    getScrollElement: () => scrollEl.value,
-    overscan: 4,
-    rangeExtractor: range => {
-      const active = headerIndices.value.toReversed().find(i => i <= range.startIndex)
-      activeHeaderIdx.value = active
+const virtualizer = useListVirtualizer(flatList, scrollEl, {
+  estimateSize: row => (row.type === 'header' ? HEADER_SIZE : props.cellSize),
+  getItemKey: row => row.key,
+  overscan: 4,
+  rangeExtractor: range => {
+    const active = headerIndices.value.toReversed().find(i => i <= range.startIndex)
+    activeHeaderIdx.value = active
 
-      const next = new Set([...headerIndices.value, ...defaultRangeExtractor(range)])
-      return [...next].toSorted((a, b) => a - b)
-    },
-  })),
-)
+    const next = new Set([...headerIndices.value, ...defaultRangeExtractor(range)])
+    return [...next].toSorted((a, b) => a - b)
+  },
+})
 
 const virtualItems = computed(() => virtualizer.value.getVirtualItems())
 const totalSize = computed(() => virtualizer.value.getTotalSize())
