@@ -25,5 +25,7 @@
     "strings": true
   },
   "eslint.validate": ["javascript", "typescript", "vue", "json", "jsonc", "yaml", "css"],
-  "iconify.inplace": false
+  "iconify.inplace": false,
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "js/ts.experimental.useTsgo": true
 }
