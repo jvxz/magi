@@ -1,5 +1,6 @@
 import type { MatrixEvent } from 'matrix-js-sdk'
-import type { EventType } from 'matrix-js-sdk'
+
+import { EventType } from 'matrix-js-sdk'
 
 interface GroupedEvent {
   events: MatrixEvent[]
@@ -11,6 +12,8 @@ interface Opts {
   events: Ref<MatrixEvent[]>
   eventsPaginated: Ref<MatrixEvent[]>
 }
+
+const CONTINUABLE_TYPES: string[] = [EventType.RoomMessage, EventType.Sticker]
 
 export function useEventGrouping(opts: Opts) {
   const timezone = getCurrentTimezone()
@@ -30,10 +33,14 @@ export function useEventGrouping(opts: Opts) {
     for (let i = 0; i < rawEvents.value.length; i++) {
       const event = rawEvents.value[i]!
 
+      const type = event.getType()
+      const prevType = prevEvent?.getType()
+
+      const sameEventType =
+        prevType === type || (CONTINUABLE_TYPES.includes(prevType!) && CONTINUABLE_TYPES.includes(type))
       const sameSender = prevEvent && event.getSender() === prevEvent.getSender()
-      const sameEventType = prevEvent && event.getType() === prevEvent.getType()
       const isReply = checkReplyEvent(event)
-      const isMessage = MATRIX__REACTABLE_EVENT_TYPES.includes(event.getType() as EventType)
+      const isMessage = MATRIX__REACTABLE_EVENT_TYPES.includes(type as EventType)
       const withinWindow = currentGroupTsCutoff !== -1 && event.getTs() < currentGroupTsCutoff
       const shouldGroup = !!(sameSender && isMessage && sameEventType && withinWindow && !isReply)
 
