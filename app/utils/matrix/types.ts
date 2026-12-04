@@ -1,3 +1,4 @@
+import type { EmptyObject } from 'es-toolkit/types'
 import type {
   ClientEventHandlerMap,
   EventType,
@@ -107,6 +108,6 @@ export interface ImagePackRoomsContent {
 
 export interface UserRoomImagePackContent {
   rooms: {
-    [roomId: string]: Record<string, object>
+    [roomId: string]: Record<string, EmptyObject>
   }
 }
