@@ -19,7 +19,7 @@ const enable = async () => {
 </script>
 
 <template>
-  <UAlertDialogRoot :prevent-close="editAccountData.isPending.value" v-model:open="open">
+  <UAlertDialogRoot v-model:open="open" :prevent-close="editAccountData.isPending.value">
     <UAlertDialogContent>
       <UAlertDialogHeader>
         <UAlertDialogTitle>Enable "{{ props.pack.display_name ?? props.pack.id }}"</UAlertDialogTitle>
@@ -34,7 +34,7 @@ const enable = async () => {
           Cancel
         </UAlertDialogCancel>
 
-        <UButton variant="default" @click="enable" :is-loading="editAccountData.isPending.value">
+        <UButton variant="default" :is-loading="editAccountData.isPending.value" @click="enable">
           <span>Enable pack</span>
         </UButton>
       </UAlertDialogFooter>
