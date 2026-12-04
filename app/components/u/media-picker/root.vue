@@ -128,7 +128,7 @@ provideMediaPickerContext({
   <Primitive
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn(popoverContentBase(), 'p-0 h-96 w-102 flex flex-col gap-0 *:shrink-0', props.class)"
+    :class="cn(popoverContentBase(), 'p-0 h-96 w-102 flex flex-col gap-0 *:shrink-0 select-none', props.class)"
     :style="{ '--media-picker-padding': `${props.padding}rem` }"
     data-slot="media-picker-root"
   >
