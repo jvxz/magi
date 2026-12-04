@@ -338,7 +338,7 @@ watchEffect(() => {
         >
           <div
             v-if="flatList[v.index]!.type === 'header'"
-            class="bg-popover flex h-6 items-center gap-1"
+            class="bg-popover flex gap-1 h-6 items-center"
             :style="{ zIndex: v.index }"
           >
             <p class="text-xs text-muted-foreground font-medium ps-1.5">
@@ -347,15 +347,15 @@ watchEffect(() => {
 
             <UButton
               v-if="(flatList[v.index] as FlatHeader).section.action"
+              size="icon-xs"
+              variant="ghost"
+              class="rounded-sm size-4"
               @click="
                 e => {
                   ctx.triggerSectionAction((flatList[v.index] as FlatHeader).section)
                   ;(flatList[v.index] as FlatHeader).section.action!.onClick(e)
                 }
               "
-              size="icon-xs"
-              variant="ghost"
-              class="size-4 rounded-sm"
             >
               <Icon :name="(flatList[v.index] as FlatHeader).section.action!.icon" />
             </UButton>
