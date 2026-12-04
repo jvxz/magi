@@ -3,10 +3,11 @@ import type { UMediaPickerGridSection } from './grid.vue'
 
 import { injectMediaPickerContext } from './root.vue'
 
+const ctx = injectMediaPickerContext()
 const { client } = useMatrixClient()
 const { categories, isLoading, groupedEmojis } = useEmojibase()
 const { unicodeByGroup } = useEmoji()
-const ctx = injectMediaPickerContext()
+const { openDialog } = useGlobalDialog()
 
 const recentEmojis = useRoomRecentEmojis(ctx.room)
 const customSections = computed(() => {
@@ -41,7 +42,15 @@ const customSections = computed(() => {
     }
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
+    const action = isPackGlobal(client.value, pack)
+      ? undefined
+      : {
+          icon: ICON__ADD,
+          onClick: () => openDialog('enableImagePack', { pack }),
+        }
+
     sections.push({
+      action,
       avatarUrl: resolveImageUrl(pack.avatar_url, opts),
       items: emojis,
       key: `pack-${pack.id}`,
