@@ -36,6 +36,9 @@ export interface GlobalDialogMap {
     event: MatrixEvent
     room: MaybeRoomOrId
   }
+  enableImagePack: {
+    pack: ImagePack
+  }
 }
 export type GlobalDialog = keyof GlobalDialogMap
 
