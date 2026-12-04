@@ -1,4 +1,5 @@
 import type { StateEvents } from 'matrix-js-sdk'
+import type { AvatarImageSize } from '../../utils/matrix/types'
 
 import { HistoryVisibility, AuthType, EventType, JoinRule } from 'matrix-js-sdk'
 
