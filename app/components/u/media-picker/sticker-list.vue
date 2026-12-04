@@ -4,8 +4,8 @@ import type { UMediaPickerGridSection } from './grid.vue'
 import { injectMediaPickerContext } from './root.vue'
 
 const ctx = injectMediaPickerContext()
-
 const { client } = useMatrixClient()
+const { openDialog } = useGlobalDialog()
 
 const recentStickers = useRoomRecentStickers(ctx.room)
 const sections = computed(() => {
@@ -28,7 +28,15 @@ const sections = computed(() => {
     if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
+    const action = isPackGlobal(client.value, pack)
+      ? undefined
+      : {
+          icon: ICON__ADD,
+          onClick: () => openDialog('enableImagePack', { pack }),
+        }
+
     sections.push({
+      action,
       avatarUrl: resolveImageUrl(pack.avatar_url, getResolveImageUrlOpts()),
       items: getStickerFromImagePack(pack),
       key: `pack-${pack.id}`,
