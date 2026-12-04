@@ -13,6 +13,7 @@ import type {
 } from 'matrix-js-sdk'
 import type { MatrixClient } from 'matrix-js-sdk/lib/client'
 import type { ImageInfo } from 'matrix-js-sdk/lib/types'
+import type { MATRIX__CONFIGURABLE_ROOM_SETTINGS } from '../../constants/matrix'
 import type { RoomPowerLevelsEventContent } from 'matrix-js-sdk/lib/types'
 
 export type EmitterListener<T extends EventEmitterEvents | EmittedEvents> = Listener<
