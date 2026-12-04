@@ -47,6 +47,7 @@ export interface MediaPickerContext {
   userRoomPacks: Ref<boolean>
   room: Ref<Room>
   roomPackImages: ReturnType<typeof useRoomPackImage>
+  triggerSectionAction: EventHookTrigger<UMediaPickerRootEmits['sectionAction']>
 }
 
 export const [injectMediaPickerContext, provideMediaPickerContext] =
@@ -63,6 +64,7 @@ export interface UMediaPickerRootProps extends PrimitiveProps {
 
 export interface UMediaPickerRootEmits {
   pick: [item: MediaPickerItem]
+  sectionAction: [section: MediaPickerActiveSection]
 }
 </script>
 
@@ -76,6 +78,10 @@ const props = withDefaults(defineProps<UMediaPickerRootProps>(), {
 const emits = defineEmits<UMediaPickerRootEmits>()
 
 const inputMoveHook = createEventHook<InputMoveEvent>()
+const sectionActionHook = createEventHook<UMediaPickerRootEmits['sectionAction']>()
+sectionActionHook.on(section => {
+  emits('sectionAction', section)
+})
 
 const activeItem = shallowRef<MediaPickerItem>()
 const activeCellId = shallowRef<string>()
@@ -112,6 +118,7 @@ provideMediaPickerContext({
   sectionList: toRef(props, 'sectionList'),
   setActiveSection,
   triggerInputMove: inputMoveHook.trigger,
+  triggerSectionAction: sectionActionHook.trigger,
   userPackImages: toRef(props, 'userPackImages'),
   userRoomPacks: toRef(props, 'userRoomPacks'),
 })
