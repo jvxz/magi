@@ -25,7 +25,7 @@ const handlePick = (item: MediaPickerItem) => {
 </script>
 
 <template>
-  <UMediaPickerRoot :room @pick="handlePick">
+  <UMediaPickerRoot :room @pick="handlePick" @section-action="e => emit('sectionAction', e)">
     <template #tab-list>
       <UMediaPickerTabList :default-value>
         <UMediaPickerTabListItem value="emoji"> Emojis </UMediaPickerTabListItem>

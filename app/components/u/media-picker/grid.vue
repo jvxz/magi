@@ -9,6 +9,10 @@ import { getMediaPickerItemId, injectMediaPickerContext } from './root.vue'
 export interface UMediaPickerGridSection<T> {
   key: string
   label: string
+  action?: {
+    icon: string
+    onClick: (event: Event) => any
+  }
   avatarUrl?: string
   icon?: string
   items: T[]
@@ -49,6 +53,7 @@ interface FlatHeader {
   type: 'header'
   label: string
   key: string
+  section: UMediaPickerGridSection<T>
 }
 
 interface FlatCells {
@@ -70,11 +75,11 @@ const flatList = computed(() => {
   const flat: FlatRow[] = []
   let count = 0
 
-  for (const { items, ...section } of filteredSections.value) {
-    flat.push({ key: section.key, label: section.label, type: 'header' })
+  for (const section of filteredSections.value) {
+    flat.push({ key: section.key, label: section.label, section, type: 'header' })
 
-    for (let i = 0; i < items.length; i += props.columns) {
-      const rowItems = items.slice(i, i + props.columns)
+    for (let i = 0; i < section.items.length; i += props.columns) {
+      const rowItems = section.items.slice(i, i + props.columns)
       flat.push({ items: rowItems, key: makeKey([i, section.key]), start: count, type: 'cells' })
       count += rowItems.length
     }
@@ -333,12 +338,27 @@ watchEffect(() => {
         >
           <div
             v-if="flatList[v.index]!.type === 'header'"
-            class="bg-popover flex h-6 items-center"
+            class="bg-popover flex h-6 items-center gap-1"
             :style="{ zIndex: v.index }"
           >
             <p class="text-xs text-muted-foreground font-medium ps-1.5">
               {{ (flatList[v.index] as FlatHeader).label }}
             </p>
+
+            <UButton
+              v-if="(flatList[v.index] as FlatHeader).section.action"
+              @click="
+                e => {
+                  ctx.triggerSectionAction((flatList[v.index] as FlatHeader).section)
+                  ;(flatList[v.index] as FlatHeader).section.action!.onClick(e)
+                }
+              "
+              size="icon-xs"
+              variant="ghost"
+              class="size-4 rounded-sm"
+            >
+              <Icon :name="(flatList[v.index] as FlatHeader).section.action!.icon" />
+            </UButton>
           </div>
 
           <div v-else role="row" class="grid" :style="gridStyle">

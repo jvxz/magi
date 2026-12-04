@@ -50,7 +50,16 @@ function onPick(item: MediaPickerItem) {
 
     <PopoverPortal>
       <PopoverContent :side-offset="27" :align-offset="-50" align="end" as-child>
-        <UMediaPickerComposite :room :default-value @pick="onPick" />
+        <UMediaPickerComposite
+          :room
+          :default-value
+          @pick="onPick"
+          @section-action="
+            s => {
+              open = false
+            }
+          "
+        />
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>
