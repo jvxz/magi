@@ -57,7 +57,7 @@ export function isPackGlobal(client: MatrixClient, pack: ImagePack) {
   const res = getUserRoomImagePacks(client)
   if (!res) return false
 
-  const entry = res.rooms[pack.roomId]
+  const entry = res.rooms?.[pack.roomId]
   if (!entry) return false
 
   return !!entry[pack.stateKey]
