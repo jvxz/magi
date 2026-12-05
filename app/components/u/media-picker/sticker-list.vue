@@ -28,7 +28,7 @@ const sections = computed(() => {
     if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
-    const action = isPackGlobal(client.value, pack)
+    const action = !pack.roomId || isPackGlobal(client.value, pack)
       ? undefined
       : {
           icon: ICON__ADD,
