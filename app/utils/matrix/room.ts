@@ -313,6 +313,40 @@ export function isDirectRoom(client: MatrixClient, room: Room) {
   return getDirectRooms(client).some(direct => direct.roomId === room.roomId)
 }
 
+export function getRoomParentMap(client: MatrixClient) {
+  const parentMap = new Map<string, Set<string>>()
+
+  for (const space of client.getRooms()) {
+    if (!space.isSpaceRoom() || !isJoined(space)) continue
+
+    for (const e of getStateEvents(space, EventType.SpaceChild)) {
+      const childId = e.getStateKey()
+      if (!isSpaceChild(e) || !childId) continue
+
+      if (!parentMap.has(childId)) parentMap.set(childId, new Set())
+      parentMap.get(childId)!.add(space.roomId)
+    }
+  }
+
+  return parentMap
+}
+
+export function getRoomAncestorSpaceIds(client: MatrixClient, roomOrId: MaybeRoomOrId) {
+  const roomId = resolveRoomId(roomOrId)
+  const parentMap = getRoomParentMap(client)
+  const visited = new Set<string>()
+  const queue = [roomId]
+
+  for (const id of queue) {
+    for (const parentId of parentMap.get(id) ?? []) {
+      visited.add(parentId)
+      queue.push(parentId)
+    }
+  }
+
+  return visited
+}
+
 export function getRoomParentSpaceIds(room: Room) {
   return getStateEvents(room, EventType.SpaceParent)
     .filter(e => Array.isArray(e.getContent().via))
@@ -320,19 +354,10 @@ export function getRoomParentSpaceIds(room: Room) {
     .filter((id): id is string => !!id)
 }
 
-/**
- * only returns spaces that are joined
- */
-export function getRoomSpaces(client: MatrixClient, room: MaybeRoomOrId) {
-  const ids = new Set<string>()
-  for (const space of client.getRooms()) {
-    if (!space.isSpaceRoom()) continue
-    for (const e of getStateEvents(space, EventType.SpaceChild)) {
-      if (isSpaceChild(e) && e.getStateKey() === resolveRoomId(room)) ids.add(space.roomId)
-    }
-  }
-  return ids
+export function getRoomSpaces(client: MatrixClient, room: MaybeRoomOrId): Set<string> {
+  return new Set(getRoomParentMap(client).get(resolveRoomId(room)))
 }
+
 export function getRoomTopic(room: Room | undefined) {
   if (!room) return
 
