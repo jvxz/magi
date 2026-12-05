@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { injectSpacePageContext } from '~/pages/app/space/[spaceId].vue'
 
+const { client } = useMatrixClient()
 const { spaceId } = injectSpacePageContext()
 const joinedRooms = useSpaceJoinedRooms(spaceId)
 </script>
@@ -68,9 +69,9 @@ const joinedRooms = useSpaceJoinedRooms(spaceId)
     <template v-else>
       <UAsideListButton
         v-for="room in [
-          createMockRoom({ id: '250', seedMessages: 250 }).room,
-          createMockRoom({ id: '500', seedMessages: 500 }).room,
-          createMockRoom({ id: '750', seedMessages: 750 }).room,
+          createMockRoom(client, { id: '250', seedMessages: 250 }).room,
+          createMockRoom(client, { id: '500', seedMessages: 500 }).room,
+          createMockRoom(client, { id: '750', seedMessages: 750 }).room,
         ]"
         :key="room.name"
         :data-testid="`mock-room-${room.roomId}`"

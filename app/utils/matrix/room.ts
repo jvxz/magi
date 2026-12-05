@@ -48,7 +48,7 @@ function getRoomOrMock(client: MatrixClient, roomId: Room['roomId']) {
 
   let mock = mockRooms.get(roomId)
   if (!mock) {
-    mock = mockRoomModule.value.createMockRoom({ id: roomId, seedMessages: Number(roomId) || 500 }).room
+    mock = mockRoomModule.value.createMockRoom(client, { id: roomId, seedMessages: Number(roomId) || 500 }).room
     mockRooms.set(roomId, mock)
   }
   return mock
