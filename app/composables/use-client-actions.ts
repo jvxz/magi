@@ -1,4 +1,4 @@
-import type { ICreateRoomOpts, MatrixError } from 'matrix-js-sdk'
+import type { AccountDataEvents, ICreateRoomOpts, MatrixError, WritableAccountDataEvents } from 'matrix-js-sdk'
 
 export const useClientActions = () => {
   const { client } = useMatrixClient()
@@ -51,5 +51,14 @@ export const useClientActions = () => {
     onError: err => notifyError(err, 'Failed to rename device'),
   })
 
-  return { createRoom, deleteDevice, renameDevice }
+  const editAccountData = useMutation({
+    mutationFn: <T extends keyof WritableAccountDataEvents>(opts: { event: T; content: AccountDataEvents[T] }) => {
+      const { event, content } = opts
+      return client.value.setAccountData(event, content)
+    },
+    mutationKey: $mk.editAccountData(),
+    onError: err => notifyError(err, 'Failed to save account data'),
+  })
+
+  return { createRoom, deleteDevice, editAccountData, renameDevice }
 }

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ContextMenuSubContent } from '#components'
+import { EventType } from 'matrix-js-sdk'
 
 const props = defineProps<ContextMenuRegions['event']>()
 
@@ -22,7 +22,7 @@ function onEmojiPick(emoji: Emoji) {
   close()
 }
 
-const recentReactions = useRoomRecentReactions(() => [props.room.roomId])
+const recentReactions = useRoomRecentReactions(() => props.room)
 const firstFourRecentReactions = computed(() => recentReactions.value.slice(0, 4))
 
 const { canRedactOwnMessages, canRedactMessages } = useRoomMemberPermissions(
@@ -67,12 +67,14 @@ const { messageNodes } = useMessageBodyNodes(props.event)
     <UContextMenuSub>
       <UContextMenuSubTrigger> Add reaction </UContextMenuSubTrigger>
 
-      <UEmojiPickerRoot :as="ContextMenuSubContent" :room-ids="[room.roomId]" :space-ids="[]" @pick="onEmojiPick">
-        <UEmojiPickerSearch />
-        <ContextMenuItem as-child>
-          <UEmojiPickerList />
-        </ContextMenuItem>
-      </UEmojiPickerRoot>
+      <ContextMenuSubContent as-child>
+        <UMediaPickerRoot :room @pick="item => item.type === 'emoji' && onEmojiPick(item.emoji)">
+          <UMediaPickerSearch />
+          <ContextMenuItem as-child>
+            <UMediaPickerEmojiList />
+          </ContextMenuItem>
+        </UMediaPickerRoot>
+      </ContextMenuSubContent>
     </UContextMenuSub>
     <UContextMenuItem
       :disabled="!reactions || !reactions.size"
@@ -95,6 +97,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
       </UContextMenuItem>
 
       <UContextMenuItem
+        v-if="[EventType.RoomMessage, EventType.RoomMessageEncrypted].includes(event.getType() as EventType)"
         @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(messageNodes, null, 2) })"
       >
         View node structure

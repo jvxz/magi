@@ -140,6 +140,14 @@ export function useRoomActions(
     mutationKey: $mk.invite(roomId),
   })
 
+  const sticker = useMutation({
+    mutationFn: async (sticker: Sticker) => {
+      if (!roomId.value) return
+      return await client.value.sendStickerMessage(roomId.value, sticker.url, sticker.info, sticker.name)
+    },
+    mutationKey: $mk.sticker(roomId),
+  })
+
   const optimisticallyRedacted = useOptimisticRedactions()
   const redact = useMutation({
     mutationFn: async (opts?: { reason?: string }) => {
@@ -163,6 +171,7 @@ export function useRoomActions(
     message,
     react,
     redact,
+    sticker,
     typing,
   }
 }

@@ -1,3 +1,4 @@
+import type { EmptyObject } from 'es-toolkit/types'
 import type {
   ClientEventHandlerMap,
   EventType,
@@ -13,6 +14,8 @@ import type {
 import type { MatrixClient } from 'matrix-js-sdk/lib/client'
 import type { ImageInfo } from 'matrix-js-sdk/lib/types'
 import type { RoomPowerLevelsEventContent } from 'matrix-js-sdk/lib/types'
+
+import type { MATRIX__CONFIGURABLE_ROOM_SETTINGS } from '../../constants/matrix'
 
 export type EmitterListener<T extends EventEmitterEvents | EmittedEvents> = Listener<
   EmittedEvents,
@@ -86,7 +89,7 @@ export type ImagePackUsage = 'emoticon' | 'sticker'
 export interface PackImage {
   url: string
   body?: string
-  info?: ImageInfo
+  info: ImageInfo
 }
 
 export interface ImagePackMeta {
@@ -107,6 +110,6 @@ export interface ImagePackRoomsContent {
 
 export interface UserRoomImagePackContent {
   rooms: {
-    [roomId: string]: Record<string, object>
+    [roomId: string]: Record<string, EmptyObject>
   }
 }

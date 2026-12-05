@@ -1,4 +1,4 @@
-import type { RoomMember, User } from 'matrix-js-sdk'
+import type { MatrixClient, RoomMember, User } from 'matrix-js-sdk'
 
 import { MATRIX__AVATAR_IMAGE_SIZE_VALUES } from '~/constants/matrix'
 
@@ -81,4 +81,47 @@ export function parseUserId(userId: string | undefined) {
     homeserver,
     name,
   }
+}
+
+export function getUserRoomImagePacks(client: MatrixClient) {
+  return client.getAccountData(AccountDataEvent.PoniesEmoteRooms as any)?.getContent<UserRoomImagePackContent>()
+}
+
+export function addUserRoomImagePacks(
+  client: MatrixClient,
+  entries: { roomId: string; packIds: string[] }[],
+): UserRoomImagePackContent {
+  const roomImagePacks = getUserRoomImagePacks(client)
+  const newContent: UserRoomImagePackContent['rooms'] = cloneDeep(roomImagePacks?.rooms ?? {})
+
+  for (const entry of entries) {
+    if (isNil(newContent[entry.roomId])) {
+      Object.assign(newContent, { [entry.roomId]: {} })
+    }
+
+    for (const packId of entry.packIds) {
+      Object.assign(newContent[entry.roomId] as object, { [packId]: {} })
+    }
+  }
+
+  return { rooms: newContent }
+}
+
+export function removeUserRoomImagePacks(client: MatrixClient, entries: { roomId: string; packIds?: string[] }[]) {
+  const roomImagePacks = getUserRoomImagePacks(client)
+  const newContent: UserRoomImagePackContent['rooms'] = cloneDeep(roomImagePacks?.rooms ?? {})
+
+  for (const entry of entries) {
+    if (!newContent[entry.roomId]) continue
+
+    if (entry.packIds) {
+      for (const packId of entry.packIds) {
+        if (newContent[entry.roomId]![packId]) {
+          delete newContent[entry.roomId]![packId]
+        }
+      }
+    } else delete newContent[entry.roomId]
+  }
+
+  return { rooms: omitBy(newContent, e => isEmptyObject(e)) }
 }
