@@ -218,6 +218,9 @@ onKeyDown(
   e => {
     const { key } = e
 
+    // only proceed on grid cell buttons
+    if (e.target instanceof Element && e.target.closest('button:not([role="gridcell"])')) return
+
     if (key === 'Enter' && !isInputFocused.value) {
       if (activeItem.value) {
         e.preventDefault()
