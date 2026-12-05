@@ -28,12 +28,13 @@ const sections = computed(() => {
     if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
     const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
-    const action = !pack.roomId || isPackGlobal(client.value, pack)
-      ? undefined
-      : {
-          icon: ICON__ADD,
-          onClick: () => openDialog('enableImagePack', { pack }),
-        }
+    const action =
+      !pack.roomId || isPackGlobal(client.value, pack)
+        ? undefined
+        : {
+            icon: ICON__ADD,
+            onClick: () => openDialog('enableImagePack', { pack }),
+          }
 
     sections.push({
       action,
