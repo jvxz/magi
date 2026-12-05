@@ -5,7 +5,7 @@ const open = defineModel<boolean>('open')
 const { client } = useMatrixClient()
 const { editAccountData } = useClientActions()
 
-const enable = async () => {
+const enable = () => {
   const newContent = addUserRoomImagePacks(client.value, [
     {
       packIds: [props.pack.stateKey],
@@ -13,8 +13,10 @@ const enable = async () => {
     },
   ])
 
-  await editAccountData.mutateAsync({ content: newContent, event: AccountDataEvent.PoniesEmoteRooms })
-  open.value = false
+  editAccountData.mutate(
+    { content: newContent, event: AccountDataEvent.PoniesEmoteRooms },
+    { onSuccess: () => (open.value = false) },
+  )
 }
 </script>
 
