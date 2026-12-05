@@ -57,6 +57,7 @@ export const useClientActions = () => {
       return client.value.setAccountData(event, content)
     },
     mutationKey: $mk.editAccountData(),
+    onError: err => notifyError(err, 'Failed to save account data'),
   })
 
   return { createRoom, deleteDevice, editAccountData, renameDevice }
