@@ -8,9 +8,9 @@ describe('general', () => {
     const userId = '@admin:magi.social'
     const eventId = '$foobar123'
 
-    const mockRoom = createMockRoom({ alias: roomAlias, id: roomId, seedMembers: 16 })
+    const client = mockClient()
+    const mockRoom = createMockRoom(client, { alias: roomAlias, id: roomId, seedMembers: 16 })
     const { addMember, room } = mockRoom
-    const client = mockClient({ rooms: [mockRoom] })
 
     addMember(userId, { powerLevel: 100 })
 

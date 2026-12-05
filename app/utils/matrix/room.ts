@@ -48,7 +48,7 @@ function getRoomOrMock(client: MatrixClient, roomId: Room['roomId']) {
 
   let mock = mockRooms.get(roomId)
   if (!mock) {
-    mock = mockRoomModule.value.createMockRoom({ id: roomId, seedMessages: Number(roomId) || 500 }).room
+    mock = mockRoomModule.value.createMockRoom(client, { id: roomId, seedMessages: Number(roomId) || 500 }).room
     mockRooms.set(roomId, mock)
   }
   return mock
@@ -313,6 +313,41 @@ export function isDirectRoom(client: MatrixClient, room: Room) {
   return getDirectRooms(client).some(direct => direct.roomId === room.roomId)
 }
 
+export function getRoomParentMap(client: MatrixClient) {
+  const parentMap = new Map<string, Set<string>>()
+
+  for (const space of client.getRooms()) {
+    if (!space.isSpaceRoom() || !isJoined(space)) continue
+
+    for (const e of getStateEvents(space, EventType.SpaceChild)) {
+      const childId = e.getStateKey()
+      if (!isSpaceChild(e) || !childId) continue
+
+      if (!parentMap.has(childId)) parentMap.set(childId, new Set())
+      parentMap.get(childId)!.add(space.roomId)
+    }
+  }
+
+  return parentMap
+}
+
+export function getRoomAncestorSpaceIds(client: MatrixClient, roomOrId: MaybeRoomOrId) {
+  const roomId = resolveRoomId(roomOrId)
+  const parentMap = getRoomParentMap(client)
+  const visited = new Set<string>()
+  const queue = [roomId]
+
+  for (const id of queue) {
+    for (const parentId of parentMap.get(id) ?? []) {
+      if (visited.has(parentId)) continue
+      visited.add(parentId)
+      queue.push(parentId)
+    }
+  }
+
+  return visited
+}
+
 export function getRoomParentSpaceIds(room: Room) {
   return getStateEvents(room, EventType.SpaceParent)
     .filter(e => Array.isArray(e.getContent().via))
@@ -320,19 +355,10 @@ export function getRoomParentSpaceIds(room: Room) {
     .filter((id): id is string => !!id)
 }
 
-/**
- * only returns spaces that are joined
- */
-export function getRoomSpaces(client: MatrixClient, room: MaybeRoomOrId) {
-  const ids = new Set<string>()
-  for (const space of client.getRooms()) {
-    if (!space.isSpaceRoom()) continue
-    for (const e of getStateEvents(space, EventType.SpaceChild)) {
-      if (isSpaceChild(e) && e.getStateKey() === resolveRoomId(room)) ids.add(space.roomId)
-    }
-  }
-  return ids
+export function getRoomSpaces(client: MatrixClient, room: MaybeRoomOrId): Set<string> {
+  return new Set(getRoomParentMap(client).get(resolveRoomId(room)))
 }
+
 export function getRoomTopic(room: Room | undefined) {
   if (!room) return
 
@@ -508,13 +534,6 @@ export function parseRoomId(roomId: string) {
     serverName: match.groups?.server_name,
   }
 }
-
-export const isSpace = (room: Room) => room.isSpaceRoom()
-export const isDirect = (room: Room, a: RoomAxes) => !isSpace(room) && a.directRoomIds.has(room.roomId)
-export const isGroup = (room: Room, a: RoomAxes) => !isSpace(room) && !a.directRoomIds.has(room.roomId)
-export const isOrphan = (room: Room, a: RoomAxes) => !a.inSpaceRoomIds.has(room.roomId)
-export const isInvite = (room: Room) => room.getMyMembership() === KnownMembership.Invite
-export const isEncrypted = (room: Room) => room.hasEncryptionStateEvent()
 
 // https://github.com/cinnyapp/cinny/blob/80fd8863c9a07e89d6a2037e3e196cd8f372a2b1/src/app/utils/room.ts#L67-L73
 export const isDirectInvite = (room: Room | undefined, myUserId: string | undefined) => {

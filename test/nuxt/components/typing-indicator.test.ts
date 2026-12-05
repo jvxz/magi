@@ -22,8 +22,8 @@ describe('typing indicator', () => {
   let roomSeq = 0
 
   beforeEach(() => {
-    mockRoom = createMockRoom({ id: `typing-${roomSeq++}` })
-    client = mockClient({ rooms: [mockRoom], userId: CURRENT_USER })
+    client = mockClient({ userId: CURRENT_USER })
+    mockRoom = createMockRoom(client, { id: `typing-${roomSeq++}` })
   })
 
   it('captures user_ids from a typing event', async () => {

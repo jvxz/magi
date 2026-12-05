@@ -1,18 +1,17 @@
 import { createClient, User } from 'matrix-js-sdk'
 import { vi } from 'vitest'
 
-import type { MockRoom } from '~/utils/test/mock-room'
-
 import { DEFAULT_MOCK_NAMES, generateFakeHomeserver } from './factories'
 
 interface MockClientOptions {
-  rooms?: MockRoom[]
   userId?: string
 }
 
-export function mockClient({ rooms = [], userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOptions = {}) {
-  const client = Object.assign(createClient({ baseUrl: generateFakeHomeserver() }), {
-    getRoom: (id: string) => rooms.find(r => r.room.roomId === id)?.room ?? null,
+export function mockClient({ userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOptions = {}) {
+  const baseClient = createClient({ baseUrl: generateFakeHomeserver() })
+  const client = Object.assign(baseClient, {
+    getRoom: (id: string) => baseClient.store.getRooms().find(r => r.roomId === id) ?? null,
+    getRooms: () => baseClient.store.getRooms(),
     getSafeUserId: () => userId,
     getUser: (id: string) => new User(id),
     getUserId: () => userId,

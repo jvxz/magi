@@ -1,6 +1,6 @@
-import type { Membership } from 'matrix-js-sdk'
+import type { MatrixClient, Membership } from 'matrix-js-sdk'
 
-import { KnownMembership, MatrixEvent, Room, RoomMember } from 'matrix-js-sdk'
+import { EventType, KnownMembership, MatrixEvent, Room, RoomMember } from 'matrix-js-sdk'
 import { generateFakeUserId } from '~~/test/utils/factories'
 
 const DEFAULT_SENDER = '@test:localhost'
@@ -40,16 +40,37 @@ interface CreateMockRoomOptions {
   seedMessages?: number
   seedMembers?: number
   alias?: string
+  parentSpaces?: string[]
+  children?: string[]
+  isSpace?: boolean
 }
 
-export function createMockRoom(opts: CreateMockRoomOptions): MockRoom {
-  const { alias, id, seedMembers = 0, seedMessages = 0 } = opts
+export function createMockRoom(client: MatrixClient, opts: CreateMockRoomOptions): MockRoom {
+  const { alias, id, seedMembers = 0, seedMessages = 0, isSpace = false, children = [], parentSpaces = [] } = opts
+
+  let nextTs = DEFAULT_START_TS
+
+  const state = new Map<string, MatrixEvent[]>()
+
+  const addStateEvent = (type: string, stateKey: string, content: Record<string, unknown>) => {
+    const e = mkStubEvent({
+      content,
+      eventId: `$state-${type}-${stateKey}`,
+      roomId: id,
+      sender: DEFAULT_SENDER,
+      stateKey,
+      ts: nextTs++,
+      type,
+    })
+    state.set(type, [...(state.get(type) ?? []), e])
+  }
+
+  for (const spaceId of parentSpaces) addStateEvent(EventType.SpaceParent, spaceId, { via: ['localhost'] })
+  for (const child of children) addStateEvent(EventType.SpaceChild, child, { via: ['localhost'] })
 
   const events: MatrixEvent[] = []
   const annotationsByTarget = new Map<string, Map<string, Set<MatrixEvent>>>()
   const members = new Map<string, RoomMember>()
-
-  let nextTs = DEFAULT_START_TS
 
   const timelineSet = {
     relations: {
@@ -67,6 +88,7 @@ export function createMockRoom(opts: CreateMockRoomOptions): MockRoom {
   }
 
   const room = {
+    currentState: { getMembers: () => [], on: () => {} },
     findEventById: (eventId: string) => events.find(e => e.getId() === eventId),
     getCanonicalAlias: () => alias,
     getCreator: () => null,
@@ -75,7 +97,7 @@ export function createMockRoom(opts: CreateMockRoomOptions): MockRoom {
     getLiveTimeline: () => ({
       getEvents: () => events,
       getPaginationToken: () => 'token',
-      getState: () => ({ getStateEvents: () => [] }),
+      getState: () => ({ getStateEvents: (type: string) => state.get(type) ?? [] }),
     }),
     getMember: (userId: string) => {
       const member = members.get(userId)
@@ -87,7 +109,10 @@ export function createMockRoom(opts: CreateMockRoomOptions): MockRoom {
     },
     getMembers: () => [...members.values()],
     getMxcAvatarUrl: () => null,
+    getMyMembership: () => members.get(client.getSafeUserId())?.membership ?? KnownMembership.Leave,
+    getStateEvents: (type: string) => state.get(type),
     getUnfilteredTimelineSet: () => timelineSet,
+    isSpaceRoom: () => isSpace,
     loadMembersIfNeeded: async () => {},
     membersLoaded: () => true,
     name: `Mock room: ${id}`,
@@ -182,6 +207,8 @@ export function createMockRoom(opts: CreateMockRoomOptions): MockRoom {
     addMember(generateFakeUserId())
   }
 
+  client.store.storeRoom(room)
+
   return { addMember, members, pushMessage, pushReaction, redact, room, setMemberTyping }
 }
 
@@ -219,10 +246,11 @@ interface StubEventInput {
   ts: number
   type: string
   content: Record<string, unknown>
+  stateKey?: string
 }
 
 function mkStubEvent(input: StubEventInput): MatrixEvent {
-  const { content, eventId, roomId, sender, ts, type } = input
+  const { content, eventId, roomId, sender, ts, type, stateKey = crypto.randomUUID() } = input
 
   const event: Partial<Record<keyof MatrixEvent, unknown>> = {
     event: { content, type },
@@ -231,6 +259,7 @@ function mkStubEvent(input: StubEventInput): MatrixEvent {
     getId: () => eventId,
     getRoomId: () => roomId,
     getSender: () => sender,
+    getStateKey: () => stateKey,
     getTs: () => ts,
     getType: () => type,
     isBeingDecrypted: () => false,

@@ -17,8 +17,8 @@ const findReactionItem = (reaction: string | undefined) =>
   new DOMWrapper(document.querySelector(reactionItemSelector(reaction)))
 
 const mountViewer = async () => {
-  const mockRoom = createMockRoom({ id: 'reactionsViewer' })
-  mockClient({ rooms: [mockRoom] })
+  const client = mockClient()
+  const mockRoom = createMockRoom(client, { id: 'reactionsViewer' })
 
   const target = mockRoom.pushMessage({ body: 'hello' })
   GENERAL__DEFAULT_RECENT_REACTIONS.forEach((v, k) => {
@@ -62,8 +62,8 @@ describe('reactions', () => {
   })
 
   it('displays reaction item under message', async () => {
-    const mockRoom = createMockRoom({ id: 'reactions' })
-    mockClient({ rooms: [mockRoom] })
+    const client = mockClient()
+    const mockRoom = createMockRoom(client, { id: 'reactions' })
     const event = mockRoom.pushMessage()
     mockRoom.pushReaction(event, FIRST_REACTION)
 
@@ -73,8 +73,9 @@ describe('reactions', () => {
   })
 
   it('successfully reacts to message', async () => {
-    const mockRoom = createMockRoom({ id: 'reactions' })
-    const { sendEvent } = mockClient({ rooms: [mockRoom] })
+    const client = mockClient()
+    const mockRoom = createMockRoom(client, { id: 'reactions' })
+    const { sendEvent } = client
     const event = mockRoom.pushMessage()
 
     const reactions = await withSetup(
