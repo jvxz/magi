@@ -20,7 +20,7 @@ const sections = computed(() => {
     })
   }
 
-  const contextRoomIds = new Set(getPackScopeRoomIds(ctx.room.value))
+  const contextRoomIds = new Set(getPackScopeRoomIds(client.value, ctx.room.value))
   for (const pack of ctx.roomPackImages.packs.value) {
     const isEnabled = pack.roomId
       ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)

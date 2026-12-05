@@ -95,7 +95,8 @@ const gridId = `${scopeId}-grid`
 
 const isInputFocused = shallowRef(false)
 
-const roomPackImages = useRoomPackImage(() => getPackScopeRoomIds(props.room))
+const { client } = useMatrixClient()
+const roomPackImages = useRoomPackImage(() => getPackScopeRoomIds(client.value, props.room))
 
 watch(searchQuery, q => {
   if (q) activeSection.value = undefined

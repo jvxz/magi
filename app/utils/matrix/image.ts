@@ -68,6 +68,6 @@ export function getStickerName(event: MatrixEvent) {
   return event.getContent<StickerEventContent>().body
 }
 
-export function getPackScopeRoomIds(room: Room) {
-  return [room.roomId, ...getRoomParentSpaceIds(room)]
+export function getPackScopeRoomIds(client: MatrixClient, roomOrId: MaybeRoomOrId) {
+  return [resolveRoomId(roomOrId), ...getRoomAncestorSpaceIds(client, roomOrId)]
 }
