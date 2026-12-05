@@ -53,7 +53,7 @@ export function useRoomInput(roomInput: MaybeRefOrGetter<Room>, spaceInput?: May
     return new Map(roomSpace.children_state.filter(c => c.content.via?.length).map(c => [c.state_key, c.content.via]))
   })
 
-  const { allEmojis, getEmojisByShortcode } = useRoomPackImage(() => getPackScopeRoomIds(room.value))
+  const { allEmojis, getEmojisByShortcode } = useRoomPackImage(() => getPackScopeRoomIds(client.value, room.value))
 
   const { createSuggestion, filteredItems, highlightedIdx, listHeight, open, selectItem } =
     useEditorSuggestions<SuggestionItem>()
