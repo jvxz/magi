@@ -8,6 +8,10 @@ export function useRoomPackImage(roomIds: MaybeRefOrGetter<string[]>) {
   const { allPacks } = useUserImagePacks()
 
   const roomPacks = computed(() => {
+    // scope may come from m.space.child links in any joined space
+    for (const room of client.value.getRooms()) {
+      if (room.isSpaceRoom()) void getRevision(room.roomId)
+    }
     for (const id of toValue(roomIds)) {
       void getRevision(id)
     }
