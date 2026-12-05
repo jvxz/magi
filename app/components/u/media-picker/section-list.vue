@@ -25,7 +25,7 @@ const container = useTemplateRef<HTMLElement>('container')
 watch(activeSection, section => {
   if (!section) return
 
-  const sectionEl = unrefElement(container)?.querySelector(`[data-key="${section.key}"]`)
+  const sectionEl = unrefElement(container)?.querySelector(`[data-key="${CSS.escape(section.key)}"]`)
   if (sectionEl) sectionEl.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 })
 </script>
