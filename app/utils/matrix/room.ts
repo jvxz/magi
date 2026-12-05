@@ -339,6 +339,7 @@ export function getRoomAncestorSpaceIds(client: MatrixClient, roomOrId: MaybeRoo
 
   for (const id of queue) {
     for (const parentId of parentMap.get(id) ?? []) {
+      if (visited.has(parentId)) continue
       visited.add(parentId)
       queue.push(parentId)
     }
