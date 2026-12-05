@@ -509,13 +509,6 @@ export function parseRoomId(roomId: string) {
   }
 }
 
-export const isSpace = (room: Room) => room.isSpaceRoom()
-export const isDirect = (room: Room, a: RoomAxes) => !isSpace(room) && a.directRoomIds.has(room.roomId)
-export const isGroup = (room: Room, a: RoomAxes) => !isSpace(room) && !a.directRoomIds.has(room.roomId)
-export const isOrphan = (room: Room, a: RoomAxes) => !a.inSpaceRoomIds.has(room.roomId)
-export const isInvite = (room: Room) => room.getMyMembership() === KnownMembership.Invite
-export const isEncrypted = (room: Room) => room.hasEncryptionStateEvent()
-
 // https://github.com/cinnyapp/cinny/blob/80fd8863c9a07e89d6a2037e3e196cd8f372a2b1/src/app/utils/room.ts#L67-L73
 export const isDirectInvite = (room: Room | undefined, myUserId: string | undefined) => {
   if (!room || !myUserId) return false
