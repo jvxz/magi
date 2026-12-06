@@ -4,14 +4,14 @@ import type { HTMLAttributes } from 'vue'
 
 import { useForwardPropsEmits } from 'reka-ui'
 
-export interface UImgButtonProps extends PrimitiveProps {
+export interface UEditAvatarButtonProps extends PrimitiveProps {
   class?: HTMLAttributes['class']
   visible?: boolean
   icon?: string
   disabled?: boolean
 }
 
-const props = withDefaults(defineProps<UImgButtonProps>(), {
+const props = withDefaults(defineProps<UEditAvatarButtonProps>(), {
   as: 'button',
   icon: ICON__EDIT,
   visible: true,
@@ -29,8 +29,8 @@ const handleClick = () => openDialog('editAvatar', { onAction: (url, file) => em
   <Primitive
     v-if="visible"
     v-bind="forwarded"
-    :class="cn('relative of-clip cursor-pointer group/img-button', props.class)"
-    data-slot="img-button"
+    :class="cn('relative of-clip cursor-pointer group/edit-avatar-button', props.class)"
+    data-slot="edit-avatar-button"
     @click="handleClick"
   >
     <slot />
@@ -39,7 +39,7 @@ const handleClick = () => openDialog('editAvatar', { onAction: (url, file) => em
       aria-hidden
       :class="
         cn(
-          'absolute inset-0 size-full pointer-events-none invisible bg-hover-overlay group-hover/img-button:visible data-[state=loading]:visible ',
+          'absolute inset-0 size-full pointer-events-none invisible bg-hover-overlay group-hover/edit-avatar-button:visible data-[state=loading]:visible ',
         )
       "
     >
