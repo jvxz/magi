@@ -1,22 +1,11 @@
-import { KnownMembership } from 'matrix-js-sdk'
-
 export function useRoomMemberCount(roomOrId: MaybeRefOrGetter<MaybeRoomOrId | undefined>) {
   const room = useRoom(roomOrId)
-  const count = shallowRef(room.value?.getJoinedMemberCount() ?? undefined)
-  const { onRoomMembership } = useMatrixHooks()
 
-  const update = () => (count.value = room.value?.getJoinedMemberCount() ?? undefined)
+  const summaryEpoch = shallowRef(0)
+  useRoomHooks(room, { onSummary: () => summaryEpoch.value++ })
 
-  onRoomMembership(async (event, member, oldMembership) => {
-    if (member.roomId === room.value?.roomId) {
-      const { type } = parseMembershipEvent(event)
-      if (type === 'join') count.value = (count.value ?? 0) + 1
-      else if (type === 'leave' || type === 'kick') count.value = (count.value ?? 0) - 1
-      else if (type === 'ban' && oldMembership === KnownMembership.Join) count.value = (count.value ?? 0) - 1
-      else update()
-    }
+  return useMatrixComputed('onRoomMembership', () => {
+    void summaryEpoch.value
+    return room.value?.getJoinedMemberCount()
   })
-  watch(room, update)
-
-  return count
 }
