@@ -17,7 +17,7 @@ const url = useResolveImageUrl(() => content.value?.url, { size: 'full' })
     class="my-1 rounded max-w-72"
   >
     <Img
-      class="block max-w-full"
+      class="max-w-full block"
       :alt="content.body"
       :src="url"
       :width="content.info?.w"
