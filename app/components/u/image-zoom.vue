@@ -27,6 +27,6 @@ const handleClick = (e: Event) => {
     @click="handleClick"
   >
     <slot />
-    <div aria-hidden class="inset-0 absolute hover:bg-hover-overlay" />
+    <div aria-hidden="true" class="inset-0 absolute hover:bg-hover-overlay" />
   </Primitive>
 </template>

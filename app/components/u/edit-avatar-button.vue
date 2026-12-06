@@ -36,7 +36,7 @@ const handleClick = () => openDialog('editAvatar', { onAction: (url, file) => em
     <slot />
 
     <div
-      aria-hidden
+      aria-hidden="true"
       :class="
         cn(
           'absolute inset-0 size-full pointer-events-none invisible bg-hover-overlay group-hover/edit-avatar-button:visible data-[state=loading]:visible ',
