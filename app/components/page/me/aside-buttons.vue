@@ -15,23 +15,18 @@ const toggle = computed({
 const displayMode = useScopedLocalStorage<AsideDisplayMode>('asideDisplayMode', 'all')
 provide(INJECTION_KEY__DISPLAY_MODE, displayMode)
 
-const rooms = useRooms(
-  (room, axes) => {
-    switch (displayMode.value) {
-      case 'all':
-        return isDirect(room, axes) || (isGroup(room, axes) && isOrphan(room, axes))
-      case 'direct':
-        return isDirect(room, axes)
-      case 'loose':
-        return isGroup(room, axes) && isOrphan(room, axes) && getRoomParentSpaceIds(room).length > 0
-      case 'orphan':
-        return isGroup(room, axes) && isOrphan(room, axes) && getRoomParentSpaceIds(room).length === 0
-    }
-  },
-  {
-    watch: [displayMode],
-  },
-)
+const rooms = useRooms((room, axes) => {
+  switch (displayMode.value) {
+    case 'all':
+      return isDirect(room, axes) || (isGroup(room, axes) && isOrphan(room, axes))
+    case 'direct':
+      return isDirect(room, axes)
+    case 'loose':
+      return isGroup(room, axes) && isOrphan(room, axes) && getRoomParentSpaceIds(room).length > 0
+    case 'orphan':
+      return isGroup(room, axes) && isOrphan(room, axes) && getRoomParentSpaceIds(room).length === 0
+  }
+})
 </script>
 
 <template>
