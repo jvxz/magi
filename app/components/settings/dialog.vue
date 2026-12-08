@@ -1,4 +1,6 @@
 <script lang="ts">
+import type { EventHookOn } from '@vueuse/core'
+
 import {
   SettingsContentAccessibility,
   SettingsContentAdvanced,
@@ -16,22 +18,63 @@ const settingComponentMap = {
   general: SettingsContentGeneral,
   messaging: SettingsContentMessaging,
 } satisfies Record<SettingsCategory, Component>
+
+export interface SettingsDialogContext {
+  hasUnsavedChanges: Ref<boolean>
+  tab: WritableComputedRef<SettingsCategory>
+  onConfirm: EventHookOn
+  onReset: EventHookOn
+  animatePrevent: () => void
+}
+
+export const [injectSettingsDialogContext, provideSettingsDialogContext] =
+  createContext<SettingsDialogContext>('SettingsDialog')
 </script>
 
 <script lang="ts" setup>
-const { open, searchQuery, tab } = useSettingsDialog()
+const { open, searchQuery } = useSettingsDialog()
 
-const visited = reactive(new Set<SettingsCategory>())
-watchImmediate(tab, t => visited.add(t))
+const hasUnsavedChanges = ref(false)
+const unsavedChangesAlert = useTemplateRef('alert')
+
+const dialogTab = ref(SETTINGS__DEFAULT_TAB)
+const tab = computed({
+  get: () => dialogTab.value,
+  set: newTab => {
+    if (hasUnsavedChanges.value) return unsavedChangesAlert.value?.animatePrevent()
+    else dialogTab.value = newTab
+  },
+})
 
 onUnmounted(() => {
   tab.value = SETTINGS__DEFAULT_TAB
   searchQuery.value = ''
 })
+
+const confirmHook = createEventHook()
+const resetHook = createEventHook()
+
+provideSettingsDialogContext({
+  animatePrevent: () => unsavedChangesAlert.value?.animatePrevent(),
+  hasUnsavedChanges,
+  onConfirm: confirmHook.on,
+  onReset: resetHook.on,
+  tab,
+})
 </script>
 
 <template>
-  <UDialogRoot v-model:open="open">
+  <UDialogRoot
+    v-model:open="open"
+    @before-update:open="
+      (_, { cancel }) => {
+        if (hasUnsavedChanges) {
+          cancel()
+          unsavedChangesAlert?.animatePrevent()
+        }
+      }
+    "
+  >
     <DialogPortal>
       <DialogOverlay :class="cn(overlayStyles)" />
 
@@ -47,6 +90,12 @@ onUnmounted(() => {
 
           <div class="flex flex-1 flex-col size-full">
             <component :is="settingComponentMap[tab]" />
+            <UDialogUnsavedChanges
+              @confirm="() => confirmHook.trigger()"
+              @reset="() => resetHook.trigger()"
+              ref="alert"
+              :show="hasUnsavedChanges"
+            />
           </div>
         </UDialogSidebarLayout>
       </UDialogContent>
