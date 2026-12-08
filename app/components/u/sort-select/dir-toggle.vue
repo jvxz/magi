@@ -25,7 +25,12 @@ function toggle() {
     type="button"
     data-slot="sort-select-dir-toggle"
     v-bind="props"
-    :class="cn('rounded-l-0 peer-hover:border-l-transparent', props.class)"
+    :class="
+      cn(
+        'rounded-l-0 peer-hover:(border-l-transparent z-auto) peer-open:(border-l-transparent z-auto)  z-1',
+        props.class,
+      )
+    "
     :aria-label="modelValue.dir === 'asc' ? 'Sort ascending' : 'Sort descending'"
     @click="toggle"
   >
