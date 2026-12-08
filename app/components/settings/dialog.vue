@@ -7,6 +7,7 @@ import {
   SettingsContentAppearance,
   SettingsContentDevices,
   SettingsContentMessaging,
+  SettingsContentEmojisStickers,
   SettingsContentGeneral,
 } from '#components'
 
@@ -15,6 +16,7 @@ const settingComponentMap = {
   advanced: SettingsContentAdvanced,
   appearance: SettingsContentAppearance,
   devices: SettingsContentDevices,
+  'emojis-stickers': SettingsContentEmojisStickers,
   general: SettingsContentGeneral,
   messaging: SettingsContentMessaging,
 } satisfies Record<SettingsCategory, Component>
