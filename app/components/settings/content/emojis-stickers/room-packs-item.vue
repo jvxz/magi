@@ -125,7 +125,7 @@ const handleDelete = () => {
               decoding="async"
               :alt="shortcode"
               class="size-8"
-              @error="e => ((e.target as HTMLImageElement).src = resolveImageUrl(image.url, { size: 'full' })!)"
+              @error.once="e => ((e.target as HTMLImageElement).src = resolveImageUrl(image.url, { size: 'full' })!)"
             />
           </UImageZoom>
 
