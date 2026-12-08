@@ -120,17 +120,15 @@ const unsavedChangesCard = useTemplateRef('unsavedChanges')
 
         <component :is="roomSettingComponents[selection]" v-if="selection" />
 
-        <Transition :name="unsavedChanges.isDirty.value ? 'flip-up' : 'flip-down'">
-          <UDialogUnsavedChanges
-            v-if="unsavedChanges.isDirty.value"
-            ref="unsavedChanges"
-            variant="raised"
-            :source-has-changes="unsavedChanges.sourceHasChanges.value"
-            :is-loading="isChangingSettings"
-            @reset="unsavedChanges.resetChanges()"
-            @confirm="attemptCommit"
-          />
-        </Transition>
+        <UDialogUnsavedChanges
+          ref="unsavedChanges"
+          variant="raised"
+          :show="unsavedChanges.isDirty.value"
+          :source-has-changes="unsavedChanges.sourceHasChanges.value"
+          :is-loading="isChangingSettings"
+          @reset="unsavedChanges.resetChanges()"
+          @confirm="attemptCommit"
+        />
       </UDialogSidebarLayout>
     </UDialogContent>
 
