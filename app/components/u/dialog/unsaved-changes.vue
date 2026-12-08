@@ -1,10 +1,6 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
 
-import { Transition } from 'vue'
-
-import { Slot } from '#components'
-
 import type { UCardRootProps } from '../card/root.vue'
 
 export interface UDialogUnsavedChangesProps extends UCardRootProps {

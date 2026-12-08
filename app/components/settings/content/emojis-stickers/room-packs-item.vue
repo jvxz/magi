@@ -59,7 +59,7 @@ const handleDelete = () => {
         </UCardGroupItemImage>
 
         <UCardGroupItemHeader class="flex-1">
-          <UCardGroupItemTitle class="flex items-center gap-1">
+          <UCardGroupItemTitle class="flex gap-1 items-center">
             <span>{{ packName }}</span>
 
             <UTooltipRoot v-if="isPackUsableAs(pack, 'emoticon')" disable-hoverable-content>
@@ -83,7 +83,7 @@ const handleDelete = () => {
 
             <UInlineSeparatorRoot />
 
-            <UButton @click="animatePrevent" variant="ghost-inline" class="text-xs font-normal" as-child>
+            <UButton variant="ghost-inline" class="text-xs font-normal" as-child @click="animatePrevent">
               <NuxtLink v-if="!hasUnsavedChanges" :to="getRoute(pack.roomId)">
                 {{ roomName }}
               </NuxtLink>
@@ -92,40 +92,40 @@ const handleDelete = () => {
           </UCardGroupItemDescription>
         </UCardGroupItemHeader>
 
-        <UCardGroupItemFooter class="shrink-0 flex items-center gap-2">
+        <UCardGroupItemFooter class="flex shrink-0 gap-2 items-center">
           <UCollapsibleTrigger
             size="icon"
             variant="ghost"
-            class="flex items-center justify-center text-muted-foreground reka-open:text-foreground hover:text-foreground"
+            class="text-muted-foreground flex items-center justify-center hover:text-foreground reka-open:text-foreground"
           >
             <UCollapsibleTriggerIcon />
           </UCollapsibleTrigger>
 
-          <UButton v-if="!hasPack" @click="handleAdd" size="icon">
+          <UButton v-if="!hasPack" size="icon" @click="handleAdd">
             <Icon :name="ICON__ADD" />
           </UButton>
 
-          <UButton v-else size="icon" @click="handleDelete" variant="danger">
+          <UButton v-else size="icon" variant="danger" @click="handleDelete">
             <Icon :name="ICON__DELETE" />
           </UButton>
         </UCardGroupItemFooter>
       </div>
 
-      <UCollapsibleContent class="flex flex-wrap flex-row pt-2 gap-4">
+      <UCollapsibleContent class="pt-2 flex flex-row flex-wrap gap-4">
         <div
           v-for="(image, shortcode) of pack.images"
           :key="image.url"
-          class="grow basis-[calc((100%-2rem)/3)] min-w-48 flex items-center gap-2"
+          class="flex grow basis-[calc((100%-2rem)/3)] gap-2 min-w-48 items-center"
         >
           <UImageZoom :payload="{ type: 'image', url: image.url, alt: shortcode }">
             <img
               square
               :src="resolveImageUrl(image.url, { size: 'small' })"
-              @error="e => ((e.target as HTMLImageElement).src = resolveImageUrl(image.url, { size: 'full' })!)"
               loading="lazy"
               decoding="async"
               :alt="shortcode"
               class="size-8"
+              @error="e => ((e.target as HTMLImageElement).src = resolveImageUrl(image.url, { size: 'full' })!)"
             />
           </UImageZoom>
 

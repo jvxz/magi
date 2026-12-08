@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { SortSelectModelValue } from '~/components/u/sort-select/root.vue'
-
 const { client } = useMatrixClient()
 const packs = useMatrixComputed(['onRoomStateUpdate', 'onRoomStateEvents'], () => getAllRoomImagePacks(client.value))
 
@@ -36,7 +34,7 @@ const sortedPacks = computed(() => {
 
 <template>
   <USettingGroupRoot>
-    <USettingGroupHeader class="flex-row items-center justify-between max-h-1lh">
+    <USettingGroupHeader class="flex-row max-h-1lh items-center justify-between">
       <span>Room packs</span>
       <USortSelectComposite
         v-model:model-value="sortState"
