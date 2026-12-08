@@ -3,8 +3,11 @@ import { useFilter } from 'reka-ui'
 
 import type { UInputRef } from '~/components/u/input.vue'
 
+import { injectSettingsDialogContext } from '../dialog.vue'
+
 const { self } = useSelf()
-const { searchQuery, tab } = useSettingsDialog()
+const { searchQuery } = useSettingsDialog()
+const { tab } = injectSettingsDialogContext()
 
 const inputRef = useTemplateRef<UInputRef>('input')
 onStartTyping(() => inputRef.value?.$el?.focus())
@@ -55,7 +58,7 @@ const filteredCategories = computed(() =>
       />
     </div>
 
-    <UDialogSidebarLayoutGroup :model-value="tab">
+    <UDialogSidebarLayoutGroup v-model:model-value="tab">
       <UDialogSidebarLayoutGroupItem
         v-for="entry in filteredCategories"
         :key="entry.key"
