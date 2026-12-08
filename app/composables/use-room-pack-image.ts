@@ -1,12 +1,17 @@
 import type { Room } from 'matrix-js-sdk'
 
-export function useRoomEmoji(roomIds: MaybeRefOrGetter<string[]>) {
+export function useRoomPackImage(roomIds: MaybeRefOrGetter<string[]>) {
   const { client } = useMatrixClient()
   const { getRevision } = useRoomRevisions()
-  const { account, unicode } = useEmoji()
-  const { allEmojiPacks } = useUserImagePacks()
+  const { account: accountEmojis, unicode: unicodeEmojis } = useEmoji()
+  const { account: accountStickers } = useSticker()
+  const { allPacks } = useUserImagePacks()
 
   const roomPacks = computed(() => {
+    // scope may come from m.space.child links in any joined space
+    for (const room of client.value.getRooms()) {
+      if (room.isSpaceRoom()) void getRevision(room.roomId)
+    }
     for (const id of toValue(roomIds)) {
       void getRevision(id)
     }
@@ -17,21 +22,27 @@ export function useRoomEmoji(roomIds: MaybeRefOrGetter<string[]>) {
 
     const imagePackEvents = rooms.flatMap(getRoomImagePacks)
     const formattedPacks = imagePackEvents.map(e => formatImagePack(e)).filter(isDefined) as ImagePack[]
-    return formattedPacks.filter(p => !p.usage?.length || p.usage.includes('emoticon'))
+    return formattedPacks
   })
 
-  const roomEmojis = computed(() => roomPacks.value.flatMap(fromImagePack))
+  const roomEmojis = computed(() =>
+    roomPacks.value.filter(p => isPackUsableAs(p, 'emoticon')).flatMap(getEmojiFromImagePack),
+  )
+  const roomStickers = computed(() =>
+    roomPacks.value.filter(p => isPackUsableAs(p, 'sticker')).flatMap(getStickerFromImagePack),
+  )
 
   // skip account packs already shown as room packs
   const packs = computed(() => {
     const roomPackIds = new Set(roomPacks.value.map(p => p.id))
-    return [...roomPacks.value, ...allEmojiPacks.value.filter(p => !roomPackIds.has(p.id))]
+    return [...roomPacks.value, ...allPacks.value.filter(p => !roomPackIds.has(p.id))]
   })
 
   const allEmojis = computed(() => {
     const seen = new Set<string>()
     const emojis: Emoji[] = []
-    for (const e of [...roomEmojis.value, ...account.value, ...unicode.value]) {
+
+    for (const e of [...roomEmojis.value, ...accountEmojis.value, ...unicodeEmojis.value]) {
       if (seen.has(e.key)) continue
       seen.add(e.key)
       emojis.push(e)
@@ -39,9 +50,23 @@ export function useRoomEmoji(roomIds: MaybeRefOrGetter<string[]>) {
     return emojis
   })
 
+  const allStickers = computed(() => {
+    const seen = new Set<string>()
+    const stickers: Sticker[] = []
+
+    for (const e of [...roomStickers.value, ...accountStickers.value]) {
+      if (seen.has(e.key)) continue
+      seen.add(e.key)
+      stickers.push(e)
+    }
+    return stickers
+  })
+
   const emojiMap = computed(() => emojiListToMap(allEmojis.value))
+  const stickerMap = computed(() => stickerListToMap(allStickers.value))
 
   const getEmojiById = (id: string) => emojiMap.value.get(id)
+  const getStickerById = (id: string) => stickerMap.value.get(id)
 
   const getEmojisByShortcode = (shortcode: string) => {
     const arr: Emoji[] = []
@@ -66,5 +91,15 @@ export function useRoomEmoji(roomIds: MaybeRefOrGetter<string[]>) {
 
   const getEmojiByReaction = (reaction: Reaction) => reactionMap.value.get(reaction)
 
-  return { allEmojis, emojiMap, getEmojiById, getEmojiByReaction, getEmojisByShortcode, packs, roomEmojis }
+  return {
+    allEmojis,
+    allStickers,
+    emojiMap,
+    getEmojiById,
+    getEmojiByReaction,
+    getEmojisByShortcode,
+    getStickerById,
+    packs,
+    roomEmojis,
+  }
 }

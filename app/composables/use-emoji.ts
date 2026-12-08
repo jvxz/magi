@@ -12,8 +12,8 @@ export const useEmoji = createGlobalState(() => {
   const { allEmojiPacks } = useUserImagePacks()
   const { emojiData } = useEmojibase()
 
-  const account = computed(() => allEmojiPacks.value.flatMap(fromImagePack))
-  const unicode = computed(() => emojiData.value?.emojis.map(fromCompactEmoji) ?? [])
+  const account = computed(() => allEmojiPacks.value.flatMap(getEmojiFromImagePack))
+  const unicode = computed(() => emojiData.value?.emojis.map(getEmojiFromCompactEmoji) ?? [])
 
   const accountByShortcode = computed(() => emojiListToMap(account.value))
 

@@ -2,6 +2,8 @@ import type { StateEvents } from 'matrix-js-sdk'
 
 import { HistoryVisibility, AuthType, EventType, JoinRule } from 'matrix-js-sdk'
 
+import type { AvatarImageSize } from '../../utils/matrix/types'
+
 // https://github.com/cinnyapp/cinny/blob/5e00d517ebd6b77663e41bcbe888b37df6d3b3d9/src/app/hooks/useAccountManagement.ts#L6-L11
 export const MATRIX__ACCOUNT_MANAGEMENT_ACTIONS = {
   ACCOUNT_DEACTIVATE: 'org.matrix.account_deactivate',
