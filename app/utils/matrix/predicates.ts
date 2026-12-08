@@ -14,3 +14,8 @@ export const isRoomAlias = (input: string): boolean => REGEX__MATRIX_ROOM_ALIAS.
 export const isJoined = (room: Room) => room.getMyMembership() === KnownMembership.Join
 export const isMatrixError = (value: unknown): value is MatrixError => value instanceof MatrixError
 export const isMxcUrl = (input: string) => parseURL(input).protocol === 'mxc:'
+export const isResolvedMxcUrl = (input: string, baseUrl: string) => {
+  const url = parseURL(input)
+  const base = parseURL(baseUrl)
+  return url.protocol === base.protocol && url.host === base.host && REGEX__MATRIX_MEDIA_PATH.test(url.pathname)
+}

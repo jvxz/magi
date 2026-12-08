@@ -9,6 +9,7 @@ export const REGEX__EMOJI_HEXCODE_UPLUS = /^U\+/i
 export const REGEX__EMOJI_SHORTCODE = /[a-z0-9]/i
 export const REGEX__EMOJI_STRICT = /(\p{RGI_Emoji})/v
 export const REGEX__EMOJI_VARIATION = /[\uFE00-\uFE0F]/gu
+export const REGEX__MATRIX_MEDIA_PATH = /^\/_matrix\/(?:client\/v1\/media|media\/(?:v3|r0))\/(?:download|thumbnail)\//
 export const REGEX__MATRIX_ROOM_ALIAS =
   /^#[^\0:\uD800-\uDFFF]+:(?:\[[0-9A-F:.]{2,45}\]|[0-9A-Z.-]{1,255})(?::\d{1,5})?$/iu
 export const REGEX__MXID = /^([@$+#])([^\s:]*):(\S+)$/
