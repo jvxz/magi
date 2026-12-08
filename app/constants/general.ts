@@ -31,6 +31,7 @@ export const GENERAL__SORT_SELECT_OPTIONS = [
   'date-created',
   'last-active',
   'verified',
+  'enabled',
 ] as const
 
 export const GENERAL__TOAST_EXIT_MS = 150
