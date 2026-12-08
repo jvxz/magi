@@ -12,6 +12,22 @@ export interface ImagePack extends ImagePackMeta {
   images: Record<string, PackImage>
 }
 
+export function getAllRoomImagePacks(client: MatrixClient) {
+  const rooms = client.getRooms()
+  const formattedPacks = new Map<string, ImagePack>()
+  for (const room of rooms) {
+    const events = getRoomImagePacks(room)
+
+    for (const event of events) {
+      const formatted = formatImagePack(event)
+      if (!formatted) continue
+
+      formattedPacks.set(formatted.id, formatted)
+    }
+  }
+  return formattedPacks
+}
+
 export function getRoomImagePacks(room: Room) {
   return getStateEvents(room, CustomEventType.PoniesRoomEmotes as any)
 }
@@ -33,6 +49,8 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
     return
 
   const { images, pack } = event.getContent<ImagePackContent>()
+  if (images === undefined && pack === undefined) return undefined
+
   const roomId = event.getRoomId()
   const stateKey = event.getStateKey() ?? ''
   const id = roomId ? getImagePackId(roomId, stateKey) : 'user'
@@ -61,6 +79,16 @@ export function isPackGlobal(client: MatrixClient, pack: ImagePack) {
   if (!entry) return false
 
   return !!entry[pack.stateKey]
+}
+
+export function resolveImagePackName(pack: ImagePack) {
+  return pack.display_name ?? pack.stateKey
+}
+
+export function resolveImagePackAvatar(pack: ImagePack) {
+  const firstImageKey = objectKeys(pack.images)[0]
+  const firstImage = firstImageKey ? pack.images[firstImageKey] : undefined
+  return pack.avatar_url ?? firstImage?.url
 }
 
 export function getStickerName(event: MatrixEvent) {
