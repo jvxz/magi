@@ -93,10 +93,10 @@ provideSettingsDialogContext({
           <div class="flex flex-1 flex-col size-full">
             <component :is="settingComponentMap[tab]" />
             <UDialogUnsavedChanges
-              @confirm="() => confirmHook.trigger()"
-              @reset="() => resetHook.trigger()"
               ref="alert"
               :show="hasUnsavedChanges"
+              @confirm="() => confirmHook.trigger()"
+              @reset="() => resetHook.trigger()"
             />
           </div>
         </UDialogSidebarLayout>
