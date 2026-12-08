@@ -5,7 +5,7 @@ export interface UCardTitleProps extends PrimitiveProps {
   class?: HTMLAttributes['class']
 }
 
-const props = defineProps<UCardTitleProps>()
+const props = withDefaults(defineProps<UCardTitleProps>(), { as: 'p' })
 
 const delegated = reactiveOmit(props, 'class')
 </script>
