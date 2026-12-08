@@ -23,7 +23,9 @@ export type ResolveImageUrlOpts = Partial<
   { baseUrl?: string; animated?: boolean; size?: AvatarImageSize } & MxcToHttpsOptions
 >
 export function resolveImageUrl(imageUrl: string | undefined, opts: ResolveImageUrlOpts = {}) {
-  if (!imageUrl || !isMxcUrl(imageUrl)) return undefined
+  if (!imageUrl) return undefined
+  if (opts.baseUrl && isResolvedMxcUrl(imageUrl, opts.baseUrl)) return imageUrl
+  if (!isMxcUrl(imageUrl)) return undefined
 
   const size = opts?.size ? MATRIX__AVATAR_IMAGE_SIZE_VALUES[opts.size] : MATRIX__AVATAR_IMAGE_SIZE_VALUES.medium
 
