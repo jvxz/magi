@@ -1,11 +1,14 @@
 <script lang="ts" setup>
-import { injectSettingsDialogContext } from '../../dialog.vue'
-import { injectSettingsContentEmojisStickersContext } from '../emojis-stickers.vue'
-
-const { pack } = defineProps<{ pack: ImagePack }>()
-
-const { animatePrevent, hasUnsavedChanges } = injectSettingsDialogContext()
-const { unsavedChanges } = injectSettingsContentEmojisStickersContext()
+const { pack } = defineProps<{
+  pack: ImagePack
+  linksEnabled: boolean
+  hasPack: boolean
+}>()
+const emit = defineEmits<{
+  linkAbort: []
+  addPack: [pack: ImagePack]
+  removePack: [pack: ImagePack]
+}>()
 
 const { getRoute } = useRoomNavigation()
 
@@ -21,24 +24,8 @@ const roomName = useRoomComputed(
 )
 const packName = computed(() => resolveImagePackName(pack))
 
-const hasPack = computed(() => !!unsavedChanges.unsavedChanges.value.rooms[pack.roomId]?.[pack.stateKey])
-
 const resolveImageUrl = useResolveImageUrlFn()
 const avatarUrl = computed(() => resolveImagePackAvatar(pack))
-
-const handleAdd = () => {
-  const newContent = addUserRoomImagePacks(unsavedChanges.unsavedChanges.value, [
-    { packIds: [pack.stateKey], roomId: pack.roomId },
-  ])
-  unsavedChanges.unsavedChanges.value = newContent
-}
-
-const handleDelete = () => {
-  const newContent = removeUserRoomImagePacks(unsavedChanges.unsavedChanges.value, [
-    { packIds: [pack.stateKey], roomId: pack.roomId },
-  ])
-  unsavedChanges.unsavedChanges.value = newContent
-}
 </script>
 
 <template>
@@ -83,8 +70,17 @@ const handleDelete = () => {
 
             <UInlineSeparatorRoot />
 
-            <UButton variant="ghost-inline" class="text-xs font-normal" as-child @click="animatePrevent">
-              <NuxtLink v-if="!hasUnsavedChanges" :to="getRoute(pack.roomId)">
+            <UButton
+              variant="ghost-inline"
+              class="text-xs font-normal"
+              as-child
+              @click="
+                () => {
+                  if (!linksEnabled) emit('linkAbort')
+                }
+              "
+            >
+              <NuxtLink v-if="linksEnabled" :to="getRoute(pack.roomId)">
                 {{ roomName }}
               </NuxtLink>
               <span v-else>{{ roomName }}</span>
@@ -101,11 +97,11 @@ const handleDelete = () => {
             <UCollapsibleTriggerIcon />
           </UCollapsibleTrigger>
 
-          <UButton v-if="!hasPack" size="icon" @click="handleAdd">
+          <UButton v-if="!hasPack" size="icon" @click="emit('addPack', pack)">
             <Icon :name="ICON__ADD" />
           </UButton>
 
-          <UButton v-else size="icon" variant="danger" @click="handleDelete">
+          <UButton v-else size="icon" variant="danger" @click="emit('removePack', pack)">
             <Icon :name="ICON__DELETE" />
           </UButton>
         </UCardGroupItemFooter>
