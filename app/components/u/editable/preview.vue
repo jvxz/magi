@@ -22,7 +22,7 @@ const delegated = reactiveOmit(props, ['class'])
     :class="
       cn(
         buttonVariants({ variant: 'ghost' }),
-        'text-base px-1 font-normal py-0 text-foreground underline decoration-dotted',
+        'text-base px-1 font-normal py-0 text-foreground underline decoration-dotted cursor-text',
         props.class,
       )
     "

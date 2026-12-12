@@ -11,7 +11,7 @@ export interface USortSelectCompositeEmits {
 }
 export type USortSelectCompositeProps = USortSelectRootProps &
   USortSelectTriggerProps &
-  Pick<SelectContentProps, 'collisionPadding' | 'sideOffset' | 'alignOffset'> & {
+  Pick<SelectContentProps, 'collisionPadding' | 'sideOffset' | 'alignOffset' | 'align' | 'side'> & {
     ui?: DefineClasses<'trigger' | 'toggle' | 'content' | 'root'>
   }
 
@@ -34,7 +34,7 @@ const forwarded = useForwardPropsEmits(delegated, emits)
 <template>
   <USortSelectRoot v-bind="forwarded" :class="ui?.root" :disabled data-slot="sort-select">
     <USortSelectTrigger :class="ui?.trigger" :variant :size :reference :disabled />
-    <USortSelectContent :class="ui?.content" :collision-padding :align-offset :side-offset />
+    <USortSelectContent :class="ui?.content" :side :align :collision-padding :align-offset :side-offset />
     <USortSelectDirToggle :class="ui?.toggle" :variant :size :disabled />
   </USortSelectRoot>
 </template>

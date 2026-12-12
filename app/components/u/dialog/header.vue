@@ -6,6 +6,7 @@ export type UDialogHeaderProps = PrimitiveProps & {
   withClose?: boolean
   closeDisabled?: boolean
   ui?: DefineClasses<'container' | 'closeButton'>
+  variant?: DialogHeaderVariants['variant']
 }
 
 const props = withDefaults(defineProps<UDialogHeaderProps>(), { as: 'header', withClose: true })
@@ -14,10 +15,7 @@ const delegated = reactiveOmit(props, ['closeDisabled', 'withClose', 'class', 'u
 </script>
 
 <template>
-  <Primitive
-    v-bind="delegated"
-    :class="cn('gap-1 mb-4 shrink-0 text-center sm:text-left flex flex-col', props.class, ui?.container)"
-  >
+  <Primitive v-bind="delegated" :class="cn(dialogHeaderStyles({ variant }), props.class, ui?.container)">
     <slot />
     <DialogClose v-if="withClose" as-child>
       <UButton
