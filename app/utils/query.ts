@@ -42,6 +42,7 @@ export const $mk = {
   createRoom: () => defineKey('createRoom'),
   deleteDevice: () => defineKey('deleteDevice'),
   editAccountData: () => defineKey('editAccountData'),
+  editRoomImagePack: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('editRoomImagePack', toRef(roomId)),
   invite: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('invite', toRef(roomId)),
   joinRoom: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('joinRoom', toRef(roomId)),
   leaveRoom: (roomId: MaybeRefOrGetter<string | undefined>) => defineKey('leaveRoom', toRef(roomId)),
