@@ -20,6 +20,11 @@ export interface UserImagePack extends ImagePackBase {
 
 export type ImagePack = RoomImagePack | UserImagePack
 
+export function getUserImagePack(client: MatrixClient) {
+  const pack = client.getAccountData(AccountDataEvent.PoniesUserEmotes)
+  return pack ? formatImagePack(pack) : undefined
+}
+
 export function getAllRoomImagePacks(client: MatrixClient) {
   const rooms = client.getRooms()
   const formattedPacks = new Map<string, RoomImagePack>()
@@ -34,6 +39,14 @@ export function getAllRoomImagePacks(client: MatrixClient) {
     }
   }
   return formattedPacks
+}
+
+export function getAllImagePacks(client: MatrixClient) {
+  const roomPacks = getAllRoomImagePacks(client)
+  const userPack = getUserImagePack(client)
+  if (!userPack) return roomPacks
+
+  return new Map<string, ImagePack>([...roomPacks, [userPack.id, userPack]])
 }
 
 export function getRoomImagePacks(room: Room) {
