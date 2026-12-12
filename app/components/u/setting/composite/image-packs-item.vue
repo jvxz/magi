@@ -78,7 +78,7 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
       </UCardGroupItemHeader>
 
       <UCardGroupItemFooter class="flex shrink-0 gap-2 items-center">
-        <UButton @click="openDialog('viewImagePack', { pack })" size="icon" variant="ghost">
+        <UButton size="icon" variant="ghost" @click="openDialog('viewImagePack', { pack })">
           <Icon :name="ICON__GO" />
         </UButton>
 
