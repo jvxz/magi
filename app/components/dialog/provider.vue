@@ -9,6 +9,7 @@ import {
   DialogText,
   DialogEditImage,
   DialogReactionsViewer,
+  DialogViewImagePack,
   DialogEnableImagePack,
 } from '#components'
 
@@ -25,6 +26,7 @@ const dialogs: Record<GlobalDialog, Component> = {
   reactionsViewer: DialogReactionsViewer,
   roomSettings: DialogRoomSettings,
   text: DialogText,
+  viewImagePack: DialogViewImagePack,
 }
 </script>
 
