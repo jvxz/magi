@@ -114,6 +114,10 @@ export function resolveImagePackName(pack: ImagePack) {
   return pack.display_name ?? pack.stateKey
 }
 
+export function resolveImagePackLength(pack: ImagePack) {
+  return Object.keys(pack.images).length
+}
+
 export function resolveImagePackAvatar(pack: ImagePack) {
   const firstImageKey = objectKeys(pack.images)[0]
   const firstImage = firstImageKey ? pack.images[firstImageKey] : undefined
