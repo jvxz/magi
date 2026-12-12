@@ -2,6 +2,7 @@
 export interface USettingCompositeImagePacksProps<T extends ImagePack> {
   packs: Map<string, T>
   isEnabled: (pack: T) => boolean
+  isTogglable: (pack: T) => boolean
   sortRegion: string
   label: string
   linksEnabled?: boolean
@@ -62,6 +63,7 @@ const sortedPacks = computed(() => {
             :pack
             :links-enabled
             :has-pack="isEnabled(pack)"
+            :togglable="isTogglable(pack)"
             @link-abort="emit('linkAbort')"
             @add-pack="emit('addPack', $event)"
             @remove-pack="emit('removePack', $event)"

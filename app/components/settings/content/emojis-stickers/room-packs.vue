@@ -27,8 +27,10 @@ const handleRemove = (pack: RoomImagePack) => {
   <USettingCompositeImagePacks
     label="Room packs"
     sort-region="userSettingsRoomPacks"
+    editable
     :packs
     :is-enabled
+    :is-togglable="() => true"
     :links-enabled="!hasUnsavedChanges"
     @link-abort="animatePrevent"
     @add-pack="handleAdd"
