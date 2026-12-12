@@ -32,6 +32,7 @@ provideSettingsContentEmojisStickersContext({
 
 <template>
   <SettingsContentLayout>
+    <SettingsContentEmojisStickersUserPack />
     <SettingsContentEmojisStickersRoomPacks />
   </SettingsContentLayout>
 </template>

@@ -3,6 +3,7 @@ const { pack } = defineProps<{
   pack: T
   linksEnabled: boolean
   hasPack: boolean
+  togglable: boolean
 }>()
 const emit = defineEmits<{
   linkAbort: []
@@ -54,23 +55,25 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
         <UCardGroupItemDescription>
           <span>{{ objectKeys(pack.images).length }} images</span>
 
-          <UInlineSeparatorRoot />
+          <template v-if="roomName">
+            <UInlineSeparatorRoot />
 
-          <UButton
-            variant="ghost-inline"
-            class="text-xs font-normal"
-            as-child
-            @click="
-              () => {
-                if (!linksEnabled) emit('linkAbort')
-              }
-            "
-          >
-            <NuxtLink v-if="linksEnabled && roomId" :to="getRoute(roomId)">
-              {{ roomName }}
-            </NuxtLink>
-            <span v-else>{{ roomName }}</span>
-          </UButton>
+            <UButton
+              variant="ghost-inline"
+              class="text-xs font-normal"
+              as-child
+              @click="
+                () => {
+                  if (!linksEnabled) emit('linkAbort')
+                }
+              "
+            >
+              <NuxtLink v-if="linksEnabled && roomId" :to="getRoute(roomId)">
+                {{ roomName }}
+              </NuxtLink>
+              <span v-else>{{ roomName }}</span>
+            </UButton>
+          </template>
         </UCardGroupItemDescription>
       </UCardGroupItemHeader>
 
@@ -79,13 +82,15 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
           <Icon :name="ICON__GO" />
         </UButton>
 
-        <UButton v-if="!hasPack" size="icon" @click="emit('addPack', pack)">
-          <Icon :name="ICON__ADD" />
-        </UButton>
+        <template v-if="togglable">
+          <UButton v-if="!hasPack" size="icon" @click="emit('addPack', pack)">
+            <Icon :name="ICON__ADD" />
+          </UButton>
 
-        <UButton v-else size="icon" variant="danger" @click="emit('removePack', pack)">
-          <Icon :name="ICON__DELETE" />
-        </UButton>
+          <UButton v-else size="icon" variant="danger" @click="emit('removePack', pack)">
+            <Icon :name="ICON__DELETE" />
+          </UButton>
+        </template>
       </UCardGroupItemFooter>
     </div>
   </UCardGroupItem>
