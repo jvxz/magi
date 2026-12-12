@@ -15,11 +15,16 @@ export const useListVirtualizer = <T>(
     estimateSize,
     getItemKey,
     scrollMargin,
+    gap,
     ...opts
-  }: Omit<ListVirtualizerOptions, 'count' | 'getScrollElement' | 'estimateSize' | 'getItemKey' | 'scrollMargin'> & {
+  }: Omit<
+    ListVirtualizerOptions,
+    'gap' | 'count' | 'getScrollElement' | 'estimateSize' | 'getItemKey' | 'scrollMargin'
+  > & {
     estimateSize: (item: T, index: number) => number
     getItemKey: (item: T) => number | string
     scrollMargin?: MaybeRefOrGetter<number>
+    gap?: MaybeRefOrGetter<number | undefined>
   },
 ) =>
   useVirtualizer(
@@ -30,6 +35,7 @@ export const useListVirtualizer = <T>(
       return {
         count: listValue.length,
         estimateSize: i => estimateSize(listValue[i]!, i),
+        gap: toValue(gap),
         getItemKey: i => getItemKey(listValue[i]!),
         getScrollElement: () => scrollElementValue,
         overscan: 5,
