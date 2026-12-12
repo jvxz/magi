@@ -3,6 +3,7 @@ import { isEqual } from 'es-toolkit'
 export function useUnsavedChanges<T extends object>(
   source: Ref<T>,
   onCommit: (draft: T) => unknown | Promise<unknown>,
+  normalize: (value: T) => { [K in keyof T]: unknown } = v => v,
 ) {
   const { cloned: unsavedChanges, sync } = useCloned(source, { manual: true })
   const baseline = shallowRef(source.value)
@@ -21,9 +22,11 @@ export function useUnsavedChanges<T extends object>(
 
   watch(source, current => {
     const next = { ...baseline.value }
+    const draft = normalize(unsavedChanges.value)
+    const incoming = normalize(current)
 
     for (const key of objectKeys<T>(current)) {
-      const conflicts = changedKeys.value.has(key) && !isEqual(unsavedChanges.value[key], current[key])
+      const conflicts = changedKeys.value.has(key) && !isEqual(draft[key], incoming[key])
       if (conflicts) continue
 
       next[key] = current[key]

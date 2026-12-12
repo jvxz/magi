@@ -1,15 +1,10 @@
-export function useResolveImageUrl(
-  url: MaybeRefOrGetter<string | undefined>,
-  opts?: MaybeRefOrGetter<ResolveImageUrlOpts>,
-) {
-  const urlRef = toRef(url)
-  const optsRef = toRef(opts)
+export function useResolveImageUrlFn() {
   const { client } = useMatrixClient()
   const reducedMotion = usePreferredReducedMotion()
 
-  const resolvedUrl = computed(() =>
+  return (url: string | undefined, opts?: ResolveImageUrlOpts) =>
     resolveImageUrl(
-      urlRef.value,
+      url,
       merge<ResolveImageUrlOpts, ResolveImageUrlOpts>(
         {
           allowDirectLinks: true,
@@ -18,10 +13,20 @@ export function useResolveImageUrl(
           baseUrl: client.value.getHomeserverUrl(),
           useAuthentication: true,
         },
-        optsRef.value ?? {},
+        opts ?? {},
       ),
-    ),
-  )
+    )
+}
+
+export function useResolveImageUrl(
+  url: MaybeRefOrGetter<string | undefined>,
+  opts?: MaybeRefOrGetter<ResolveImageUrlOpts>,
+) {
+  const urlRef = toRef(url)
+  const optsRef = toRef(opts)
+  const resolveImageUrl = useResolveImageUrlFn()
+
+  const resolvedUrl = computed(() => resolveImageUrl(urlRef.value, optsRef.value))
 
   return resolvedUrl
 }

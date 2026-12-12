@@ -7,8 +7,9 @@ import {
   DialogInvite,
   DialogLeave,
   DialogText,
-  DialogEditAvatar,
+  DialogEditImage,
   DialogReactionsViewer,
+  DialogViewImagePack,
   DialogEnableImagePack,
 } from '#components'
 
@@ -17,7 +18,7 @@ const { stack } = useGlobalDialog()
 const dialogs: Record<GlobalDialog, Component> = {
   codeViewer: DialogCodeViewer,
   deleteMessage: DialogDeleteMessage,
-  editAvatar: DialogEditAvatar,
+  editImage: DialogEditImage,
   enableImagePack: DialogEnableImagePack,
   image: DialogImage,
   invite: DialogInvite,
@@ -25,6 +26,7 @@ const dialogs: Record<GlobalDialog, Component> = {
   reactionsViewer: DialogReactionsViewer,
   roomSettings: DialogRoomSettings,
   text: DialogText,
+  viewImagePack: DialogViewImagePack,
 }
 </script>
 

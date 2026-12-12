@@ -120,38 +120,15 @@ const unsavedChangesCard = useTemplateRef('unsavedChanges')
 
         <component :is="roomSettingComponents[selection]" v-if="selection" />
 
-        <Transition :name="unsavedChanges.isDirty.value ? 'flip-up' : 'flip-down'">
-          <UDialogUnsavedChanges
-            v-if="unsavedChanges.isDirty.value"
-            ref="unsavedChanges"
-            variant="raised"
-            class="px-2 flex items-center justify-center"
-          >
-            <div class="flex w-full items-center justify-between">
-              <div class="flex gap-2 items-center">
-                <span class="text-sm font-medium ps-1">There are unsaved changes</span>
-                <UTooltipRoot v-if="unsavedChanges.sourceHasChanges.value">
-                  <UTooltipTrigger as-child>
-                    <Icon :name="ICON__WARNING" class="text-warn" />
-                  </UTooltipTrigger>
-
-                  <UTooltipContent class="text-center w-xs">
-                    <span>Confirming will override changes that were made while you were editing</span>
-                  </UTooltipContent>
-                </UTooltipRoot>
-              </div>
-
-              <div class="flex gap-2 items-center">
-                <UButton :disabled="isChangingSettings" variant="ghost-raised" @click="unsavedChanges.resetChanges()">
-                  Reset
-                </UButton>
-                <UButton :is-loading="isChangingSettings" variant="default" @click="attemptCommit">
-                  <span>Confirm</span>
-                </UButton>
-              </div>
-            </div>
-          </UDialogUnsavedChanges>
-        </Transition>
+        <UDialogUnsavedChanges
+          ref="unsavedChanges"
+          variant="raised"
+          :show="unsavedChanges.isDirty.value"
+          :source-has-changes="unsavedChanges.sourceHasChanges.value"
+          :is-loading="isChangingSettings"
+          @reset="unsavedChanges.resetChanges()"
+          @confirm="attemptCommit"
+        />
       </UDialogSidebarLayout>
     </UDialogContent>
 

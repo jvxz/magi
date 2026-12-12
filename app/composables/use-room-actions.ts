@@ -164,7 +164,21 @@ export function useRoomActions(
     onMutate: () => optimisticallyRedacted.add(eventId.value!),
   })
 
+  const editImagePack = useMutation({
+    mutationFn: async (pack: RoomImagePack) => {
+      if (!roomId.value) return
+      return client.value.sendStateEvent(
+        roomId.value,
+        CustomEventType.PoniesRoomEmotes,
+        toImagePackContent(pack),
+        pack.stateKey,
+      )
+    },
+    mutationKey: $mk.editRoomImagePack(roomId.value),
+  })
+
   return {
+    editImagePack,
     invite,
     join,
     leave,

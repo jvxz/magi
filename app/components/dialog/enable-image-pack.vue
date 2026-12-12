@@ -6,7 +6,8 @@ const { client } = useMatrixClient()
 const { editAccountData } = useClientActions()
 
 const enable = () => {
-  const newContent = addUserRoomImagePacks(client.value, [
+  const content = getUserRoomImagePacks(client.value)
+  const newContent = addUserRoomImagePacks(content, [
     {
       packIds: [props.pack.stateKey],
       roomId: props.pack.roomId,

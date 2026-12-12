@@ -54,6 +54,7 @@ export function useRoomMemberPermissions(
   const canEditCanonicalAlias = check((s, userId) => s.maySendStateEvent(EventType.RoomCanonicalAlias, userId))
   const canEditDirectoryVisibility = canEditCanonicalAlias
   const canEditPowerLevels = check((s, userId) => s.maySendStateEvent(EventType.RoomPowerLevels, userId))
+  const canEditImagePacks = check((s, userId) => s.maySendStateEvent(CustomEventType.PoniesRoomEmotes, userId))
 
   return {
     canBan,
@@ -61,6 +62,7 @@ export function useRoomMemberPermissions(
     canEditCanonicalAlias,
     canEditDirectoryVisibility,
     canEditHistoryVisibility,
+    canEditImagePacks,
     canEditJoinRules,
     canEditPowerLevels,
     canEditRoomAvatar,

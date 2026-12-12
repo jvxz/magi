@@ -30,7 +30,7 @@ const forwarded = useForwardPropsEmits(delegated, emits)
       :class="cn(tooltipContentBase(), props.class)"
     >
       <slot />
-      <TooltipArrow rounded class="translate-y-px scale-140 fill-surface-top stroke-border-strong" />
+      <TooltipArrow rounded class="translate-y-px scale-140 fill-surface-top stroke-border" />
     </TooltipContent>
   </TooltipPortal>
 </template>

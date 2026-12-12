@@ -26,6 +26,7 @@ export interface Settings {
   }
   devices: object
   general: object
+  'emojis-stickers': object
 }
 
 export type SettingsCategory = (typeof SETTINGS__CATEGORIES)[number]
@@ -36,6 +37,7 @@ export const SETTINGS__CATEGORIES = [
   'general',
   'appearance',
   'messaging',
+  'emojis-stickers',
   'devices',
   'accessibility',
   'advanced',
@@ -61,6 +63,11 @@ export const SETTINGS__CATEGORY_METADATA: SettingsCategoryMetadata = {
     icon: ICON__DEVICE,
     key: 'devices',
     title: 'Devices',
+  },
+  'emojis-stickers': {
+    icon: ICON__EMOJI,
+    key: 'emojis-stickers',
+    title: 'Emojis & stickers',
   },
   general: {
     icon: ICON__SETTINGS,
@@ -89,6 +96,7 @@ export const SETTINGS__DEFAULTS: EnforcedSettingsKeys<Settings> = {
     useSystem: false,
   },
   devices: {},
+  'emojis-stickers': {},
   general: {},
   messaging: {
     typingEvents: true,
@@ -125,6 +133,7 @@ export const SETTINGS__ITEM_METADATA: SettingsItemMetadata = {
     },
   },
   devices: {},
+  'emojis-stickers': {},
   general: {},
   messaging: {
     typingEvents: {

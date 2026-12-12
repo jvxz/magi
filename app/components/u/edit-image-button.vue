@@ -4,25 +4,25 @@ import type { HTMLAttributes } from 'vue'
 
 import { useForwardPropsEmits } from 'reka-ui'
 
-export interface UEditAvatarButtonProps extends PrimitiveProps {
+export interface UEditImageButtonProps extends PrimitiveProps {
   class?: HTMLAttributes['class']
   visible?: boolean
   icon?: string
   disabled?: boolean
 }
 
-const props = withDefaults(defineProps<UEditAvatarButtonProps>(), {
+const props = withDefaults(defineProps<UEditImageButtonProps>(), {
   as: 'button',
   icon: ICON__EDIT,
   visible: true,
 })
-const emits = defineEmits<{ action: Parameters<GlobalDialogMap['editAvatar']['onAction']> }>()
+const emits = defineEmits<{ action: Parameters<GlobalDialogMap['editImage']['onAction']> }>()
 
 const delegated = reactiveOmit(props, 'class')
 const forwarded = useForwardPropsEmits(delegated)
 
 const { openDialog } = useGlobalDialog()
-const handleClick = () => openDialog('editAvatar', { onAction: (url, file) => emits('action', url, file) })
+const handleClick = () => openDialog('editImage', { onAction: (url, file) => emits('action', url, file) })
 </script>
 
 <template>
