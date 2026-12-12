@@ -49,21 +49,16 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
           <UCardGroupItemTitle class="flex gap-1 items-center">
             <span>{{ packName }}</span>
 
-            <UTooltipRoot v-if="isPackUsableAs(pack, 'emoticon')" disable-hoverable-content>
-              <UTooltipTrigger as-child>
-                <Icon class="text-muted-foreground" :name="ICON__EMOJI" />
-              </UTooltipTrigger>
-
-              <UTooltipContent> Usable as emojis </UTooltipContent>
-            </UTooltipRoot>
-
-            <UTooltipRoot v-if="isPackUsableAs(pack, 'sticker')" disable-hoverable-content>
-              <UTooltipTrigger as-child>
-                <Icon class="text-muted-foreground" :name="ICON__STICKER" />
-              </UTooltipTrigger>
-
-              <UTooltipContent> Usable as stickers </UTooltipContent>
-            </UTooltipRoot>
+            <UTooltipIconRoot
+              v-if="isPackUsableAs(pack, 'emoticon')"
+              class="text-muted-foreground"
+              name="imagePackEmoji"
+            />
+            <UTooltipIconRoot
+              v-if="isPackUsableAs(pack, 'sticker')"
+              class="text-muted-foreground"
+              name="imagePackSticker"
+            />
           </UCardGroupItemTitle>
           <UCardGroupItemDescription>
             <span>{{ objectKeys(pack.images).length }} images</span>
