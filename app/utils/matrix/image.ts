@@ -88,6 +88,13 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
     : { ...base, id: 'user', type: 'user' }
 }
 
+export function toImagePackContent(p: ImagePack): ImagePackContent {
+  return {
+    images: p.images,
+    pack: pick(p, ['display_name', 'avatar_url', 'usage', 'attribution']),
+  }
+}
+
 // empty usage means the pack is both kinds
 export function isPackUsableAs(pack: ImagePack, usage: ImagePackUsage) {
   return !pack.usage?.length || pack.usage.includes(usage)
