@@ -95,21 +95,21 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
   >
     <UDialogContent size="sm" class="p-0 gap-0">
       <!-- header -->
-      <UDialogHeader variant="bordered" class="p-5 px-5 mb-0 flex-row justify-between">
-        <UDialogTitle class="flex items-center gap-1">
+      <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
+        <UDialogTitle class="flex gap-1 items-center">
           <span class="pe-1">{{ resolveImagePackName(pack) }}</span>
           <UTooltipIconRoot
             v-if="isPackUsableAs(pack, 'emoticon')"
-            class="text-muted-foreground text-base"
+            class="text-base text-muted-foreground"
             name="imagePackEmoji"
           />
           <UTooltipIconRoot
             v-if="isPackUsableAs(pack, 'sticker')"
-            class="text-muted-foreground text-base"
+            class="text-base text-muted-foreground"
             name="imagePackSticker"
           />
         </UDialogTitle>
-        <div class="flex items-center gap-4 max-h-1lh pe-9">
+        <div class="pe-9 flex gap-4 max-h-1lh items-center">
           <UDialogDescription class="tabular-nums">
             {{ resolveImagePackLength(pack) }}
             {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
@@ -120,7 +120,7 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
       </UDialogHeader>
 
       <!-- search + sort -->
-      <div class="w-full shrink-0 p-2 flex items-center gap-2">
+      <div class="p-2 flex shrink-0 gap-2 w-full items-center">
         <UInputGroupRoot variant="raised" class="shrink">
           <UInputGroupAddon>
             <Icon :name="ICON__SEARCH" />
@@ -131,17 +131,17 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
       </div>
 
       <!-- image list -->
-      <div class="overflow-y-auto" ref="scrollEl">
-        <div class="px-5 pt-2 pb-20">
+      <div ref="scrollEl" class="overflow-y-auto">
+        <div class="px-5 pb-20 pt-2">
           <VirtualList
+            v-slot="{ item: [shortcode, packImage] }"
             :items="visibleImages"
             :estimate-size="() => 32"
             :gap="12"
             :get-item-key="([_, e]) => e.url"
             :scroll-el="scrollEl"
-            v-slot="{ item: [shortcode, packImage] }"
           >
-            <div class="hover:bg-hover rounded p-1.5 -m-1.5 flex items-center gap-2">
+            <div class="p-1.5 rounded flex gap-2 items-center -m-1.5 hover:bg-hover">
               <UImageZoom :payload="{ type: 'image', url: packImage.url, alt: packImage.name }">
                 <MatrixAvatar
                   square
@@ -169,11 +169,11 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 
               <div class="pe-0.5">
                 <UButton
+                  size="icon-sm"
+                  :variant="packImage.present ? 'danger' : 'ghost-raised'"
                   @click="
                     () => (unsavedChanges.images[shortcode]!.present = !unsavedChanges.images[shortcode]!.present)
                   "
-                  size="icon-sm"
-                  :variant="packImage.present ? 'danger' : 'ghost-raised'"
                 >
                   <Icon :name="packImage.present ? ICON__DELETE : ICON__UNDO" />
                 </UButton>
@@ -186,10 +186,10 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
       <UDialogUnsavedChanges
         ref="unsavedChanges"
         :is-loading="isPackEditing"
-        @reset="resetChanges"
-        @confirm="commitChanges"
         :show="isDirty"
         :source-has-changes
+        @reset="resetChanges"
+        @confirm="commitChanges"
       />
     </UDialogContent>
   </UDialogRoot>

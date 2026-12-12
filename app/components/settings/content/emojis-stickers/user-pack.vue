@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { injectSettingsDialogContext } from '../../dialog.vue'
-import { injectSettingsContentEmojisStickersContext } from '../emojis-stickers.vue'
 
 const { userEmotes } = useUserImagePacks()
 
