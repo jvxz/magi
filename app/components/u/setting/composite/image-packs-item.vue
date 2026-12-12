@@ -1,13 +1,13 @@
-<script lang="ts" setup>
+<script lang="ts" setup generic="T extends ImagePack">
 const { pack } = defineProps<{
-  pack: ImagePack
+  pack: T
   linksEnabled: boolean
   hasPack: boolean
 }>()
 const emit = defineEmits<{
   linkAbort: []
-  addPack: [pack: ImagePack]
-  removePack: [pack: ImagePack]
+  addPack: [pack: T]
+  removePack: [pack: T]
 }>()
 
 const { getRoute } = useRoomNavigation()

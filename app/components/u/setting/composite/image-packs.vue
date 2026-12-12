@@ -1,18 +1,18 @@
-<script lang="ts" setup>
-export interface USettingCompositeImagePacksProps {
-  packs: Map<string, ImagePack>
-  isEnabled: (pack: ImagePack) => boolean
+<script lang="ts" setup generic="T extends ImagePack">
+export interface USettingCompositeImagePacksProps<T extends ImagePack> {
+  packs: Map<string, T>
+  isEnabled: (pack: T) => boolean
   sortRegion: string
   label: string
   linksEnabled?: boolean
 }
 
-const { packs, isEnabled, sortRegion, linksEnabled = true } = defineProps<USettingCompositeImagePacksProps>()
+const { packs, isEnabled, sortRegion, linksEnabled = true } = defineProps<USettingCompositeImagePacksProps<T>>()
 
 const emit = defineEmits<{
   linkAbort: []
-  addPack: [pack: ImagePack]
-  removePack: [pack: ImagePack]
+  addPack: [pack: T]
+  removePack: [pack: T]
 }>()
 
 const idOpen = ref()
