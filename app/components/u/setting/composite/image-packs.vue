@@ -15,8 +15,6 @@ const emit = defineEmits<{
   removePack: [pack: T]
 }>()
 
-const idOpen = ref()
-
 const { sortState } = useSortRegion(() => sortRegion)
 const sortedPacks = computed(() => {
   const res = [...packs].toSorted((a, b) => {
@@ -46,8 +44,8 @@ const sortedPacks = computed(() => {
 
 <template>
   <USettingGroupRoot data-slot="setting-composite-image-packs">
-    <USettingGroupHeader class="flex-row max-h-1lh items-center justify-between">
-      <span>{{ label }}</span>
+    <USettingGroupHeader class="flex-row items-center justify-between">
+      <USettingGroupTitle>{{ label }}</USettingGroupTitle>
       <USortSelectComposite
         v-model:model-value="sortState"
         :options="['name', 'enabled', 'date-created']"
@@ -61,7 +59,6 @@ const sortedPacks = computed(() => {
         <template v-for="(pack, i) of sortedPacks.values()" :key="pack.id">
           <UCardGroupSeparator v-if="i" />
           <USettingCompositeImagePacksItem
-            v-model:id-open="idOpen"
             :pack
             :links-enabled
             :has-pack="isEnabled(pack)"
