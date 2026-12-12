@@ -37,7 +37,7 @@ export interface GlobalDialogMap {
     room: MaybeRoomOrId
   }
   enableImagePack: {
-    pack: ImagePack
+    pack: RoomImagePack
   }
 }
 export type GlobalDialog = keyof GlobalDialogMap

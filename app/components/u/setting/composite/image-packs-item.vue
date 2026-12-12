@@ -18,9 +18,10 @@ const open = computed({
   set: open => (open ? (idOpen.value = pack.id) : (idOpen.value = undefined)),
 })
 
+const roomId = computed(() => (pack.type === 'room' ? pack.roomId : undefined))
 const roomName = useRoomComputed(
-  () => pack.roomId,
-  r => resolveRoomName(r!),
+  () => roomId.value,
+  r => (r ? resolveRoomName(r) : undefined),
 )
 const packName = computed(() => resolveImagePackName(pack))
 
@@ -75,7 +76,7 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
                 }
               "
             >
-              <NuxtLink v-if="linksEnabled" :to="getRoute(pack.roomId)">
+              <NuxtLink v-if="linksEnabled && roomId" :to="getRoute(roomId)">
                 {{ roomName }}
               </NuxtLink>
               <span v-else>{{ roomName }}</span>

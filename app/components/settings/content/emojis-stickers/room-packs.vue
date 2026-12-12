@@ -8,15 +8,15 @@ const { unsavedChanges } = injectSettingsContentEmojisStickersContext()
 const { client } = useMatrixClient()
 const packs = useMatrixComputed(['onRoomStateUpdate', 'onRoomStateEvents'], () => getAllRoomImagePacks(client.value))
 
-const isEnabled = (pack: ImagePack) => !!unsavedChanges.unsavedChanges.value.rooms[pack.roomId]?.[pack.stateKey]
+const isEnabled = (pack: RoomImagePack) => !!unsavedChanges.unsavedChanges.value.rooms[pack.roomId]?.[pack.stateKey]
 
-const handleAdd = (pack: ImagePack) => {
+const handleAdd = (pack: RoomImagePack) => {
   unsavedChanges.unsavedChanges.value = addUserRoomImagePacks(unsavedChanges.unsavedChanges.value, [
     { packIds: [pack.stateKey], roomId: pack.roomId },
   ])
 }
 
-const handleRemove = (pack: ImagePack) => {
+const handleRemove = (pack: RoomImagePack) => {
   unsavedChanges.unsavedChanges.value = removeUserRoomImagePacks(unsavedChanges.unsavedChanges.value, [
     { packIds: [pack.stateKey], roomId: pack.roomId },
   ])
