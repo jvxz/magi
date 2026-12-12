@@ -25,12 +25,12 @@ export interface GlobalDialogMap {
   roomSettings: {
     room: Room
   }
-  editAvatar: {
+  editImage: {
     /**
-     * @param avatarUrl undefined if deletion request, string as mxc URL if uploaded
+     * @param imageUrl undefined if deletion request, string as mxc URL if uploaded
      * @param file undefined if delection request
      */
-    onAction: (avatarUrl: string | undefined, file: File | undefined) => void
+    onAction: (imageUrl: string | undefined, file: File | undefined) => void
   }
   reactionsViewer: {
     event: MatrixEvent

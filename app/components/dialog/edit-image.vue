@@ -3,7 +3,7 @@ import type { DialogRootProps } from 'reka-ui'
 
 import type { GlobalDialogMap } from '~/composables/use-global-dialog'
 
-export type DialogTextProps = DialogRootProps & GlobalDialogMap['editAvatar']
+export type DialogTextProps = DialogRootProps & GlobalDialogMap['editImage']
 
 const props = withDefaults(defineProps<DialogTextProps>(), { modal: true })
 
@@ -61,7 +61,7 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
   <UDialogRoot v-bind="delegated" v-model:open="open">
     <UDialogContent>
       <UDialogHeader>
-        <UDialogTitle> Upload avatar </UDialogTitle>
+        <UDialogTitle> Upload image </UDialogTitle>
       </UDialogHeader>
 
       <div class="h-26">

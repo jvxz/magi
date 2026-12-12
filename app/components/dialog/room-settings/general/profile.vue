@@ -21,7 +21,7 @@ const name = computed({
 })
 const fallbackName = useRoomComputed(room, resolveRoomName)
 
-const upload = async (...args: Parameters<GlobalDialogMap['editAvatar']['onAction']>) => {
+const upload = async (...args: Parameters<GlobalDialogMap['editImage']['onAction']>) => {
   const [url, file] = args
   if (!url || !file) unsavedChanges.value['m.room.avatar'] = {}
   else unsavedChanges.value['m.room.avatar'] = { info: await toImageInfo(file), url }
@@ -35,7 +35,7 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
 <template>
   <!-- avatar, name -->
   <div class="flex gap-4 items-center">
-    <UEditAvatarButton :visible="permissions.canEditRoomAvatar.value" @action="upload">
+    <UEditImageButton :visible="permissions.canEditRoomAvatar.value" @action="upload">
       <Img
         :src="avatarUrl"
         :alt="`Avatar of ${resolveRoomName(room)}`"
@@ -44,7 +44,7 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
         square
         :placeholder-key="room.roomId"
       />
-    </UEditAvatarButton>
+    </UEditImageButton>
 
     <div class="flex shrink flex-col gap-1 h-full">
       <UEditableRoot
