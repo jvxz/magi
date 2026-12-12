@@ -126,7 +126,7 @@ export const inputStyles = tv({
   base: [
     staticBase({ variant: 'default' }),
     interactiveBase({ size: 'default' }),
-    'w-full cursor-text border-border font-normal truncate placeholder:text-muted-foreground focus-visible:(border-border-strong ring-0) has-focus-visible:(border-border-strong ring-0) text-sm',
+    'w-full cursor-text border-border font-normal truncate placeholder:(font-medium text-muted-foreground) focus-visible:(border-border-strong ring-0) has-focus-visible:(border-border-strong ring-0) text-sm',
   ],
   variants: {
     variant: {
@@ -150,9 +150,22 @@ export const dialogStyles = tv({
       default: 'max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] sm:max-w-lg',
       lg: 'h-full max-h-[calc(100%-2rem)] md:(border rounded max-w-352 max-h-90%) sm:max-w-full',
       md: 'h-full max-h-192 sm:max-w-256',
+      sm: 'h-full max-h-176 sm:max-w-160',
     },
     // override spacing inherited from staticBase
     spacing: { default: 'p-5 gap-4' },
   },
 })
 export type DialogVariants = VariantProps<typeof dialogStyles>
+
+export const dialogHeaderStyles = tv({
+  base: ['gap-1 mb-4 shrink-0 text-center sm:text-left flex flex-col'],
+  defaultVariants: { variant: 'default' },
+  variants: {
+    variant: {
+      bordered: 'border-b',
+      default: '',
+    },
+  },
+})
+export type DialogHeaderVariants = VariantProps<typeof dialogHeaderStyles>

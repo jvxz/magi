@@ -20,7 +20,8 @@ const { disabled } = injectInputGroupRootContext()
     :tabindex="disabled ? -1 : undefined"
     :class="
       cn(
-        'flex-1 px-2.5 min-w-0 not-first:ps-0 not-last:pe-0 bg-transparent outline-none disabled:(cursor-not-allowed caret-transparent)',
+        inputStyles(),
+        'border-none flex-1 px-2.5 min-w-0 not-first:ps-0 not-last:pe-0 bg-transparent outline-none disabled:(cursor-not-allowed caret-transparent)',
         props.class,
       )
     "
