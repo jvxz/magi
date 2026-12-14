@@ -1,0 +1,107 @@
+<script lang="ts" setup>
+import { useFilter } from 'reka-ui'
+
+import type { EditablePackImage } from '../view-image-pack.vue'
+
+const { searchQuery } = defineProps<{ searchQuery: string }>()
+
+const images = defineModel<Record<string, EditablePackImage>>('images', { required: true })
+
+const scrollEl = useTemplateRef('scrollEl')
+
+const { contains } = useFilter({ sensitivity: 'base' })
+const visibleImages = computed(() => {
+  const query = searchQuery.trim()
+
+  return objectEntries(images.value).filter(
+    ([shortcode, image]) => contains(shortcode, query) || contains(image.name, query),
+  )
+})
+
+const draft = ref<{ shortcode: string; name: string }>()
+const getNameError = (shortcode: string, value: string) => {
+  const name = value.trim()
+
+  if (name.length > 100) return 'Maximum length exceeded (100)'
+  if (!name.length) return 'Name cannot be empty'
+  if (!REGEX__IMAGE_PACK_SHORTCODE.test(name)) return 'Invalid characters'
+  if (objectEntries(images.value).some(([key, image]) => key !== shortcode && image.name === name))
+    return `"${name}" is already taken`
+}
+</script>
+
+<template>
+  <div ref="scrollEl" class="overflow-y-auto">
+    <div class="px-5 pb-20 pt-2">
+      <VirtualList
+        v-slot="{ item: [shortcode, packImage] }"
+        :items="visibleImages"
+        :estimate-size="() => 32"
+        :gap="12"
+        :get-item-key="([shortcode]) => shortcode"
+        :scroll-el="scrollEl"
+      >
+        <div class="p-1.5 rounded flex gap-2 items-center -m-1.5 hover:bg-hover">
+          <UImageZoom class="shrink-0" :payload="{ type: 'image', url: packImage.url, alt: packImage.name }">
+            <MatrixAvatar
+              square
+              class="rounded-sm size-8"
+              :class="!packImage.present && 'opacity-50'"
+              image-size="small"
+              :src="packImage.url"
+              :alt="packImage.name"
+            />
+          </UImageZoom>
+
+          <div v-if="packImage.present" class="flex min-w-0 items-center gap-2">
+            <UEditableRoot
+              submit-mode="enter"
+              @update:state="
+                () => {
+                  if (draft?.shortcode === shortcode) draft = undefined
+                }
+              "
+              @before-update:model-value="
+                (value, details) => {
+                  if (getNameError(shortcode, value)) details.cancel()
+                }
+              "
+              :model-value="packImage.name"
+              @update:model-value="name => (images[shortcode]!.name = name.trim())"
+              :default-value="packImage.name"
+            >
+              <UEditableArea hide-icons-when-active :trailing-icon="ICON__EDIT">
+                <UEditableInput
+                  :maxlength="100"
+                  @input="(e: Event) => (draft = { shortcode, name: (e.target as HTMLInputElement).value })"
+                  class="ps-1.25"
+                />
+                <UEditablePreview />
+              </UEditableArea>
+            </UEditableRoot>
+
+            <p
+              v-if="draft?.shortcode === shortcode && getNameError(shortcode, draft.name)"
+              class="text-danger min-w-0 truncate shrink-0"
+            >
+              {{ getNameError(shortcode, draft.name) }}
+            </p>
+          </div>
+          <p v-else class="ps-1.5 line-through" :class="!packImage.present && 'opacity-50'">{{ shortcode }}</p>
+
+          <div class="grow shrink-0" />
+
+          <div class="pe-0.5 shrink-0">
+            <UButton
+              size="icon-sm"
+              :variant="packImage.present ? 'danger' : 'ghost-raised'"
+              @click="() => (images[shortcode]!.present = !images[shortcode]!.present)"
+            >
+              <Icon :name="packImage.present ? ICON__DELETE : ICON__UNDO" />
+            </UButton>
+          </div>
+        </div>
+      </VirtualList>
+    </div>
+  </div>
+</template>

@@ -1,8 +1,12 @@
 <script lang="ts" setup>
-import { useFilter } from 'reka-ui'
+export interface EditablePackImage extends PackImage {
+  name: string
+  present: boolean
+}
 
 const props = defineProps<GlobalDialogMap['viewImagePack']>()
 const open = defineModel<boolean>('open')
+const searchQuery = ref('')
 
 const livePack = useLiveImagePack(() => props.pack)
 const pack = shallowRef(livePack.value ?? props.pack)
@@ -11,8 +15,6 @@ watchImmediate(livePack, (curr, prev) => {
   if (!curr) return
   return (pack.value = curr)
 })
-
-const scrollEl = useTemplateRef('scrollEl')
 
 const packName = computed(() => resolveImagePackName(pack.value))
 
@@ -70,16 +72,6 @@ whenever(
   },
 )
 
-const searchQuery = ref('')
-const { contains } = useFilter({ sensitivity: 'base' })
-const visibleImages = computed(() => {
-  const query = searchQuery.value.trim()
-
-  return objectEntries(unsavedChanges.value.images).filter(
-    ([shortcode, image]) => contains(shortcode, query) || contains(image.name, query),
-  )
-})
-
 const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 </script>
 
@@ -88,7 +80,8 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
     v-model:open="open"
     :prevent-close="isDirty"
     @before-update:open="
-      () => {
+      (_, details) => {
+        if (details.event && isElementEditable(details.event.target as Element)) return details.cancel()
         if (isDirty) unsavedChangesAlert?.animatePrevent()
       }
     "
@@ -109,13 +102,17 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
             name="imagePackSticker"
           />
         </UDialogTitle>
+
         <div class="pe-9 flex gap-4 max-h-1lh items-center">
           <UDialogDescription class="tabular-nums">
             {{ resolveImagePackLength(pack) }}
             {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
           </UDialogDescription>
 
-          <UButton class="" size="sm"> Add images </UButton>
+          <UButton size="sm">
+            <Icon :name="ICON__ADD_IMAGE" />
+            <span>Add images</span>
+          </UButton>
         </div>
       </UDialogHeader>
 
@@ -131,57 +128,7 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
       </div>
 
       <!-- image list -->
-      <div ref="scrollEl" class="overflow-y-auto">
-        <div class="px-5 pb-20 pt-2">
-          <VirtualList
-            v-slot="{ item: [shortcode, packImage] }"
-            :items="visibleImages"
-            :estimate-size="() => 32"
-            :gap="12"
-            :get-item-key="([_, e]) => e.url"
-            :scroll-el="scrollEl"
-          >
-            <div class="p-1.5 rounded flex gap-2 items-center -m-1.5 hover:bg-hover">
-              <UImageZoom :payload="{ type: 'image', url: packImage.url, alt: packImage.name }">
-                <MatrixAvatar
-                  square
-                  class="rounded-sm size-8"
-                  :class="!packImage.present && 'opacity-50'"
-                  image-size="small"
-                  :src="packImage.url"
-                  :alt="packImage.name"
-                />
-              </UImageZoom>
-
-              <UEditableRoot
-                v-if="packImage.present"
-                v-model:model-value="unsavedChanges.images[shortcode]!.name"
-                :default-value="packImage.name"
-              >
-                <UEditableArea hide-icons-when-active :trailing-icon="ICON__EDIT">
-                  <UEditableInput class="ps-1.25" />
-                  <UEditablePreview />
-                </UEditableArea>
-              </UEditableRoot>
-              <p v-else class="ps-1.5 line-through" :class="!packImage.present && 'opacity-50'">{{ shortcode }}</p>
-
-              <div class="grow" />
-
-              <div class="pe-0.5">
-                <UButton
-                  size="icon-sm"
-                  :variant="packImage.present ? 'danger' : 'ghost-raised'"
-                  @click="
-                    () => (unsavedChanges.images[shortcode]!.present = !unsavedChanges.images[shortcode]!.present)
-                  "
-                >
-                  <Icon :name="packImage.present ? ICON__DELETE : ICON__UNDO" />
-                </UButton>
-              </div>
-            </div>
-          </VirtualList>
-        </div>
-      </div>
+      <DialogViewImagePackList :search-query v-model:images="unsavedChanges.images" />
 
       <UDialogUnsavedChanges
         ref="unsavedChanges"

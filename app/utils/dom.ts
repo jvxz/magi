@@ -113,24 +113,26 @@ export function readRenderAttrs(el: HTMLElement) {
   return Object.fromEntries(Array.from(el.attributes, ({ name, value }) => [name, value]))
 }
 
-// https://github.com/vueuse/vueuse/blob/main/packages/core/onStartTyping/index.ts#L6C1-L25C2
-export function isFocusedElementEditable() {
-  const { activeElement, body } = document
+export function isElementEditable(el: Element) {
+  const { body } = document
 
-  if (!activeElement) return false
-
+  // https://github.com/vueuse/vueuse/blob/main/packages/core/onStartTyping/index.ts#L6C1-L25C2
   // If not element has focus, we assume it is not editable, too.
-  if (activeElement === body) return false
+  if (el === body) return false
 
   // Assume <input> and <textarea> elements are editable.
-  switch (activeElement.tagName) {
+  switch (el.tagName) {
     case 'INPUT':
     case 'TEXTAREA':
       return true
   }
 
   // Check if any other focused element id editable.
-  return activeElement.hasAttribute('contenteditable')
+  return el.hasAttribute('contenteditable')
+}
+
+export function isFocusedElementEditable() {
+  return document.activeElement ? isElementEditable(document.activeElement) : false
 }
 
 export function createFrozenReference(trigger: HTMLElement): VirtualElement {
