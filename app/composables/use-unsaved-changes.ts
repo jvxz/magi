@@ -43,7 +43,15 @@ export function useUnsavedChanges<T extends object>(
     sync()
   }
 
-  const commitChanges = async () => onCommit(cloneDeep(unsavedChanges.value))
+  const isCommitting = ref(false)
+  const commitChanges = async () => {
+    isCommitting.value = true
+    try {
+      await onCommit(cloneDeep(unsavedChanges.value))
+    } finally {
+      isCommitting.value = false
+    }
+  }
 
-  return { commitChanges, isDirty, isEdited, resetChanges, sourceHasChanges, unsavedChanges }
+  return { commitChanges, isCommitting, isDirty, isEdited, resetChanges, sourceHasChanges, unsavedChanges }
 }
