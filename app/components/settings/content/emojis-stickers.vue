@@ -17,7 +17,7 @@ const userRoomImagePacks = useMatrixComputed('onSync', () => getUserRoomImagePac
 const { editAccountData } = useClientActions()
 const unsavedChanges = useUnsavedChanges<UserRoomImagePackContent>(
   toRef(() => ({ rooms: userRoomImagePacks.value?.rooms ?? {} })),
-  newContent => editAccountData.mutate({ content: newContent, event: 'im.ponies.emote_rooms' }),
+  newContent => editAccountData.mutate(AccountDataEvent.PoniesEmoteRooms, newContent),
 )
 
 onConfirm(() => unsavedChanges.commitChanges())

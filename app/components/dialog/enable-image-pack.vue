@@ -14,10 +14,7 @@ const enable = () => {
     },
   ])
 
-  editAccountData.mutate(
-    { content: newContent, event: AccountDataEvent.PoniesEmoteRooms },
-    { onSuccess: () => (open.value = false) },
-  )
+  editAccountData.mutate(AccountDataEvent.PoniesEmoteRooms, newContent, { onSuccess: () => (open.value = false) })
 }
 </script>
 

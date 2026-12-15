@@ -51,7 +51,7 @@ export const useClientActions = () => {
     onError: err => notifyError(deviceErrors.RENAME_FAILED({ cause: err, why: resolveErrorReason(err) })),
   })
 
-  const editAccountData = useMutation({
+  const editAccountDataBase = useMutation({
     mutationFn: <T extends keyof WritableAccountDataEvents>(opts: { event: T; content: AccountDataEvents[T] }) => {
       const { event, content } = opts
       return client.value.setAccountData(event, content)
@@ -59,6 +59,19 @@ export const useClientActions = () => {
     mutationKey: $mk.editAccountData(),
     onError: err => notifyError(err, 'Failed to save account data'),
   })
+  const editAccountData = {
+    ...editAccountDataBase,
+    mutate: <T extends keyof WritableAccountDataEvents>(
+      event: T,
+      content: AccountDataEvents[T],
+      options?: Parameters<typeof editAccountDataBase.mutate>[1],
+    ) => editAccountDataBase.mutate({ content, event }, options),
+    mutateAsync: <T extends keyof WritableAccountDataEvents>(
+      event: T,
+      content: AccountDataEvents[T],
+      options?: Parameters<typeof editAccountDataBase.mutateAsync>[1],
+    ) => editAccountDataBase.mutateAsync({ content, event }, options),
+  }
 
   return { createRoom, deleteDevice, editAccountData, renameDevice }
 }
