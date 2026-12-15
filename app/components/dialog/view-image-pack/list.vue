@@ -62,9 +62,11 @@ const getNameError = (shortcode: string, value: string) => {
             />
           </UImageZoom>
 
-          <div v-if="packImage.present" class="flex min-w-0 items-center gap-2">
+          <div v-if="packImage.present" class="flex gap-2 min-w-0 items-center">
             <UEditableRoot
               submit-mode="enter"
+              :model-value="packImage.name"
+              :default-value="packImage.name"
               @update:state="
                 () => {
                   if (draft?.shortcode === shortcode) draft = undefined
@@ -75,15 +77,13 @@ const getNameError = (shortcode: string, value: string) => {
                   if (getNameError(shortcode, value)) details.cancel()
                 }
               "
-              :model-value="packImage.name"
               @update:model-value="name => (images[shortcode]!.name = name.trim())"
-              :default-value="packImage.name"
             >
               <UEditableArea hide-icons-when-active :trailing-icon="ICON__EDIT">
                 <UEditableInput
                   :maxlength="100"
-                  @input="(e: Event) => (draft = { shortcode, name: (e.target as HTMLInputElement).value })"
                   class="ps-1.25"
+                  @input="(e: Event) => (draft = { shortcode, name: (e.target as HTMLInputElement).value })"
                 />
                 <UEditablePreview />
               </UEditableArea>
@@ -91,14 +91,14 @@ const getNameError = (shortcode: string, value: string) => {
 
             <p
               v-if="draft?.shortcode === shortcode && getNameError(shortcode, draft.name)"
-              class="text-danger min-w-0 truncate shrink-0"
+              class="text-danger shrink-0 min-w-0 truncate"
             >
               {{ getNameError(shortcode, draft.name) }}
             </p>
           </div>
           <p v-else class="ps-1.5 line-through" :class="!packImage.present && 'opacity-50'">{{ shortcode }}</p>
 
-          <div class="grow shrink-0" />
+          <div class="shrink-0 grow" />
 
           <div class="pe-0.5 shrink-0">
             <UButton

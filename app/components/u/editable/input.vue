@@ -30,9 +30,9 @@ defineExpose(expose)
   <EditableInput
     v-bind="delegated"
     :ref="forwardRef"
-    @input="emits('input', $event)"
     :class="cn('h-8 outline-none px-1 flex w-fit max-w-full field-sizing-content', props.class)"
     data-slot="editable-input"
+    @input="emits('input', $event)"
   >
     <slot>
       {{ inputValue }}

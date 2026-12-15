@@ -209,16 +209,16 @@ const usableAs = computed({
           <UEditableRoot
             v-if="canEditImagePack"
             v-model:model-value="packName"
-            class="max-h-1lh flex items-center justify-center pe-1"
+            class="pe-1 flex max-h-1lh items-center justify-center"
           >
             <UEditableArea>
               <UEditablePreview class="text-lg w-full" />
-              <UEditableInput class="text-lg font-normal truncate w-full" placeholder="Enter name..." />
+              <UEditableInput class="text-lg font-normal w-full truncate" placeholder="Enter name..." />
             </UEditableArea>
           </UEditableRoot>
           <p v-else class="text-lg truncate">{{ packName }}</p>
 
-          <div v-if="canEditImagePack" class="max-h-1lh flex items-center justify-center shrink-0 pe-3">
+          <div v-if="canEditImagePack" class="pe-3 flex shrink-0 max-h-1lh items-center justify-center">
             <USelectRoot v-model:model-value="usableAs">
               <USelectTrigger size="sm">
                 {{ usableAsString }}
@@ -239,14 +239,14 @@ const usableAs = computed({
           </div>
         </UDialogTitle>
 
-        <div class="pe-9 flex gap-4 max-h-1lh items-center shrink-0">
+        <div class="pe-9 flex shrink-0 gap-4 max-h-1lh items-center">
           <UDialogDescription class="tabular-nums">
             {{ resolveImagePackLength(pack) }}
             {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
           </UDialogDescription>
 
-          <UButton :disabled="!canEditImagePack" @click="handleAddImages" :is-loading="isAddingImages" size="sm">
-            <div class="flex items-center gap-2">
+          <UButton :disabled="!canEditImagePack" :is-loading="isAddingImages" size="sm" @click="handleAddImages">
+            <div class="flex gap-2 items-center">
               <Icon :name="ICON__ADD_IMAGE" />
               <span>Add images</span>
             </div>
@@ -266,7 +266,7 @@ const usableAs = computed({
       </div>
 
       <!-- image list -->
-      <DialogViewImagePackList :search-query v-model:images="unsavedChanges.images" />
+      <DialogViewImagePackList v-model:images="unsavedChanges.images" :search-query />
 
       <UDialogUnsavedChanges
         ref="unsavedChanges"
