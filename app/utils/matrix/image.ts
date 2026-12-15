@@ -132,3 +132,8 @@ export function getStickerName(event: MatrixEvent) {
 export function getPackScopeRoomIds(client: MatrixClient, roomOrId: MaybeRoomOrId) {
   return [resolveRoomId(roomOrId), ...getRoomAncestorSpaceIds(client, roomOrId)]
 }
+
+export function sanitizePackImageName(name: string) {
+  const sanitized = deburr(name).replace(/[^\w-]+/g, '_')
+  return trim(sanitized, '_').slice(0, 100) || 'image'
+}

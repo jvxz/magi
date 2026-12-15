@@ -11,7 +11,7 @@ export function getFileExtension(value: string) {
     return null
   }
 
-  let filename = parseFilename(value) ?? ''
+  let filename = parseFilename(value) ?? value
 
   try {
     filename = decodeURIComponent(filename)
