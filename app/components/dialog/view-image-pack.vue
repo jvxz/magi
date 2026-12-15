@@ -1,7 +1,17 @@
 <script lang="ts" setup>
+import type { DistributiveOmit } from 'es-toolkit/types'
+
+export type EditableImagePack = Prettify<
+  DistributiveOmit<ImagePack, 'images'> & {
+    images: Record<string, EditablePackImage>
+  }
+>
+
 export interface EditablePackImage extends PackImage {
   name: string
   present: boolean
+  // presence indicates that the image needs to be uploaded first
+  file?: File
 }
 
 const props = defineProps<GlobalDialogMap['viewImagePack']>()
@@ -18,29 +28,7 @@ watchImmediate(livePack, (curr, prev) => {
 
 const packName = computed(() => resolveImagePackName(pack.value))
 
-const roomActions = useRoomActions(() => (props.pack.type === 'room' ? props.pack.roomId : undefined))
-const clientActions = useClientActions()
-const editPackFn = async (pack: ImagePack) =>
-  props.pack.type === 'room'
-    ? roomActions.editImagePack.mutate(pack as RoomImagePack)
-    : clientActions.editAccountData.mutate({
-        content: toImagePackContent(pack),
-        event: AccountDataEvent.PoniesUserEmotes,
-      })
-
-const isPackEditing = computed(
-  () => roomActions.editImagePack.isPending.value || clientActions.editAccountData.isPending.value,
-)
-
-const editablePack = computed(() => ({
-  ...pack.value,
-  images: mapValues(pack.value.images, (i, name) => ({
-    ...i,
-    name,
-    present: true,
-  })),
-}))
-const toPack = (edited: typeof editablePack.value): ImagePack => ({
+const toPack = (edited: EditableImagePack): ImagePack => ({
   ...edited,
   images: Object.fromEntries(
     Object.values(edited.images)
@@ -48,10 +36,61 @@ const toPack = (edited: typeof editablePack.value): ImagePack => ({
       .map(i => [i.name, pick(i, ['body', 'info', 'url'])]),
   ),
 })
-const { unsavedChanges, isDirty, resetChanges, sourceHasChanges, commitChanges } = useUnsavedChanges(
+
+const editablePack = computed<EditableImagePack>(() => ({
+  ...pack.value,
+  images: mapValues(pack.value.images, (i, name) => ({
+    ...i,
+    name,
+    present: true,
+  })),
+}))
+
+const { unsavedChanges, isDirty, resetChanges, sourceHasChanges, commitChanges, isCommitting } = useUnsavedChanges(
   editablePack,
-  draft => editPackFn(toPack(draft)),
+  draft => editPackFn(draft),
   toPack,
+)
+
+const roomActions = useRoomActions(() => (props.pack.type === 'room' ? props.pack.roomId : undefined))
+const clientActions = useClientActions()
+const { upload } = useUploadQueue()
+async function editPackFn(pack: EditableImagePack) {
+  for (const [key, image] of objectEntries(pack.images)) {
+    if (!image.file || !(image.file instanceof File)) continue
+
+    const { promise } = upload({
+      file: image.file,
+      type: image.file.type,
+    })
+
+    const res = await promise
+    assert(res, 'failed to get response when uploading pack image')
+
+    const formattedImage = {
+      file: undefined,
+      info: await toImageInfo(image.file, { blurhash: false }),
+      url: res.content_uri,
+    }
+
+    Object.assign(image, formattedImage)
+
+    const draftImage = unsavedChanges.value.images[key]
+    if (draftImage?.file) Object.assign(draftImage, formattedImage)
+  }
+
+  const formattedPack = toPack(pack)
+
+  return props.pack.type === 'room'
+    ? roomActions.editImagePack.mutate(formattedPack as RoomImagePack)
+    : clientActions.editAccountData.mutate({
+        content: toImagePackContent(formattedPack),
+        event: AccountDataEvent.PoniesUserEmotes,
+      })
+}
+
+const isPackEditing = computed(
+  () => roomActions.editImagePack.isPending.value || clientActions.editAccountData.isPending.value,
 )
 
 const { notify } = useNotifications()
@@ -73,12 +112,54 @@ whenever(
 )
 
 const unsavedChangesAlert = useTemplateRef('unsavedChanges')
+
+const isAddingImages = ref(false)
+const {
+  files,
+  open: openFileDialog,
+  onChange,
+  onCancel,
+} = useFileDialog({
+  accept: Object.keys(MATRIX__ALLOWED_AVATAR_FILE_TYPES.accept).join(','),
+  multiple: true,
+})
+const handleAddImages = async () => {
+  isAddingImages.value = true
+  openFileDialog()
+
+  try {
+    await new Promise((res, rej) => {
+      onChange(res)
+      onCancel(rej)
+    })
+
+    if (!files.value) return
+    for (const file of files.value) {
+      const { images } = unsavedChanges.value
+      const takenNames = new Set(Object.entries(images).flatMap(([key, image]) => [key, image.name]))
+      const baseName = sanitizePackImageName(file.name)
+
+      let name = baseName
+      for (let i = 1; takenNames.has(name); i++) name = `${baseName}_${i}`
+
+      images[name] = {
+        file,
+        info: {},
+        name,
+        present: true,
+        url: URL.createObjectURL(file),
+      }
+    }
+  } finally {
+    isAddingImages.value = false
+  }
+}
 </script>
 
 <template>
   <UDialogRoot
     v-model:open="open"
-    :prevent-close="isDirty"
+    :prevent-close="isDirty || isAddingImages || isCommitting"
     @before-update:open="
       (_, details) => {
         if (details.event && isElementEditable(details.event.target as Element)) return details.cancel()
@@ -90,7 +171,15 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
       <!-- header -->
       <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
         <UDialogTitle class="flex gap-1 items-center">
-          <span class="pe-1">{{ resolveImagePackName(pack) }}</span>
+          <MatrixAvatar
+            square
+            class="rounded-sm size-1.75lh -my-4 me-1.5 -ms-1.5"
+            :src="resolveImagePackAvatar(pack)"
+            :alt="packName"
+          />
+
+          <span class="pe-1">{{ packName }}</span>
+
           <UTooltipIconRoot
             v-if="isPackUsableAs(pack, 'emoticon')"
             class="text-base text-muted-foreground"
@@ -109,9 +198,11 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
             {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
           </UDialogDescription>
 
-          <UButton size="sm">
-            <Icon :name="ICON__ADD_IMAGE" />
-            <span>Add images</span>
+          <UButton @click="handleAddImages" :is-loading="isAddingImages" size="sm">
+            <div class="flex items-center gap-2">
+              <Icon :name="ICON__ADD_IMAGE" />
+              <span>Add images</span>
+            </div>
           </UButton>
         </div>
       </UDialogHeader>
@@ -132,7 +223,7 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 
       <UDialogUnsavedChanges
         ref="unsavedChanges"
-        :is-loading="isPackEditing"
+        :is-loading="isPackEditing || isCommitting"
         :show="isDirty"
         :source-has-changes
         @reset="resetChanges"

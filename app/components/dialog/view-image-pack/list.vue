@@ -44,12 +44,21 @@ const getNameError = (shortcode: string, value: string) => {
         <div class="p-1.5 rounded flex gap-2 items-center -m-1.5 hover:bg-hover">
           <UImageZoom class="shrink-0" :payload="{ type: 'image', url: packImage.url, alt: packImage.name }">
             <MatrixAvatar
+              v-if="!packImage.file"
               square
               class="rounded-sm size-8"
               :class="!packImage.present && 'opacity-50'"
               image-size="small"
               :src="packImage.url"
               :alt="packImage.name"
+            />
+
+            <Img
+              v-else
+              :src="packImage.url"
+              :alt="packImage.name"
+              class="rounded-sm size-8"
+              :class="!packImage.present && 'opacity-50'"
             />
           </UImageZoom>
 
