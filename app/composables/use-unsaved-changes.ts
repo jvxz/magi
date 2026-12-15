@@ -8,7 +8,7 @@ export function useUnsavedChanges<T extends object>(
   const { cloned: unsavedChanges, sync } = useCloned(source, { manual: true })
   const baseline = shallowRef(source.value)
 
-  const keys = computed(() => objectKeys<T>(baseline.value))
+  const keys = computed(() => [...new Set([...objectKeys<T>(baseline.value), ...objectKeys<T>(unsavedChanges.value)])])
   const changedKeys = computed(() => {
     const changed = new Set<keyof T>()
     for (const key of keys.value) {
@@ -25,7 +25,8 @@ export function useUnsavedChanges<T extends object>(
     const draft = normalize(unsavedChanges.value)
     const incoming = normalize(current)
 
-    for (const key of objectKeys<T>(current)) {
+    const allKeys = new Set([...objectKeys<T>(baseline.value), ...objectKeys<T>(current)])
+    for (const key of allKeys) {
       const conflicts = changedKeys.value.has(key) && !isEqual(draft[key], incoming[key])
       if (conflicts) continue
 

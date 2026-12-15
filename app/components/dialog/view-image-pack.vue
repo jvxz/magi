@@ -18,6 +18,13 @@ const props = defineProps<GlobalDialogMap['viewImagePack']>()
 const open = defineModel<boolean>('open')
 const searchQuery = ref('')
 
+const { self } = useSelf()
+const roomPerms = useRoomMemberPermissions(
+  () => (props.pack.type === 'room' ? props.pack.roomId : undefined),
+  () => self.value?.userId,
+)
+const canEditImagePack = computed(() => (props.pack.type === 'room' ? roomPerms.canEditImagePacks.value : true))
+
 const livePack = useLiveImagePack(() => props.pack)
 const pack = shallowRef(livePack.value ?? props.pack)
 watchImmediate(livePack, (curr, prev) => {
@@ -25,8 +32,6 @@ watchImmediate(livePack, (curr, prev) => {
   if (!curr) return
   return (pack.value = curr)
 })
-
-const packName = computed(() => resolveImagePackName(pack.value))
 
 const toPack = (edited: EditableImagePack): ImagePack => ({
   ...edited,
@@ -51,6 +56,13 @@ const { unsavedChanges, isDirty, resetChanges, sourceHasChanges, commitChanges, 
   draft => editPackFn(draft),
   toPack,
 )
+
+const packName = computed({
+  get: () => resolveImagePackName(unsavedChanges.value),
+  set: (name: string) => {
+    if (name.trim()) unsavedChanges.value.display_name = name
+  },
+})
 
 const roomActions = useRoomActions(() => (props.pack.type === 'room' ? props.pack.roomId : undefined))
 const clientActions = useClientActions()
@@ -154,6 +166,23 @@ const handleAddImages = async () => {
     isAddingImages.value = false
   }
 }
+
+const usableAsString = computed(() => {
+  if (isPackUsableAs(unsavedChanges.value, 'emoticon') && isPackUsableAs(unsavedChanges.value, 'sticker'))
+    return 'Emoji & sticker'
+  else if (isPackUsableAs(unsavedChanges.value, 'emoticon') && !isPackUsableAs(unsavedChanges.value, 'sticker'))
+    return 'Emoji'
+  else return 'Sticker'
+})
+
+const usableAs = computed({
+  get: () =>
+    unsavedChanges.value.usage ? (!unsavedChanges.value.usage.length ? null : unsavedChanges.value.usage) : null,
+  set: (usage: ImagePackUsage | null) => {
+    if (usage === null) delete unsavedChanges.value.usage
+    else unsavedChanges.value.usage = [usage]
+  },
+})
 </script>
 
 <template>
@@ -173,32 +202,51 @@ const handleAddImages = async () => {
         <UDialogTitle class="flex gap-1 items-center">
           <MatrixAvatar
             square
-            class="rounded-sm size-1.75lh -my-4 me-1.5 -ms-1.5"
+            class="rounded-sm size-1.75lh -my-4 me-1.5 -ms-1.5 shrink-0"
             :src="resolveImagePackAvatar(pack)"
             :alt="packName"
           />
 
-          <span class="pe-1">{{ packName }}</span>
+          <UEditableRoot
+            v-if="canEditImagePack"
+            v-model:model-value="packName"
+            class="max-h-1lh flex items-center justify-center pe-1"
+          >
+            <UEditableArea>
+              <UEditablePreview class="text-lg w-full" />
+              <UEditableInput class="text-lg font-normal truncate w-full" placeholder="Enter name..." />
+            </UEditableArea>
+          </UEditableRoot>
+          <p v-else class="text-lg truncate">{{ packName }}</p>
 
-          <UTooltipIconRoot
-            v-if="isPackUsableAs(pack, 'emoticon')"
-            class="text-base text-muted-foreground"
-            name="imagePackEmoji"
-          />
-          <UTooltipIconRoot
-            v-if="isPackUsableAs(pack, 'sticker')"
-            class="text-base text-muted-foreground"
-            name="imagePackSticker"
-          />
+          <div v-if="canEditImagePack" class="max-h-1lh flex items-center justify-center shrink-0 pe-3">
+            <USelectRoot v-model:model-value="usableAs">
+              <USelectTrigger size="sm">
+                {{ usableAsString }}
+              </USelectTrigger>
+
+              <USelectContent>
+                <USelectItem value="emoticon">
+                  <USelectItemText>Emoji</USelectItemText>
+                </USelectItem>
+                <USelectItem value="sticker">
+                  <USelectItemText>Sticker</USelectItemText>
+                </USelectItem>
+                <USelectItem :value="null">
+                  <USelectItemText>Emoji & sticker</USelectItemText>
+                </USelectItem>
+              </USelectContent>
+            </USelectRoot>
+          </div>
         </UDialogTitle>
 
-        <div class="pe-9 flex gap-4 max-h-1lh items-center">
+        <div class="pe-9 flex gap-4 max-h-1lh items-center shrink-0">
           <UDialogDescription class="tabular-nums">
             {{ resolveImagePackLength(pack) }}
             {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
           </UDialogDescription>
 
-          <UButton @click="handleAddImages" :is-loading="isAddingImages" size="sm">
+          <UButton :disabled="!canEditImagePack" @click="handleAddImages" :is-loading="isAddingImages" size="sm">
             <div class="flex items-center gap-2">
               <Icon :name="ICON__ADD_IMAGE" />
               <span>Add images</span>

@@ -150,7 +150,7 @@ export const dialogStyles = tv({
       default: 'max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] sm:max-w-lg',
       lg: 'h-full max-h-[calc(100%-2rem)] md:(border rounded max-w-352 max-h-90%) sm:max-w-full',
       md: 'h-full max-h-192 sm:max-w-256',
-      sm: 'h-full max-h-176 sm:max-w-160',
+      sm: 'h-full max-h-176 sm:max-w-176',
     },
     // override spacing inherited from staticBase
     spacing: { default: 'p-5 gap-4' },
