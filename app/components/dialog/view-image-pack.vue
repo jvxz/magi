@@ -198,8 +198,10 @@ const usableAs = computed({
       <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
         <UDialogTitle class="flex gap-1 items-center">
           <MatrixAvatar
+            :placeholder-key="pack.id"
+            placeholder-variant="empty-strong"
             square
-            class="rounded-sm size-1.75lh -my-4 me-1.5 -ms-1.5 shrink-0"
+            class="me-1.5 rounded-sm shrink-0 size-1.75lh -my-4 -ms-1.5"
             :src="resolveImagePackAvatar(pack)"
             :alt="packName"
           />
