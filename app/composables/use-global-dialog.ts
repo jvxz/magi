@@ -27,10 +27,11 @@ export interface GlobalDialogMap {
   }
   editImage: {
     /**
-     * @param imageUrl undefined if deletion request, string as mxc URL if uploaded
+     * @param imageUrl string as mxc URL if uploaded, null if deletion request, undefined if failure
      * @param file undefined if delection request
      */
-    onAction: (imageUrl: string | undefined, file: File | undefined) => void
+    onAction: (imageUrl: string | null | undefined, file: File | undefined) => void
+    canDelete?: boolean
   }
   reactionsViewer: {
     event: MatrixEvent

@@ -180,6 +180,11 @@ const usableAs = computed({
     else unsavedChanges.value.usage = [usage]
   },
 })
+
+const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
+  if (url) return (unsavedChanges.value.avatar_url = url)
+  if (isNull(url)) return delete unsavedChanges.value.avatar_url
+}
 </script>
 
 <template>
@@ -197,14 +202,20 @@ const usableAs = computed({
       <!-- header -->
       <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
         <UDialogTitle class="flex gap-1 items-center">
-          <MatrixAvatar
-            :placeholder-key="pack.id"
-            placeholder-variant="empty-strong"
-            square
+          <UEditImageButton
+            @action="handleAvatarEdit"
+            :can-delete="!!pack.avatar_url"
             class="me-1.5 rounded-sm shrink-0 size-1.75lh -my-4 -ms-1.5"
-            :src="resolveImagePackAvatar(pack)"
-            :alt="packName"
-          />
+          >
+            <MatrixAvatar
+              :placeholder-key="pack.id"
+              placeholder-variant="empty-strong"
+              square
+              class="size-full"
+              :src="resolveImagePackAvatar(unsavedChanges)"
+              :alt="packName"
+            />
+          </UEditImageButton>
 
           <UEditableRoot
             v-if="canEditImagePack"

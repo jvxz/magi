@@ -9,6 +9,7 @@ export interface UEditImageButtonProps extends PrimitiveProps {
   visible?: boolean
   icon?: string
   disabled?: boolean
+  canDelete?: boolean
 }
 
 const props = withDefaults(defineProps<UEditImageButtonProps>(), {
@@ -22,7 +23,8 @@ const delegated = reactiveOmit(props, 'class')
 const forwarded = useForwardPropsEmits(delegated)
 
 const { openDialog } = useGlobalDialog()
-const handleClick = () => openDialog('editImage', { onAction: (url, file) => emits('action', url, file) })
+const handleClick = () =>
+  openDialog('editImage', { canDelete: props.canDelete, onAction: (url, file) => emits('action', url, file) })
 </script>
 
 <template>

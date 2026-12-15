@@ -43,7 +43,7 @@ fs.onChange(async () => {
 })
 
 const handleDelete = () => {
-  props.onAction(undefined, undefined)
+  props.onAction(null, undefined)
   open.value = false
 }
 
@@ -71,7 +71,7 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
             <span class="text-sm">Upload</span>
           </UButton>
 
-          <UButton :disabled="isOpening" class="text-2xl flex-col" @click="handleDelete">
+          <UButton :disabled="isOpening || !canDelete" class="text-2xl flex-col" @click="handleDelete">
             <Icon :name="ICON__DELETE" class="text-2xl" />
             <span class="text-sm">Delete</span>
           </UButton>
