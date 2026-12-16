@@ -102,7 +102,6 @@ const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 
 const isAddingImages = ref(false)
 const {
-  files,
   open: openFileDialog,
   onChange,
   onCancel,
@@ -115,13 +114,16 @@ const handleAddImages = async () => {
   openFileDialog()
 
   try {
-    await new Promise((res, rej) => {
-      onChange(res)
-      onCancel(rej)
+    const { promise, resolve } = Promise.withResolvers<FileList | null>()
+    const changeHook = onChange(resolve)
+    const cancelHook = onCancel(() => resolve(null))
+    const selected = await promise.finally(() => {
+      changeHook.off()
+      cancelHook.off()
     })
 
-    if (!files.value) return
-    for (const file of files.value) {
+    if (!selected) return
+    for (const file of selected) {
       const { images } = unsavedChanges.value
       const takenNames = new Set(Object.entries(images).flatMap(([key, image]) => [key, image.name]))
       const baseName = sanitizePackImageName(file.name)
