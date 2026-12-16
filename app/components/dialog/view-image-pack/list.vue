@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useFilter } from 'reka-ui'
 
-const { searchQuery } = defineProps<{ searchQuery: string }>()
+const { searchQuery } = defineProps<{ searchQuery: string; canEdit: boolean }>()
 
 const images = defineModel<Record<string, EditablePackImage>>('images', { required: true })
 
@@ -62,6 +62,7 @@ const getNameError = (shortcode: string, value: string) => {
 
           <div v-if="packImage.present" class="flex gap-2 min-w-0 items-center">
             <UEditableRoot
+              v-if="canEdit"
               submit-mode="enter"
               :model-value="packImage.name"
               :default-value="packImage.name"
@@ -86,6 +87,7 @@ const getNameError = (shortcode: string, value: string) => {
                 <UEditablePreview />
               </UEditableArea>
             </UEditableRoot>
+            <p v-else>{{ packImage.name }}</p>
 
             <p
               v-if="draft?.shortcode === shortcode && getNameError(shortcode, draft.name)"
@@ -100,6 +102,7 @@ const getNameError = (shortcode: string, value: string) => {
 
           <div class="pe-0.5 shrink-0">
             <UButton
+              v-if="canEdit"
               size="icon-sm"
               :variant="packImage.present ? 'danger' : 'ghost-raised'"
               @click="() => (images[shortcode]!.present = !images[shortcode]!.present)"

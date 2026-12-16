@@ -85,7 +85,7 @@ const handleAdd = async () => {
             :links-enabled="false"
             :links-shown="false"
             :has-pack="pack.present"
-            :togglable="true"
+            :togglable="permissions.canEditImagePacks.value"
             @remove-pack="pack.present = false"
             @add-pack="pack.present = true"
           />

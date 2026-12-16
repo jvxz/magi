@@ -179,20 +179,18 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
       <!-- header -->
       <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
         <UDialogTitle class="flex gap-1 items-center">
-          <UEditImageButton
-            @action="handleAvatarEdit"
-            :can-delete="!!pack.avatar_url"
-            class="me-1.5 rounded-sm shrink-0 size-1.75lh -my-4 -ms-1.5"
-          >
-            <MatrixAvatar
-              :placeholder-key="pack.id"
-              placeholder-variant="empty-strong"
-              square
-              class="size-full"
-              :src="resolveImagePackAvatar(unsavedChanges)"
-              :alt="packName"
-            />
-          </UEditImageButton>
+          <div class="size-1.75lh me-1.5 rounded-sm shrink-0 -my-4 -ms-1.5 of-clip">
+            <UEditImageButton :visible="canEditImagePack" @action="handleAvatarEdit" :can-delete="!!pack.avatar_url">
+              <MatrixAvatar
+                :placeholder-key="pack.id"
+                placeholder-variant="empty-strong"
+                square
+                class="size-full"
+                :src="resolveImagePackAvatar(unsavedChanges)"
+                :alt="packName"
+              />
+            </UEditImageButton>
+          </div>
 
           <UEditableRoot
             v-if="canEditImagePack"
@@ -254,7 +252,7 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
       </div>
 
       <!-- image list -->
-      <DialogViewImagePackList v-model:images="unsavedChanges.images" :search-query />
+      <DialogViewImagePackList v-model:images="unsavedChanges.images" :search-query :can-edit="canEditImagePack" />
 
       <UDialogUnsavedChanges
         ref="unsavedChanges"
