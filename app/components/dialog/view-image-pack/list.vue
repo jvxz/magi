@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import { useFilter } from 'reka-ui'
 
-import type { EditablePackImage } from '../view-image-pack.vue'
-
 const { searchQuery } = defineProps<{ searchQuery: string }>()
 
 const images = defineModel<Record<string, EditablePackImage>>('images', { required: true })

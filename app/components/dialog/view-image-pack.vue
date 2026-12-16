@@ -1,19 +1,4 @@
 <script lang="ts" setup>
-import type { DistributiveOmit } from 'es-toolkit/types'
-
-export type EditableImagePack = Prettify<
-  DistributiveOmit<ImagePack, 'images'> & {
-    images: Record<string, EditablePackImage>
-  }
->
-
-export interface EditablePackImage extends PackImage {
-  name: string
-  present: boolean
-  // presence indicates that the image needs to be uploaded first
-  file?: File
-}
-
 const props = defineProps<GlobalDialogMap['viewImagePack']>()
 const open = defineModel<boolean>('open')
 const searchQuery = ref('')
@@ -33,7 +18,7 @@ watchImmediate(livePack, (curr, prev) => {
   return (pack.value = curr)
 })
 
-const toPack = (edited: EditableImagePack): ImagePack => ({
+const toPack = (edited: EditableImagePack) => ({
   ...edited,
   images: Object.fromEntries(
     Object.values(edited.images)
@@ -42,14 +27,7 @@ const toPack = (edited: EditableImagePack): ImagePack => ({
   ),
 })
 
-const editablePack = computed<EditableImagePack>(() => ({
-  ...pack.value,
-  images: mapValues(pack.value.images, (i, name) => ({
-    ...i,
-    name,
-    present: true,
-  })),
-}))
+const editablePack = computed<EditableImagePack>(() => toEditableImagePack(pack.value))
 
 const { unsavedChanges, isDirty, resetChanges, sourceHasChanges, commitChanges, isCommitting } = useUnsavedChanges(
   editablePack,

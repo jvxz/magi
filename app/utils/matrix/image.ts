@@ -1,3 +1,4 @@
+import type { DistributiveOmit } from 'es-toolkit/types'
 import type { MatrixClient, MatrixEvent, Room } from 'matrix-js-sdk'
 import type { StickerEventContent } from 'matrix-js-sdk/lib/types'
 
@@ -17,8 +18,23 @@ export interface RoomImagePack extends ImagePackBase {
 export interface UserImagePack extends ImagePackBase {
   type: 'user'
 }
-
 export type ImagePack = RoomImagePack | UserImagePack
+type ToEditable<T extends RoomImagePack | UserImagePack> = Prettify<
+  DistributiveOmit<T, 'images'> & {
+    present: boolean
+    images: Record<string, EditablePackImage>
+  }
+>
+export type EditableImagePack = ToEditable<ImagePack>
+export type EditableRoomImagePack = ToEditable<RoomImagePack>
+export type EditableUserImagePack = ToEditable<UserImagePack>
+
+export interface EditablePackImage extends PackImage {
+  name: string
+  present: boolean
+  // presence indicates that the image needs to be uploaded first
+  file?: File
+}
 
 export function getUserImagePack(client: MatrixClient) {
   const pack = client.getAccountData(AccountDataEvent.PoniesUserEmotes)
@@ -92,6 +108,21 @@ export function toImagePackContent(p: ImagePack): ImagePackContent {
   return {
     images: p.images,
     pack: pick(p, ['display_name', 'avatar_url', 'usage', 'attribution']),
+  }
+}
+
+export function toEditableImagePack(pack: UserImagePack): EditableUserImagePack
+export function toEditableImagePack(pack: RoomImagePack): EditableRoomImagePack
+export function toEditableImagePack(pack: ImagePack): EditableImagePack
+export function toEditableImagePack(pack: ImagePack) {
+  return {
+    ...pack,
+    images: mapValues(pack.images, (i, name) => ({
+      ...i,
+      name,
+      present: true,
+    })),
+    present: true,
   }
 }
 
