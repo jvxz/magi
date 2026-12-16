@@ -1,7 +1,8 @@
 <script lang="ts" setup generic="T extends ImagePack">
-const { pack } = defineProps<{
+const { pack, linksShown = true } = defineProps<{
   pack: T
   linksEnabled: boolean
+  linksShown?: boolean
   hasPack: boolean
   togglable: boolean
 }>()
@@ -55,7 +56,7 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
         <UCardGroupItemDescription>
           <span>{{ objectKeys(pack.images).length }} images</span>
 
-          <template v-if="roomName">
+          <template v-if="linksShown && roomName">
             <UInlineSeparatorRoot />
 
             <UButton

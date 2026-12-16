@@ -61,7 +61,10 @@ const permissions = useRoomMemberPermissions(room, () => self.value?.userId)
 const { currentRoomSettings, setSettings } = useRoomSettings(room)
 const { mutateAsync: mutateRoomSettings, isPending: isChangingSettings } = setSettings
 
-const unsavedChanges = useUnsavedChanges(currentRoomSettings, mutateRoomSettings)
+const unsavedChanges = useUnsavedChanges(currentRoomSettings, mutateRoomSettings, s => ({
+  ...s,
+  imagePacks: s.imagePacks.filter(p => p.present),
+}))
 
 const roomEncryptionAlertOpen = ref(false)
 const { notifyError } = useNotifications()
