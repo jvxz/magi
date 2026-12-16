@@ -40,9 +40,12 @@ const getNameError = (shortcode: string, value: string) => {
         :scroll-el="scrollEl"
       >
         <div class="p-1.5 rounded flex gap-2 items-center -m-1.5 hover:bg-hover">
-          <UImageZoom class="shrink-0" :payload="{ type: 'image', url: packImage.url, alt: packImage.name }">
+          <UImageZoom
+            v-if="!packImage.file"
+            class="shrink-0"
+            :payload="{ type: 'image', url: packImage.url, alt: packImage.name }"
+          >
             <MatrixAvatar
-              v-if="!packImage.file"
               square
               class="rounded-sm size-8"
               :class="!packImage.present && 'opacity-50'"
@@ -50,15 +53,16 @@ const getNameError = (shortcode: string, value: string) => {
               :src="packImage.url"
               :alt="packImage.name"
             />
-
-            <Img
-              v-else
-              :src="packImage.url"
-              :alt="packImage.name"
-              class="rounded-sm size-8"
-              :class="!packImage.present && 'opacity-50'"
-            />
           </UImageZoom>
+
+          <!-- not uploaded yet. image dialog doesn't accept object urls -->
+          <Img
+            v-else
+            :src="packImage.url"
+            :alt="packImage.name"
+            class="rounded-sm shrink-0 size-8"
+            :class="!packImage.present && 'opacity-50'"
+          />
 
           <div v-if="packImage.present" class="flex gap-2 min-w-0 items-center">
             <UEditableRoot
