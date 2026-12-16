@@ -152,8 +152,7 @@ const usableAsString = computed(() => {
 })
 
 const usableAs = computed({
-  get: () =>
-    unsavedChanges.value.usage ? (!unsavedChanges.value.usage.length ? null : unsavedChanges.value.usage) : null,
+  get: () => (unsavedChanges.value.usage?.length === 1 ? unsavedChanges.value.usage[0]! : null),
   set: (usage: ImagePackUsage | null) => {
     if (usage === null) delete unsavedChanges.value.usage
     else unsavedChanges.value.usage = [usage]
