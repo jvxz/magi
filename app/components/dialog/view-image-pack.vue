@@ -47,7 +47,7 @@ const clientActions = useClientActions()
 const { upload } = useUploadQueue()
 async function editPackFn(pack: EditableImagePack) {
   for (const [key, image] of objectEntries(pack.images)) {
-    if (!image.file || !(image.file instanceof File)) continue
+    if (!image.present || !(image.file instanceof File)) continue
 
     const { promise } = upload({
       file: image.file,
