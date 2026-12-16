@@ -195,7 +195,11 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
       <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
         <UDialogTitle class="flex gap-1 items-center">
           <div class="size-1.75lh me-1.5 rounded-sm shrink-0 -my-4 -ms-1.5 of-clip">
-            <UEditImageButton :visible="canEditImagePack" @action="handleAvatarEdit" :can-delete="!!pack.avatar_url">
+            <UEditImageButton
+              :visible="canEditImagePack"
+              @action="handleAvatarEdit"
+              :can-delete="!!unsavedChanges.avatar_url"
+            >
               <MatrixAvatar
                 :placeholder-key="pack.id"
                 placeholder-variant="empty-strong"
