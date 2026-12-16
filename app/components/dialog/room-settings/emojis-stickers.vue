@@ -2,6 +2,7 @@
 import { injectRoomSettingsDialogContext } from '../room-settings.vue'
 
 const { isSpace, room, unsavedChanges, permissions } = injectRoomSettingsDialogContext()
+const roomImagePacks = useRoomImagePacks(room)
 
 const description = computed(() =>
   isSpace.value ? 'Create an image pack for all descendant rooms to use' : 'Create an image pack for this room to use',
@@ -11,8 +12,12 @@ const name = ref('')
 
 const isAdding = ref(false)
 const { client } = useMatrixClient()
+const { notifyError } = useNotifications()
 const handleAdd = async () => {
   if (!name.value.trim() || !permissions.canEditImagePacks.value) return
+
+  const trimmedName = name.value.trim()
+  const stateKey = suffixWithNum(trimmedName, (sk: string) => roomImagePacks.value.some(p => p.stateKey === sk))
 
   isAdding.value = true
   try {
@@ -22,13 +27,15 @@ const handleAdd = async () => {
       {
         images: {},
         pack: {
-          display_name: name.value,
+          display_name: trimmedName,
         },
       },
-      name.value,
+      stateKey,
     )
 
     name.value = ''
+  } catch (err) {
+    notifyError(isError(err) ? err : { message: String(err) }, 'Failed to create image pack')
   } finally {
     isAdding.value = false
   }

@@ -126,8 +126,7 @@ const handleAddImages = async () => {
       const takenNames = new Set(Object.entries(images).flatMap(([key, image]) => [key, image.name]))
       const baseName = sanitizePackImageName(file.name)
 
-      let name = baseName
-      for (let i = 1; takenNames.has(name); i++) name = `${baseName}_${i}`
+      const name = suffixWithNum(baseName, n => takenNames.has(n), '_')
 
       images[name] = {
         file,
