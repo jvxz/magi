@@ -40,7 +40,7 @@ export function useUploadQueue() {
     }
 
     const queued: QueuedUpload = {
-      cancel: abortController.abort,
+      cancel: () => abortController.abort(),
       file,
       id,
       progress,
