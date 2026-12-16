@@ -35,7 +35,11 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
 <template>
   <!-- avatar, name -->
   <div class="flex gap-4 items-center">
-    <UEditImageButton :visible="permissions.canEditRoomAvatar.value" @action="upload">
+    <UEditImageButton
+      :visible="permissions.canEditRoomAvatar.value"
+      @action="upload"
+      :can-delete="!!unsavedChanges['m.room.avatar']?.url"
+    >
       <Img
         :src="avatarUrl"
         :alt="`Avatar of ${resolveRoomName(room)}`"
