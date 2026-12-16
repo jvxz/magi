@@ -42,6 +42,18 @@ const packName = computed({
   },
 })
 
+const objectUrls = new Set<string>()
+const revokeObjectUrls = () => {
+  for (const url of objectUrls) URL.revokeObjectURL(url)
+  objectUrls.clear()
+}
+onScopeDispose(revokeObjectUrls)
+
+const handleReset = () => {
+  revokeObjectUrls()
+  resetChanges()
+}
+
 const roomActions = useRoomActions(() => (props.pack.type === 'room' ? props.pack.roomId : undefined))
 const clientActions = useClientActions()
 const { upload } = useUploadQueue()
@@ -63,6 +75,7 @@ async function editPackFn(pack: EditableImagePack) {
       url: res.content_uri,
     }
 
+    if (objectUrls.delete(image.url)) URL.revokeObjectURL(image.url)
     Object.assign(image, formattedImage)
 
     const draftImage = unsavedChanges.value.images[key]
@@ -137,6 +150,7 @@ const handleAddImages = async () => {
         present: true,
         url: URL.createObjectURL(file),
       }
+      objectUrls.add(images[name].url)
     }
   } finally {
     isAddingImages.value = false
@@ -260,7 +274,7 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
         :is-loading="isPackEditing || isCommitting"
         :show="isDirty"
         :source-has-changes
-        @reset="resetChanges"
+        @reset="handleReset"
         @confirm="commitChanges"
       />
     </UDialogContent>
