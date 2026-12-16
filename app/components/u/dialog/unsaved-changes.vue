@@ -43,7 +43,7 @@ defineExpose({ animatePrevent })
       <div class="flex w-full items-center justify-between">
         <div class="flex gap-2 items-center">
           <span class="text-sm font-medium ps-1">There are unsaved changes</span>
-          <UTooltipRoot v-if="sourceHasChanges">
+          <UTooltipRoot v-if="sourceHasChanges && !isLoading">
             <UTooltipTrigger as-child>
               <Icon :name="ICON__WARNING" class="text-warn" />
             </UTooltipTrigger>
