@@ -10,20 +10,21 @@ export const [injectSettingsContentEmojisStickersContext, provideSettingsContent
 </script>
 
 <script lang="ts" setup>
-const { hasUnsavedChanges, onConfirm, onReset } = injectSettingsDialogContext()
+const { hasUnsavedChanges, isConfirming, onConfirm, onReset } = injectSettingsDialogContext()
 
 const { client } = useMatrixClient()
 const userRoomImagePacks = useMatrixComputed('onSync', () => getUserRoomImagePacks(client.value))
 const { editAccountData } = useClientActions()
 const unsavedChanges = useUnsavedChanges<UserRoomImagePackContent>(
   toRef(() => ({ rooms: userRoomImagePacks.value?.rooms ?? {} })),
-  newContent => editAccountData.mutate(AccountDataEvent.PoniesEmoteRooms, newContent),
+  newContent => editAccountData.mutateAsync(AccountDataEvent.PoniesEmoteRooms, newContent),
 )
 
 onConfirm(() => unsavedChanges.commitChanges())
 onReset(() => unsavedChanges.resetChanges())
 
 syncRef(unsavedChanges.isDirty, hasUnsavedChanges, { direction: 'ltr' })
+syncRef(unsavedChanges.isCommitting, isConfirming, { direction: 'ltr' })
 
 provideSettingsContentEmojisStickersContext({
   unsavedChanges,

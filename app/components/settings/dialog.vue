@@ -23,6 +23,7 @@ const settingComponentMap = {
 
 export interface SettingsDialogContext {
   hasUnsavedChanges: Ref<boolean>
+  isConfirming: Ref<boolean>
   tab: WritableComputedRef<SettingsCategory>
   onConfirm: EventHookOn
   onReset: EventHookOn
@@ -37,6 +38,7 @@ export const [injectSettingsDialogContext, provideSettingsDialogContext] =
 const { open, searchQuery } = useSettingsDialog()
 
 const hasUnsavedChanges = ref(false)
+const isConfirming = ref(false)
 const unsavedChangesAlert = useTemplateRef('alert')
 
 const dialogTab = ref(SETTINGS__DEFAULT_TAB)
@@ -59,6 +61,7 @@ const resetHook = createEventHook()
 provideSettingsDialogContext({
   animatePrevent: () => unsavedChangesAlert.value?.animatePrevent(),
   hasUnsavedChanges,
+  isConfirming,
   onConfirm: confirmHook.on,
   onReset: resetHook.on,
   tab,
@@ -95,6 +98,7 @@ provideSettingsDialogContext({
             <UDialogUnsavedChanges
               ref="alert"
               :show="hasUnsavedChanges"
+              :is-loading="isConfirming"
               @confirm="() => confirmHook.trigger()"
               @reset="() => resetHook.trigger()"
             />
