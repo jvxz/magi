@@ -80,6 +80,7 @@ export interface PackImage {
   url: string
   body?: string
   info: ImageInfo
+  usage?: ImagePackUsage[]
 }
 
 export interface ImagePackMeta {

@@ -23,7 +23,7 @@ const toPack = (edited: EditableImagePack) => ({
   images: Object.fromEntries(
     Object.values(edited.images)
       .filter(i => i.present)
-      .map(i => [i.name, pick(i, ['body', 'info', 'url'])]),
+      .map(i => [i.name, omit(i, ['file', 'present', 'name'])]),
   ),
 })
 
