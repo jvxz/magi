@@ -1,4 +1,4 @@
-import type { RoomState } from 'matrix-js-sdk'
+import type { RoomState, StateEvents } from 'matrix-js-sdk'
 
 import { EventType } from 'matrix-js-sdk'
 
@@ -12,7 +12,7 @@ export function useRoomMemberPermissions(
 
   const powerLevelOf = (s: RoomState, id: string) => s.getMember(id)?.powerLevel ?? 0
 
-  const canSendStateEvent = (event: EventType) => {
+  const canSendStateEvent = (event: keyof StateEvents) => {
     if (!!userId.value && roomCreators.value.has(userId.value)) return true
     return !!roomState.value && !!userId.value && roomState.value.maySendStateEvent(event, userId.value)
   }
