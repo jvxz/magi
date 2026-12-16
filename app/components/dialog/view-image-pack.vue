@@ -72,8 +72,8 @@ async function editPackFn(pack: EditableImagePack) {
   const formattedPack = toPack(pack)
 
   return props.pack.type === 'room'
-    ? roomActions.editImagePack.mutate(formattedPack as RoomImagePack)
-    : clientActions.editAccountData.mutate(AccountDataEvent.PoniesUserEmotes, toImagePackContent(formattedPack))
+    ? roomActions.editImagePack.mutateAsync(formattedPack as RoomImagePack)
+    : clientActions.editAccountData.mutateAsync(AccountDataEvent.PoniesUserEmotes, toImagePackContent(formattedPack))
 }
 
 const isPackEditing = computed(
