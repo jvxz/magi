@@ -47,20 +47,20 @@ const handleAdd = async () => {
       <USettingGroupContent>
         <USettingGroupItem variant="raised">
           <USettingComposite label="Create pack" :description>
-            <div class="flex items-center gap-2">
+            <div class="flex gap-2 items-center">
               <UInput
-                :disabled="!permissions.canEditImagePacks.value"
-                @keydown.enter="handleAdd"
                 v-model:model-value="name"
+                :disabled="!permissions.canEditImagePacks.value"
                 maxlength="100"
                 variant="top"
                 placeholder="Pack name"
+                @keydown.enter="handleAdd"
               />
               <UButton
-                @click="handleAdd"
                 :is-loading="isAdding"
                 :disabled="!name.trim() || !permissions.canEditImagePacks.value"
                 variant="default"
+                @click="handleAdd"
               >
                 <span>Create</span>
               </UButton>

@@ -37,8 +37,8 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
   <div class="flex gap-4 items-center">
     <UEditImageButton
       :visible="permissions.canEditRoomAvatar.value"
-      @action="upload"
       :can-delete="!!unsavedChanges['m.room.avatar']?.url"
+      @action="upload"
     >
       <Img
         :src="avatarUrl"
