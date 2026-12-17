@@ -35,7 +35,26 @@ export const useNotifications = createSharedComposable(() => {
     }
   }
 
-  const notifyError = (error: Error | ErrorShape, title: string) => {
+  const notifyError = (error: Error | ErrorShape, title?: string) => {
+    if (isCatalogError(error)) {
+      notify(
+        'error',
+        {
+          payload: {
+            description: title ? error.message : error.fix,
+            link: error.link,
+            raw: formatError(error),
+            title: title ?? error.message,
+          },
+        },
+        {
+          persist: false,
+          variant: 'danger',
+        },
+      )
+      return
+    }
+
     const shape = isError(error) ? parseError(error) : error
     notify(
       'error',
@@ -43,7 +62,7 @@ export const useNotifications = createSharedComposable(() => {
         payload: {
           description: `${shape.title}: ${shape.message}`,
           raw: shape.raw,
-          title,
+          title: title ?? 'Something went wrong',
         },
       },
       {
@@ -74,6 +93,10 @@ export const useNotifications = createSharedComposable(() => {
     notifyError,
   }
 })
+
+function isCatalogError(error: unknown): error is CatalogError {
+  return isError(error) && 'code' in error && typeof error.code === 'string' && !!findErrorDefinition(error.code)?.is(error)
+}
 
 export function isNotificationType<T extends AppNotificationName>(
   notification: AppNotification,
