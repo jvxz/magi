@@ -3,7 +3,7 @@ import type { Token } from 'marked'
 
 import { Extension } from '@tiptap/core'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
-import { Decoration, DecorationSet } from 'prosemirror-view'
+import { Decoration, DecorationSet } from '@tiptap/pm/view'
 
 const InlineMarksKey = new PluginKey('inline-marks')
 export const InlineMarks = Extension.create({
