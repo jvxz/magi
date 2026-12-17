@@ -34,8 +34,7 @@ export function useUploadContent() {
     onError: err => {
       if (err instanceof DOMException) return
 
-      if (uploadErrors.is(err)) notifyError(err)
-      else notifyError(err, err.message)
+      notifyError(uploadErrors.is(err) ? err : uploadErrors.UPLOAD_FAILED({ cause: err, why: resolveErrorReason(err) }))
     },
   })
 

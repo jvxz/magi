@@ -6,6 +6,9 @@ export const uploadErrors = defineErrorCatalog('upload', {
     message: ({ maxSize }: { maxSize?: number }) =>
       isUndefined(maxSize) ? 'File is too large' : `File is larger than ${formatBytes(maxSize)}`,
   },
+  UPLOAD_FAILED: {
+    message: 'Failed to upload file',
+  },
 })
 
 export const roomErrors = defineErrorCatalog('room', {
@@ -23,6 +26,12 @@ export const roomErrors = defineErrorCatalog('room', {
   },
   SAVE_SETTINGS_FAILED: {
     message: ({ room }: { room: string }) => `Failed to save ${room} settings`,
+  },
+})
+
+export const clientErrors = defineErrorCatalog('client', {
+  RESYNC_FAILED: {
+    message: 'Failed to re-sync Magi',
   },
 })
 
