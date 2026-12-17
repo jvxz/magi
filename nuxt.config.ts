@@ -118,7 +118,7 @@ export default defineNuxtConfig({
       },
       {
         from: 'evlog/catalog',
-        imports: ['defineErrorCatalog', 'findErrorDefinition', 'formatError', { name: 'CatalogError', type: true }],
+        imports: ['defineErrorCatalog', 'formatError', { name: 'CatalogError', type: true }],
       },
       {
         from: 'vue',
