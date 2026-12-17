@@ -9,7 +9,7 @@ export const useClientActions = () => {
   const createRoom = useMutation({
     mutationFn: (opts: ICreateRoomOpts) => client.value.createRoom(opts),
     mutationKey: $mk.createRoom(),
-    onError: err => notifyError(err, 'Failed to create chat'),
+    onError: err => notifyError(roomErrors.CREATE_FAILED({ cause: err, why: resolveErrorReason(err) })),
   })
 
   const deleteDevice = useMutation({
@@ -48,7 +48,7 @@ export const useClientActions = () => {
     mutationFn: async ({ deviceId, name }: { deviceId: string; name: string }) =>
       client.value.setDeviceDetails(deviceId, { display_name: name }),
     mutationKey: $mk.renameDevice(),
-    onError: err => notifyError(err, 'Failed to rename device'),
+    onError: err => notifyError(deviceErrors.RENAME_FAILED({ cause: err, why: resolveErrorReason(err) })),
   })
 
   return { createRoom, deleteDevice, renameDevice }

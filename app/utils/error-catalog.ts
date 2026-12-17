@@ -9,6 +9,9 @@ export const uploadErrors = defineErrorCatalog('upload', {
 })
 
 export const roomErrors = defineErrorCatalog('room', {
+  CREATE_FAILED: {
+    message: 'Failed to create chat',
+  },
   JOIN_FAILED: {
     message: ({ room }: { room: string }) => `Failed to join ${room}`,
   },
@@ -20,6 +23,12 @@ export const roomErrors = defineErrorCatalog('room', {
   },
   SAVE_SETTINGS_FAILED: {
     message: ({ room }: { room: string }) => `Failed to save ${room} settings`,
+  },
+})
+
+export const deviceErrors = defineErrorCatalog('device', {
+  RENAME_FAILED: {
+    message: 'Failed to rename device',
   },
 })
 
