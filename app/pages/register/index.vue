@@ -36,10 +36,7 @@ whenever(
   () => {
     const { errcode } = registrationFlowsError.value as MatrixError
     if (errcode === MatrixErrorCode.M_UNKNOWN) {
-      setFormError({
-        message: 'This homeserver returned an error. Try again shortly, or try a different one',
-        title: 'Unknown error',
-      })
+      setFormError(authErrors.HOMESERVER_ERROR())
     }
   },
   {

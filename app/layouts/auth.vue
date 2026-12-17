@@ -8,13 +8,13 @@ export interface AuthLayoutContext {
   isSSONavigating: Ref<boolean>
   isLoggingIn: Ref<boolean>
   registrationDisabled: Ref<boolean>
-  formError: ShallowRef<ErrorShape | undefined>
+  formError: ShallowRef<AppError | undefined>
   isLoading: Ref<boolean>
   pendingText: Ref<string>
   refreshHomeserverData: () => void
-  setFormError: (error: Error | ErrorShape) => void
+  setFormError: (error: AppError) => void
   clearFormError: () => void
-  error: ShallowRef<ErrorShape | undefined>
+  error: ShallowRef<AppError | undefined>
   urlParams: Record<string, string | string[]>
   matrixClient: ShallowRef<MatrixClient>
   rateLimitRetryAfterMs: Ref<number>
@@ -31,8 +31,8 @@ const urlParams = useUrlSearchParams('history', {
 })
 const editableInput = toRef(urlParams, 'homeserver')
 const editableState = ref<EditableRootEmits['update:state'][number]>('cancel')
-const error = shallowRef<ErrorShape>()
-const formError = shallowRef<ErrorShape>()
+const error = shallowRef<AppError>()
+const formError = shallowRef<AppError>()
 const isLoggingIn = ref(false)
 const isLoadingLocal = ref(false)
 const pendingText = ref('Fetching homeserver config...')
@@ -55,7 +55,7 @@ const matrixClient = computed(() =>
 )
 
 watch([homeserverConfigStatus, isValid], () => {
-  if (!isFetchingHomeserverConfig.value && !isValid.value) error.value = ERROR__INVALID_HOMESERVER
+  if (!isFetchingHomeserverConfig.value && !isValid.value) error.value = authErrors.INVALID_HOMESERVER()
   else error.value = undefined
 })
 
@@ -100,7 +100,7 @@ provideAuthLayoutContext({
     }
   },
   registrationDisabled,
-  setFormError: err => (formError.value = err instanceof Error ? parseError(err) : err),
+  setFormError: err => (formError.value = err),
   urlParams,
 })
 </script>
@@ -122,8 +122,8 @@ provideAuthLayoutContext({
         <UAlertIcon :name="ICON__ERROR" class="shrink-0" />
 
         <UAlertContent>
-          <UAlertTitle>{{ error.title }}</UAlertTitle>
-          <UAlertDescription>{{ error.message }}</UAlertDescription>
+          <UAlertTitle>{{ error.message }}</UAlertTitle>
+          <UAlertDescription v-if="error.fix ?? error.why">{{ error.fix ?? error.why }}</UAlertDescription>
         </UAlertContent>
       </UAlertRoot>
 
@@ -132,8 +132,10 @@ provideAuthLayoutContext({
           <UAlertIcon :name="ICON__ERROR" class="shrink-0" />
 
           <UAlertContent>
-            <UAlertTitle>{{ formError.title }}</UAlertTitle>
-            <UAlertDescription>{{ formError.message }}</UAlertDescription>
+            <UAlertTitle>{{ formError.message }}</UAlertTitle>
+            <UAlertDescription v-if="formError.fix ?? formError.why">{{
+              formError.fix ?? formError.why
+            }}</UAlertDescription>
           </UAlertContent>
 
           <UAlertClose @click="formError = undefined" />

@@ -69,7 +69,7 @@ function waitForAuthDone(popup: Window, homeserverBaseUrl: string) {
 async function handleFallbackFlow() {
   const popup = window.open('', '_blank')
   if (!popup) {
-    setFormError({ message: 'Allow popups for this site to continue with SSO.', title: 'Popup blocked' })
+    setFormError(authErrors.POPUP_BLOCKED())
     return
   }
 
@@ -88,8 +88,7 @@ async function handleFallbackFlow() {
       client.registerRequest({ auth: { session } }),
     )
 
-    if (err instanceof MatrixError && err.httpStatus === 401)
-      throw new Error('This homeserver requires further registration steps that are not supported yet.')
+    if (err instanceof MatrixError && err.httpStatus === 401) throw authErrors.UNSUPPORTED_REGISTRATION_STEPS()
     if (err) throw err
 
     assert(res.access_token, 'Expected an access token after completing the SSO registration stage')
@@ -105,7 +104,12 @@ async function handleFallbackFlow() {
     return navigateTo('/app/me/home', { external: true })
   } catch (err) {
     popup.close()
-    if (!(err instanceof UIACancellationError)) setFormError(err as Error)
+    if (err instanceof UIACancellationError) return
+    setFormError(
+      authErrors.is(err)
+        ? err
+        : authErrors.REGISTRATION_FAILED({ cause: isError(err) ? err : undefined, why: resolveErrorReason(err) }),
+    )
   } finally {
     isRegistering.value = false
   }

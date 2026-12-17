@@ -4,7 +4,7 @@ import { createClient, MatrixError } from 'matrix-js-sdk'
 
 const emailsInUseCache = new Set<string>()
 /**
- * @throws EmailRateLimitedError, MatrixError, unknown
+ * @throws authErrors.EMAIL_RATE_LIMITED, MatrixError, unknown
  */
 export async function isEmailInUse(client: MatrixClient, email: string, clientSecret: string) {
   const key = email.trim().toLowerCase()
@@ -18,7 +18,7 @@ export async function isEmailInUse(client: MatrixClient, email: string, clientSe
         return { inUse: true } as const
       }
       if (err.errcode === MatrixErrorCode.M_LIMIT_EXCEEDED) {
-        throw new EmailRateLimitedError({ retryInMs: err.getRetryAfterMs() ?? undefined })
+        throw authErrors.EMAIL_RATE_LIMITED({ retryInMs: err.getRetryAfterMs() ?? undefined })
       }
     }
     throw err

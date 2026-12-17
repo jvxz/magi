@@ -5,9 +5,7 @@ export const useHomeserverLoginFlows = (homeserver: MaybeRefOrGetter<string | un
     queryFn: () => (homeserverRef.value ? (getLoginFlows(homeserverRef.value) ?? null) : null),
     queryKey: $qk.homeserverLoginFlows(homeserverRef),
     retry: (n, e) => {
-      const parsed = parseError(e)
-      if (parsed.code === ErrorCode.InvalidUrl || n > 2) return false
-      return true
+      return !authErrors.HOMESERVER_UNREACHABLE.is(e) && n <= 2
     },
   })
 

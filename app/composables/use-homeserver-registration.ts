@@ -1,4 +1,4 @@
-import type { IAuthData, MatrixError } from 'matrix-js-sdk'
+import type { IAuthData } from 'matrix-js-sdk'
 
 export function useHomeserverRegistration(
   homeserverUrl: MaybeRefOrGetter<string | undefined>,
@@ -7,7 +7,7 @@ export function useHomeserverRegistration(
   const homeserverUrlRef = toRef(homeserverUrl)
   const enabledRef = toRef(enabled)
 
-  const query = useQuery<IAuthData | null | undefined, RegistrationDisabledError | MatrixError>({
+  const query = useQuery<IAuthData | null | undefined>({
     enabled: enabledRef,
     queryFn: async () => {
       const url = homeserverUrlRef.value
@@ -20,7 +20,7 @@ export function useHomeserverRegistration(
     staleTime: Infinity,
   })
 
-  const registrationDisabled = computed(() => query.error.value instanceof RegistrationDisabledError)
+  const registrationDisabled = computed(() => authErrors.REGISTRATION_DISABLED.is(query.error.value))
 
   return {
     registrationDisabled,

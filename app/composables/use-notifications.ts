@@ -37,7 +37,7 @@ export const useNotifications = createSharedComposable(() => {
 
   const notify = <T extends Exclude<AppNotificationName, 'error'>>(...args: Parameters<typeof add<T>>) => add(...args)
 
-  const notifyError = (error: Omit<CatalogError, 'definition'>) => {
+  const notifyError = (error: AppError) => {
     add(
       'error',
       {
