@@ -90,7 +90,23 @@ export const roomErrors = defineErrorCatalog('room', {
   },
 })
 
+export const imagePackErrors = defineErrorCatalog('imagePack', {
+  CREATION_FAILED: {
+    message: 'Failed to create image pack',
+  },
+  DELETED_WHILE_VIEWING: {
+    message: ({ packName }: { packName: string }) => `"${packName}" deleted`,
+    why: 'The image pack was deleted while you were viewing it',
+  },
+  EDIT_FAILED: {
+    message: 'Failed to edit image pack',
+  },
+})
+
 export const clientErrors = defineErrorCatalog('client', {
+  ACCOUNT_DATA_CREATION_FAILED: {
+    message: 'Failed to mutate account data',
+  },
   RESYNC_FAILED: {
     message: 'Failed to re-sync Magi',
   },

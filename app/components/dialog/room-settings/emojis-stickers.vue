@@ -35,7 +35,11 @@ const handleAdd = async () => {
 
     name.value = ''
   } catch (err) {
-    notifyError(isError(err) ? err : { message: String(err) }, 'Failed to create image pack')
+    notifyError(
+      imagePackErrors.CREATION_FAILED({
+        why: resolveErrorReason(err),
+      }),
+    )
   } finally {
     isAdding.value = false
   }

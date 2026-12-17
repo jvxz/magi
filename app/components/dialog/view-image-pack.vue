@@ -93,20 +93,15 @@ const isPackEditing = computed(
   () => roomActions.editImagePack.isPending.value || clientActions.editAccountData.isPending.value,
 )
 
-const { notify } = useNotifications()
+const { notifyError } = useNotifications()
 whenever(
   () => open.value && !livePack.value,
   () => {
     open.value = false
-    notify(
-      'error',
-      {
-        payload: {
-          description: `Image pack "${packName.value}" was deleted while you were viewing it`,
-          title: `"${packName.value}" deleted`,
-        },
-      },
-      { variant: 'danger' },
+    notifyError(
+      imagePackErrors.DELETED_WHILE_VIEWING({
+        packName: packName.value,
+      }),
     )
   },
 )

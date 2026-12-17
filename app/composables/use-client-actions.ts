@@ -57,7 +57,8 @@ export const useClientActions = () => {
       return client.value.setAccountData(event, content)
     },
     mutationKey: $mk.editAccountData(),
-    onError: err => notifyError(err, 'Failed to save account data'),
+    onError: err =>
+      notifyError(clientErrors.ACCOUNT_DATA_CREATION_FAILED({ cause: err, why: resolveErrorReason(err) })),
   })
   const editAccountData = {
     ...editAccountDataBase,

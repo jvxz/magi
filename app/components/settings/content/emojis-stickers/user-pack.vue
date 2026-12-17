@@ -17,8 +17,7 @@ const handleSetup = async () => {
     }),
   )
 
-  if (err)
-    return notifyError({ message: 'Failed to set up empty user image pack', name: 'Setup failed' }, 'Setup failed')
+  if (err) return notifyError(imagePackErrors.CREATION_FAILED({ why: resolveErrorReason(err) }))
 
   const userPack = getUserImagePack(client.value)
   assert(userPack, 'user pack was undefined after successful account data mutation')

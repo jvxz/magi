@@ -197,7 +197,7 @@ export function useRoomActions(
       )
     },
     mutationKey: $mk.editRoomImagePack(roomId),
-    onError: err => notifyError(err, 'Failed to edit image pack'),
+    onError: err => notifyError(imagePackErrors.EDIT_FAILED({ cause: err, why: resolveErrorReason(err) })),
   })
 
   return {
