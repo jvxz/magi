@@ -13,7 +13,7 @@ const { copy } = useClipboard()
   >
     <template #footer="{ handleDismiss, isToast }">
       <UAlertFooter v-if="isDefined(notification.payload.raw) || isDefined(notification.payload.link) || !isToast">
-        <UButton v-if="isDefined(notification.payload.link)" size="sm" as-child>
+        <UButton v-if="isDefined(notification.payload.link)" size="sm" variant="ghost" as-child>
           <NuxtLink :to="notification.payload.link" external target="_blank">Learn more</NuxtLink>
         </UButton>
         <UButton v-if="!isToast" size="sm" @click="handleDismiss"> Dismiss </UButton>
