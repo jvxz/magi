@@ -12,7 +12,7 @@ export const useNotifications = createSharedComposable(() => {
   })
   const toast = useToast()
 
-  const notify = <T extends AppNotificationName>(
+  const add = <T extends AppNotificationName>(
     key: T,
     notification: Omit<AppNotification<T>, 'key' | 'id' | 'timestamp'> & { id?: string },
     opts?: Partial<AppNotificationOptions>,
@@ -35,8 +35,10 @@ export const useNotifications = createSharedComposable(() => {
     }
   }
 
+  const notify = <T extends Exclude<AppNotificationName, 'error'>>(...args: Parameters<typeof add<T>>) => add(...args)
+
   const notifyError = (error: Omit<CatalogError, 'definition'>) => {
-    notify(
+    add(
       'error',
       {
         payload: {
