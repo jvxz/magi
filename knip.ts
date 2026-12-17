@@ -10,7 +10,6 @@ const config: KnipConfig = {
     '@vue/language-core',
     '@regle/core',
     '@regle/rules',
-    '@tiptap/vue-3',
     '@unocss/rule-utils',
     'prosemirror-view',
     'vitest-environment-nuxt',
