@@ -117,6 +117,10 @@ export default defineNuxtConfig({
         imports: ['useMutation', 'useQueryClient'],
       },
       {
+        from: 'evlog/catalog',
+        imports: ['defineErrorCatalog', 'findErrorDefinition', { name: 'CatalogError', type: true }],
+      },
+      {
         from: 'vue',
         imports: ['HTMLAttributes'],
         type: true,
