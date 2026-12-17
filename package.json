@@ -57,6 +57,7 @@
     "emojibase": "^17.0.0",
     "emojibase-data": "^17.0.0",
     "es-toolkit": "^1.53.2",
+    "evlog": "2.40.1",
     "h3": "^2.0.8",
     "idb-keyval": "^6.3.0",
     "marked": "^18.2.1",

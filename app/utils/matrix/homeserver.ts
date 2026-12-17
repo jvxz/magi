@@ -15,7 +15,7 @@ export function isHomeserverValid(config: ClientConfig) {
 }
 
 /**
- * @throws RegistrationDisabledError, MatrixError
+ * @throws authErrors.REGISTRATION_DISABLED, MatrixError
  */
 export async function getRegistrationFlows(homeserver: string) {
   const client = createTempClient(await resolveHomeserverBaseUrl(homeserver))
@@ -28,7 +28,7 @@ export async function getRegistrationFlows(homeserver: string) {
     : []
 
   if (err.httpStatus === 403) {
-    if (!ssoFlow.length) throw new RegistrationDisabledError()
+    if (!ssoFlow.length) throw authErrors.REGISTRATION_DISABLED()
     return { flows: ssoFlow }
   }
 
@@ -47,20 +47,12 @@ export async function getLoginFlows(homeserver: string) {
 
   const [loginFlowsError, loginFlows] = await attemptAsync<ILoginFlowsResponse, Error>(() => client.loginFlows())
   if (loginFlowsError) {
-    if (loginFlowsError instanceof TypeError && loginFlowsError.message.includes('URL')) throw throwErr()
+    if (loginFlowsError instanceof TypeError && loginFlowsError.message.includes('URL'))
+      throw authErrors.HOMESERVER_UNREACHABLE({ cause: loginFlowsError })
     throw loginFlowsError
   }
 
   return loginFlows
-
-  function throwErr() {
-    throw new $Error({
-      code: ErrorCode.InvalidUrl,
-      message:
-        'Failed to make login request with provided homeserver URL. Please ensure it is correct and no typos were made.',
-      title: 'Failed to fetch',
-    })
-  }
 }
 
 export function getAuthFlow(loginFlows: LoginFlow[], targetFlows: string[]) {
@@ -83,7 +75,10 @@ export async function resolveHomeserverBaseUrl(baseUrl: string): Promise<string>
 
     return homeserverConfig['m.homeserver'].base_url ?? baseUrl
   } catch (error) {
-    throw parseError(error, { fallbackMessage: 'Failed to resolve base URL' }).message
+    throw authErrors.HOMESERVER_RESOLVE_FAILED({
+      cause: isError(error) ? error : undefined,
+      why: resolveErrorReason(error),
+    })
   }
 }
 

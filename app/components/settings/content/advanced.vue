@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const { client } = useMatrixClient()
 const settings = useSettings()
-const { notify, notifyError } = useNotifications()
+const { notifyError } = useNotifications()
 
 const open = ref(false)
 const { executeImmediate: resync, isLoading: isResyncing } = useAsyncState(
@@ -18,19 +18,8 @@ const { executeImmediate: resync, isLoading: isResyncing } = useAsyncState(
   undefined,
   {
     immediate: false,
-    onError: e => {
-      const title = 'Failed to re-sync Magi'
-      if (isError(e)) {
-        notifyError(e, title)
-      } else {
-        notify('error', {
-          payload: {
-            raw: String(e),
-            title,
-          },
-        })
-      }
-    },
+    onError: e =>
+      notifyError(clientErrors.RESYNC_FAILED({ cause: isError(e) ? e : undefined, why: resolveErrorReason(e) })),
   },
 )
 </script>

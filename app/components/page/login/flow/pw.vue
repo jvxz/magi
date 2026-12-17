@@ -42,7 +42,7 @@ async function handleLogin() {
 
   if (res instanceof MatrixError) {
     isLoggingIn.value = false
-    return (error.value = parseError(res))
+    return (error.value = authErrors.LOGIN_FAILED({ cause: res, why: resolveErrorReason(res) }))
   }
 
   return navigateTo('/app', {

@@ -68,6 +68,14 @@ export function useRoomActions(
       })
     },
     mutationKey: $mk.react(roomId),
+    onError: (err, { reaction, redact }) => {
+      const opts = { cause: err, why: resolveErrorReason(err) }
+      notifyError(
+        redact
+          ? roomErrors.UNREACT_FAILED({ ...opts, reaction: redact.reactionEvent.getRelation()?.key })
+          : roomErrors.REACT_FAILED({ ...opts, reaction }),
+      )
+    },
   })
 
   const message = useMutation({
@@ -108,7 +116,14 @@ export function useRoomActions(
       return res
     },
     mutationKey: $mk.joinRoom(roomId),
-    onError: err => notifyError(err, `Failed to join ${room.value ? resolveRoomName(room.value) : 'room'}`),
+    onError: err =>
+      notifyError(
+        roomErrors.JOIN_FAILED({
+          cause: err,
+          room: room.value ? resolveRoomName(room.value) : 'room',
+          why: resolveErrorReason(err),
+        }),
+      ),
   })
 
   const leave = useMutation({
@@ -124,7 +139,14 @@ export function useRoomActions(
       return res
     },
     mutationKey: $mk.leaveRoom(roomId),
-    onError: err => notifyError(err, `Failed to leave ${room.value ? resolveRoomName(room.value) : 'room'}`),
+    onError: err =>
+      notifyError(
+        roomErrors.LEAVE_FAILED({
+          cause: err,
+          room: room.value ? resolveRoomName(room.value) : 'room',
+          why: resolveErrorReason(err),
+        }),
+      ),
   })
 
   const invite = useMutation({
@@ -146,7 +168,7 @@ export function useRoomActions(
     mutationKey: $mk.redact(roomId, eventId),
     onError: err => {
       optimisticallyRedacted.remove(eventId.value!)
-      notifyError(err, 'Failed to delete message')
+      notifyError(roomErrors.REDACT_FAILED({ cause: err, why: resolveErrorReason(err) }))
     },
     onMutate: () => optimisticallyRedacted.add(eventId.value!),
   })
@@ -174,7 +196,7 @@ function waitForEvent(room: Room, event: MatrixEvent) {
         resolve(updatedEvent)
       } else if (updatedEvent.status === EventStatus.NOT_SENT || updatedEvent.status === EventStatus.CANCELLED) {
         room.off(RoomEvent.LocalEchoUpdated, onUpdate)
-        reject(new $Error({ message: 'Event failed to send', title: 'Event failure' }))
+        reject(roomErrors.EVENT_SEND_FAILED())
       }
     }
 

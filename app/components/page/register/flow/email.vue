@@ -32,19 +32,8 @@ const { isPending: isLoggingIn } = login
 const { error: registerError, isPending: isRegistering, reset: resetRegisterError } = register
 
 whenever(registerError, err => {
-  if (err instanceof EmailInUseError)
-    r$.$setExternalErrors({
-      email: ['This email is already in use'],
-    })
-
-  if (err instanceof EmailRateLimitedError) {
-    const message = `Email requests are being rate limited. Please try again in ${isUndefined(err.retryInMs) ? 'a few seconds' : `${Math.floor(err.retryInMs / 1000)} seconds`}`
-
-    setFormError({
-      message,
-      title: 'Email rate limit exceeded',
-    })
-  }
+  if (authErrors.EMAIL_IN_USE.is(err)) r$.$setExternalErrors({ email: [err.message] })
+  if (authErrors.EMAIL_RATE_LIMITED.is(err)) setFormError(err)
 })
 watch(
   () => r$.email.$value,

@@ -36,7 +36,7 @@ export function useAuth() {
 
   const register = useMutation<
     AuthPayload,
-    EmailInUseError | EmailRateLimitedError,
+    Error,
     {
       manualClient?: MatrixClient
       email: string
@@ -49,9 +49,7 @@ export function useAuth() {
 
       const clientSecret = crypto.randomUUID()
       const { inUse, sid } = await isEmailInUse(matrixClient, email, clientSecret)
-      if (inUse) {
-        throw new EmailInUseError()
-      }
+      if (inUse) throw authErrors.EMAIL_IN_USE()
 
       const res = await attemptAction(
         auth => matrixClient.registerRequest({ auth: auth ?? undefined, password, username }),

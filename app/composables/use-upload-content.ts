@@ -3,7 +3,7 @@ import type { MatrixError, UploadOpts, UploadProgress, UploadResponse } from 'ma
 export function useUploadContent() {
   const { client } = useMatrixClient()
   const { mediaConfig } = useMediaConfig()
-  const { notifyError, notify } = useNotifications()
+  const { notifyError } = useNotifications()
   const progress = ref<UploadProgress>()
   const abortController = shallowRef<AbortController>()
 
@@ -11,7 +11,8 @@ export function useUploadContent() {
     mutationFn: async (params: Omit<UploadOpts, 'progressHandler'> & { file: UploadContentFile }) => {
       const { file, ...opts } = params ?? {}
 
-      if (file.size > mediaConfig.value?.['m.upload.size']) throw new FileTooLargeError()
+      const maxSize = mediaConfig.value?.['m.upload.size']
+      if (file.size > maxSize) throw uploadErrors.FILE_TOO_LARGE({ maxSize })
 
       abortController.value = opts.abortController ?? new AbortController()
 
@@ -31,25 +32,9 @@ export function useUploadContent() {
     },
     mutationKey: $mk.uploadContent(),
     onError: err => {
-      const maxSize = mediaConfig.value?.['m.upload.size']
-
       if (err instanceof DOMException) return
 
-      if (err instanceof FileTooLargeError)
-        notify(
-          'error',
-          {
-            payload: {
-              description: `The file you are trying to upload is too large.${isUndefined(maxSize) ? '' : ` The maximum file size is ${formatBytes(maxSize)}`}`,
-              title: 'File too large',
-            },
-          },
-          {
-            persist: false,
-            variant: 'danger',
-          },
-        )
-      else notifyError(err, err.message)
+      notifyError(uploadErrors.is(err) ? err : uploadErrors.UPLOAD_FAILED({ cause: err, why: resolveErrorReason(err) }))
     },
   })
 

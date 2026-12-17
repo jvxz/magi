@@ -293,15 +293,11 @@ export function getPowerLevelName(powerLevel: number | undefined, ownerIsAdmin =
   return ownerIsAdmin ? 'admin' : 'owner'
 }
 
-export async function getMutualRooms(client: MatrixClient, otherUser: MaybeUserOrId | undefined, throwOnError = false) {
-  try {
-    if (!otherUser) return
+export async function getMutualRooms(client: MatrixClient, otherUser: MaybeUserOrId | undefined) {
+  if (!otherUser) return
 
-    const otherUserId = resolveUserId(otherUser)
-    return client._unstable_getSharedRooms(otherUserId)
-  } catch {
-    if (throwOnError) throw new $Error({ message: 'Failed to get mutual rooms', title: 'Unexpected error' })
-  }
+  const otherUserId = resolveUserId(otherUser)
+  return client._unstable_getSharedRooms(otherUserId)
 }
 
 // https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/room.ts#L96-L100
