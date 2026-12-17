@@ -11,6 +11,8 @@ import { Extension } from '@tiptap/core'
 import { Mention } from '@tiptap/extension-mention'
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { Fragment, Slice } from '@tiptap/pm/model'
+import { StarterKit } from '@tiptap/starter-kit'
+import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { useFilter } from 'reka-ui'
 import { VList } from 'virtua/vue'
 
@@ -137,7 +139,7 @@ const editor = useEditor({
     },
   },
   extensions: [
-    TiptapStarterKit.configure({
+    StarterKit.configure({
       blockquote: false,
       bold: false,
       bulletList: false,
@@ -337,7 +339,7 @@ watch(highlightedIdx, idx => vlist.value?.scrollToIndex(idx, { align: 'nearest' 
       <div
         class="py-[calc((var(--spacing-user-card-height)-1.5rem)/2)] flex-1 max-h-128 overflow-scroll overflow-x-hidden scrollbar-gutter-stable"
       >
-        <TiptapEditorContent role="presentation" :editor />
+        <EditorContent role="presentation" :editor />
       </div>
 
       <UButton
