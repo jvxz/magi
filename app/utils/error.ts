@@ -95,13 +95,6 @@ export function parseError(error: unknown, opts?: { fallbackMessage?: string }):
       title: error.name,
     }
 
-  if (error instanceof FileTooLargeError)
-    return {
-      message: 'File is too large',
-      raw: JSON.stringify(error),
-      title: error.name,
-    }
-
   return {
     message: fallbackMessage,
     raw: JSON.stringify(error),
@@ -119,10 +112,6 @@ export class UnexpectedError extends Error {
 }
 
 export class PermissionError extends Error {
-  override name = 'FileTooLargeError'
-}
-
-export class FileTooLargeError extends Error {
   override name = 'FileTooLargeError'
 }
 
