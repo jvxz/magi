@@ -108,7 +108,14 @@ export function useRoomActions(
       return res
     },
     mutationKey: $mk.joinRoom(roomId),
-    onError: err => notifyError(err, `Failed to join ${room.value ? resolveRoomName(room.value) : 'room'}`),
+    onError: err =>
+      notifyError(
+        roomErrors.JOIN_FAILED({
+          cause: err,
+          room: room.value ? resolveRoomName(room.value) : 'room',
+          why: resolveErrorReason(err),
+        }),
+      ),
   })
 
   const leave = useMutation({
@@ -124,7 +131,14 @@ export function useRoomActions(
       return res
     },
     mutationKey: $mk.leaveRoom(roomId),
-    onError: err => notifyError(err, `Failed to leave ${room.value ? resolveRoomName(room.value) : 'room'}`),
+    onError: err =>
+      notifyError(
+        roomErrors.LEAVE_FAILED({
+          cause: err,
+          room: room.value ? resolveRoomName(room.value) : 'room',
+          why: resolveErrorReason(err),
+        }),
+      ),
   })
 
   const invite = useMutation({
@@ -146,7 +160,7 @@ export function useRoomActions(
     mutationKey: $mk.redact(roomId, eventId),
     onError: err => {
       optimisticallyRedacted.remove(eventId.value!)
-      notifyError(err, 'Failed to delete message')
+      notifyError(roomErrors.REDACT_FAILED({ cause: err, why: resolveErrorReason(err) }))
     },
     onMutate: () => optimisticallyRedacted.add(eventId.value!),
   })

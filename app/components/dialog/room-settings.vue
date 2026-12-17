@@ -54,9 +54,15 @@ const unsavedChanges = useUnsavedChanges(currentRoomSettings, mutateRoomSettings
 const roomEncryptionAlertOpen = ref(false)
 const { notifyError } = useNotifications()
 const commit = () =>
-  unsavedChanges
-    .commitChanges()
-    .catch(err => notifyError(err, `Failed to save ${resolveRoomName(room.value)} settings`))
+  unsavedChanges.commitChanges().catch(err =>
+    notifyError(
+      roomErrors.SAVE_SETTINGS_FAILED({
+        cause: err,
+        room: resolveRoomName(room.value),
+        why: resolveErrorReason(err),
+      }),
+    ),
+  )
 
 const attemptCommit = () => {
   if (unsavedChanges.isEdited(s => s['m.room.encryption'])) {
