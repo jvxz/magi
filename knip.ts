@@ -6,6 +6,7 @@ const config: KnipConfig = {
     '@iconify-json/*',
     '@types/grecaptcha',
     'temporal-polyfill',
+    'evlog',
     '@vue/content-mapper',
     '@vue/language-core',
     '@regle/core',
