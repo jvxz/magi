@@ -42,6 +42,8 @@ export function useFilePicker(opts: UseFilePickerOptions = {}) {
 
     if (toValue(alertTooLarge)) p.alertTooLarge()
     if (toValue(alertInvalid)) p.alertInvalid()
+
+    return valid
   }
 
   return { ...fileDialog, files, open }
