@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import type { UseDropZoneReturn } from '@vueuse/core'
+import type { UnwrapNestedRefs } from 'vue'
+
 const props = defineProps<GlobalDialogMap['viewImagePack']>()
 const open = defineModel<boolean>('open')
 const searchQuery = ref('')
@@ -110,15 +113,15 @@ whenever(
 const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 
 const isAddingImages = ref(false)
-const { open: openFileDialog } = useFilePicker({ accept: 'image', useMaxSize: true })
-const handleAddImages = async () => {
+const { partition } = useFileFilter({ accept: 'image' })
+const handleAddImages = async (files: FileList | File[]) => {
   isAddingImages.value = true
+  const { valid: validFiles, alertInvalid, alertTooLarge } = await partition(files)
+  alertInvalid()
+  alertTooLarge()
 
   try {
-    const selected = await openFileDialog()
-    if (!selected) return
-
-    for (const file of selected) {
+    for (const file of validFiles) {
       const { images } = unsavedChanges.value
       const takenNames = new Set(Object.entries(images).flatMap(([key, image]) => [key, image.name]))
       const baseName = sanitizePackImageName(file.name)
@@ -136,6 +139,18 @@ const handleAddImages = async () => {
     }
   } finally {
     isAddingImages.value = false
+  }
+}
+
+const isPickingImages = ref(false)
+const { open: openFileDialog } = useFilePicker({ accept: 'image', useMaxSize: true })
+const handlePickImages = async () => {
+  isPickingImages.value = true
+  try {
+    const selected = await openFileDialog()
+    if (selected) handleAddImages(selected)
+  } finally {
+    isPickingImages.value = false
   }
 }
 
@@ -159,12 +174,14 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
   if (url) return (unsavedChanges.value.avatar_url = url)
   if (isNull(url)) return delete unsavedChanges.value.avatar_url
 }
+
+const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone')
 </script>
 
 <template>
   <UDialogRoot
     v-model:open="open"
-    :prevent-close="isDirty || isAddingImages || isCommitting"
+    :prevent-close="isDirty || isAddingImages || isCommitting || isPickingImages || dropzoneEl?.isOverDropZone"
     @before-update:open="
       (_, details) => {
         if (details.event && isElementEditable(details.event.target as Element)) return details.cancel()
@@ -172,104 +189,121 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
       }
     "
   >
-    <UDialogContent size="sm" class="p-0 gap-0">
-      <!-- header -->
-      <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
-        <UDialogTitle class="flex gap-1 items-center">
-          <div class="me-1.5 rounded-sm shrink-0 size-1.75lh of-clip -my-4 -ms-1.5">
-            <UEditImageButton
-              :visible="canEditImagePack"
-              :can-delete="!!unsavedChanges.avatar_url"
-              @action="handleAvatarEdit"
-            >
-              <MatrixAvatar
-                :placeholder-key="pack.id"
-                placeholder-variant="empty-strong"
-                square
-                class="size-full"
-                :src="resolveImagePackAvatar(unsavedChanges)"
-                :alt="packName"
-              />
-            </UEditImageButton>
-          </div>
+    <UDialogContent size="sm" class="p-0 gap-0 flex border-0">
+      <UDropZone
+        :multiple="true"
+        ref="dropzone"
+        @drop="
+          e => {
+            if (e) handleAddImages(e)
+          }
+        "
+      >
+        <div :class="cn(dialogStyles({ size: 'sm' }), 'border p-0 gap-0')">
+          <!-- header -->
+          <UDialogHeader variant="bordered" class="mb-0 p-5 px-5 flex-row justify-between">
+            <UDialogTitle class="flex gap-1 items-center">
+              <div class="me-1.5 rounded-sm shrink-0 size-1.75lh of-clip -my-4 -ms-1.5">
+                <UEditImageButton
+                  :visible="canEditImagePack"
+                  :can-delete="!!unsavedChanges.avatar_url"
+                  @action="handleAvatarEdit"
+                >
+                  <MatrixAvatar
+                    :placeholder-key="pack.id"
+                    placeholder-variant="empty-strong"
+                    square
+                    class="size-full"
+                    :src="resolveImagePackAvatar(unsavedChanges)"
+                    :alt="packName"
+                  />
+                </UEditImageButton>
+              </div>
 
-          <UEditableRoot
-            v-if="canEditImagePack"
-            :disabled="isCommitting"
-            v-model:model-value="packName"
-            class="pe-1 flex max-h-1lh items-center justify-center"
-          >
-            <UEditableArea>
-              <UEditablePreview class="text-lg w-full" />
-              <UEditableInput class="text-lg font-normal w-full truncate" placeholder="Enter name..." />
-            </UEditableArea>
-          </UEditableRoot>
-          <p v-else class="text-lg truncate">{{ packName }}</p>
+              <UEditableRoot
+                v-if="canEditImagePack"
+                :disabled="isCommitting"
+                v-model:model-value="packName"
+                class="pe-1 flex max-h-1lh items-center justify-center"
+              >
+                <UEditableArea>
+                  <UEditablePreview class="text-lg w-full" />
+                  <UEditableInput class="text-lg font-normal w-full truncate" placeholder="Enter name..." />
+                </UEditableArea>
+              </UEditableRoot>
+              <p v-else class="text-lg truncate">{{ packName }}</p>
 
-          <div v-if="canEditImagePack" class="pe-3 flex shrink-0 max-h-1lh items-center justify-center">
-            <USelectRoot v-model:model-value="usableAs">
-              <USelectTrigger size="sm">
-                {{ usableAsString }}
-              </USelectTrigger>
+              <div v-if="canEditImagePack" class="pe-3 flex shrink-0 max-h-1lh items-center justify-center">
+                <USelectRoot v-model:model-value="usableAs">
+                  <USelectTrigger size="sm">
+                    {{ usableAsString }}
+                  </USelectTrigger>
 
-              <USelectContent>
-                <USelectItem value="emoticon">
-                  <USelectItemText>Emoji</USelectItemText>
-                </USelectItem>
-                <USelectItem value="sticker">
-                  <USelectItemText>Sticker</USelectItemText>
-                </USelectItem>
-                <USelectItem :value="null">
-                  <USelectItemText>Emoji & sticker</USelectItemText>
-                </USelectItem>
-              </USelectContent>
-            </USelectRoot>
-          </div>
-        </UDialogTitle>
+                  <USelectContent>
+                    <USelectItem value="emoticon">
+                      <USelectItemText>Emoji</USelectItemText>
+                    </USelectItem>
+                    <USelectItem value="sticker">
+                      <USelectItemText>Sticker</USelectItemText>
+                    </USelectItem>
+                    <USelectItem :value="null">
+                      <USelectItemText>Emoji & sticker</USelectItemText>
+                    </USelectItem>
+                  </USelectContent>
+                </USelectRoot>
+              </div>
+            </UDialogTitle>
 
-        <div class="pe-9 flex shrink-0 gap-4 max-h-1lh items-center">
-          <UDialogDescription class="tabular-nums">
-            {{ resolveImagePackLength(pack) }}
-            {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
-          </UDialogDescription>
+            <div class="pe-9 flex shrink-0 gap-4 max-h-1lh items-center">
+              <UDialogDescription class="tabular-nums">
+                {{ resolveImagePackLength(pack) }}
+                {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
+              </UDialogDescription>
 
-          <UButton :disabled="!canEditImagePack" :is-loading="isAddingImages" size="sm" @click="handleAddImages">
-            <div class="flex gap-2 items-center">
-              <Icon :name="ICON__ADD_IMAGE" />
-              <span>Add images</span>
+              <UButton
+                :disabled="!canEditImagePack"
+                :is-loading="isAddingImages || isPickingImages"
+                size="sm"
+                @click="handlePickImages"
+              >
+                <div class="flex gap-2 items-center">
+                  <Icon :name="ICON__ADD_IMAGE" />
+                  <span>Add images</span>
+                </div>
+              </UButton>
             </div>
-          </UButton>
+          </UDialogHeader>
+
+          <!-- search + sort -->
+          <div class="p-2 flex shrink-0 gap-2 w-full items-center">
+            <UInputGroupRoot variant="raised" class="shrink">
+              <UInputGroupAddon>
+                <Icon :name="ICON__SEARCH" />
+              </UInputGroupAddon>
+
+              <UInputGroupField v-model:model-value="searchQuery" placeholder="Search images" />
+            </UInputGroupRoot>
+          </div>
+
+          <!-- image list -->
+          <DialogViewImagePackList
+            :isCommitting
+            v-model:images="unsavedChanges.images"
+            :uploads
+            :search-query
+            :can-edit="canEditImagePack"
+          />
+
+          <UDialogUnsavedChanges
+            ref="unsavedChanges"
+            :is-loading="isPackEditing || isCommitting"
+            :show="isDirty"
+            :source-has-changes
+            @reset="handleReset"
+            @confirm="commitChanges"
+          />
         </div>
-      </UDialogHeader>
-
-      <!-- search + sort -->
-      <div class="p-2 flex shrink-0 gap-2 w-full items-center">
-        <UInputGroupRoot variant="raised" class="shrink">
-          <UInputGroupAddon>
-            <Icon :name="ICON__SEARCH" />
-          </UInputGroupAddon>
-
-          <UInputGroupField v-model:model-value="searchQuery" placeholder="Search images" />
-        </UInputGroupRoot>
-      </div>
-
-      <!-- image list -->
-      <DialogViewImagePackList
-        :isCommitting
-        v-model:images="unsavedChanges.images"
-        :uploads
-        :search-query
-        :can-edit="canEditImagePack"
-      />
-
-      <UDialogUnsavedChanges
-        ref="unsavedChanges"
-        :is-loading="isPackEditing || isCommitting"
-        :show="isDirty"
-        :source-has-changes
-        @reset="handleReset"
-        @confirm="commitChanges"
-      />
+      </UDropZone>
     </UDialogContent>
   </UDialogRoot>
 </template>
