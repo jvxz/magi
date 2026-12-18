@@ -1,4 +1,4 @@
-import type { RoomState } from 'matrix-js-sdk'
+import type { RoomState, StateEvents } from 'matrix-js-sdk'
 
 import { EventType } from 'matrix-js-sdk'
 
@@ -12,7 +12,7 @@ export function useRoomMemberPermissions(
 
   const powerLevelOf = (s: RoomState, id: string) => s.getMember(id)?.powerLevel ?? 0
 
-  const canSendStateEvent = (event: EventType) => {
+  const canSendStateEvent = (event: keyof StateEvents) => {
     if (!!userId.value && roomCreators.value.has(userId.value)) return true
     return !!roomState.value && !!userId.value && roomState.value.maySendStateEvent(event, userId.value)
   }
@@ -54,6 +54,7 @@ export function useRoomMemberPermissions(
   const canEditCanonicalAlias = check((s, userId) => s.maySendStateEvent(EventType.RoomCanonicalAlias, userId))
   const canEditDirectoryVisibility = canEditCanonicalAlias
   const canEditPowerLevels = check((s, userId) => s.maySendStateEvent(EventType.RoomPowerLevels, userId))
+  const canEditImagePacks = check((s, userId) => s.maySendStateEvent(CustomEventType.PoniesRoomEmotes, userId))
 
   return {
     canBan,
@@ -61,6 +62,7 @@ export function useRoomMemberPermissions(
     canEditCanonicalAlias,
     canEditDirectoryVisibility,
     canEditHistoryVisibility,
+    canEditImagePacks,
     canEditJoinRules,
     canEditPowerLevels,
     canEditRoomAvatar,

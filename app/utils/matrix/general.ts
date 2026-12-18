@@ -161,3 +161,19 @@ export async function createBlurhash(file: File) {
 
   return encodeFromCanvas(cv, 4, 3)
 }
+
+interface FileKind {
+  accept: readonly string[]
+  validate?: (file: File) => Promise<string | undefined> | string | undefined
+}
+export type ValidatableFiles = keyof typeof fileValidators
+export const fileValidators = {
+  image: {
+    accept: ['image/apng', 'image/avif', 'image/gif', 'image/jpeg', 'image/png', 'image/webp'],
+    validate: async file => {
+      const [err, bmp] = await attemptAsync(() => createImageBitmap(file))
+      if (err) return 'Could not read image'
+      bmp?.close()
+    },
+  },
+} as const satisfies Record<string, FileKind>

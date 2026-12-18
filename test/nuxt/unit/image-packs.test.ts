@@ -31,7 +31,8 @@ describe('image.ts', () => {
   })
 
   it("adds room image packs to user's account data without overriding", () => {
-    const res = addUserRoomImagePacks(client, [
+    const content = getUserRoomImagePacks(client)
+    const res = addUserRoomImagePacks(content, [
       { packIds: ['imagePack2'], roomId: 'room' },
       { packIds: ['imagePack3'], roomId: 'room' },
       { packIds: ['imagePack'], roomId: 'room2' },
@@ -65,7 +66,8 @@ describe('image.ts', () => {
       }),
     ])
 
-    const res = addUserRoomImagePacks(client, [
+    const content = getUserRoomImagePacks(client)
+    const res = addUserRoomImagePacks(content, [
       { packIds: ['imagePack'], roomId: 'room' },
       { packIds: ['imagePack'], roomId: 'room2' },
       { packIds: ['imagePack'], roomId: 'room3' },
@@ -87,7 +89,8 @@ describe('image.ts', () => {
   })
 
   it("removes room image packs from user's account data", () => {
-    const res = removeUserRoomImagePacks(client, [{ packIds: ['imagePack'], roomId: 'room' }, { roomId: 'room4' }])
+    const content = getUserRoomImagePacks(client)
+    const res = removeUserRoomImagePacks(content, [{ packIds: ['imagePack'], roomId: 'room' }, { roomId: 'room4' }])
 
     expect(res).toStrictEqual({
       rooms: {
@@ -99,7 +102,8 @@ describe('image.ts', () => {
   })
 
   it("removes room image packs from user's account data, making rooms object blank", () => {
-    const res = removeUserRoomImagePacks(client, [{ roomId: 'room' }, { roomId: 'room3' }, { roomId: 'room4' }])
+    const content = getUserRoomImagePacks(client)
+    const res = removeUserRoomImagePacks(content, [{ roomId: 'room' }, { roomId: 'room3' }, { roomId: 'room4' }])
 
     expect(res).toStrictEqual({ rooms: {} })
   })

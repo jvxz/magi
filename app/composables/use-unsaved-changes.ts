@@ -3,11 +3,12 @@ import { isEqual } from 'es-toolkit'
 export function useUnsavedChanges<T extends object>(
   source: Ref<T>,
   onCommit: (draft: T) => unknown | Promise<unknown>,
+  normalize: (value: T) => { [K in keyof T]: unknown } = v => v,
 ) {
   const { cloned: unsavedChanges, sync } = useCloned(source, { manual: true })
   const baseline = shallowRef(source.value)
 
-  const keys = computed(() => objectKeys<T>(baseline.value))
+  const keys = computed(() => [...new Set([...objectKeys<T>(baseline.value), ...objectKeys<T>(unsavedChanges.value)])])
   const changedKeys = computed(() => {
     const changed = new Set<keyof T>()
     for (const key of keys.value) {
@@ -21,9 +22,12 @@ export function useUnsavedChanges<T extends object>(
 
   watch(source, current => {
     const next = { ...baseline.value }
+    const draft = normalize(unsavedChanges.value)
+    const incoming = normalize(current)
 
-    for (const key of objectKeys<T>(current)) {
-      const conflicts = changedKeys.value.has(key) && !isEqual(unsavedChanges.value[key], current[key])
+    const allKeys = new Set([...objectKeys<T>(baseline.value), ...objectKeys<T>(current)])
+    for (const key of allKeys) {
+      const conflicts = changedKeys.value.has(key) && !isEqual(draft[key], incoming[key])
       if (conflicts) continue
 
       next[key] = current[key]
@@ -40,7 +44,15 @@ export function useUnsavedChanges<T extends object>(
     sync()
   }
 
-  const commitChanges = async () => onCommit(cloneDeep(unsavedChanges.value))
+  const isCommitting = ref(false)
+  const commitChanges = async () => {
+    isCommitting.value = true
+    try {
+      await onCommit(cloneDeep(unsavedChanges.value))
+    } finally {
+      isCommitting.value = false
+    }
+  }
 
-  return { commitChanges, isDirty, isEdited, resetChanges, sourceHasChanges, unsavedChanges }
+  return { commitChanges, isCommitting, isDirty, isEdited, resetChanges, sourceHasChanges, unsavedChanges }
 }

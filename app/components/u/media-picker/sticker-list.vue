@@ -22,14 +22,13 @@ const sections = computed(() => {
 
   const contextRoomIds = new Set(getPackScopeRoomIds(client.value, ctx.room.value))
   for (const pack of ctx.roomPackImages.packs.value) {
-    const isEnabled = pack.roomId
-      ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks)
-      : toValue(ctx.userPackImages)
+    const isEnabled =
+      pack.type === 'room' ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks) : toValue(ctx.userPackImages)
     if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
-    const fallbackLabel = pack.roomId ? client.value.getRoom(pack.roomId)?.name : 'Personal'
+    const fallbackLabel = pack.type === 'room' ? resolveRoomName(client.value.getRoom(pack.roomId)!) : 'Personal'
     const action =
-      !pack.roomId || isPackGlobal(client.value, pack)
+      pack.type !== 'room' || isPackGlobal(client.value, pack)
         ? undefined
         : {
             icon: ICON__ADD,

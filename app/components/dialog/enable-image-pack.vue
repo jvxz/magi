@@ -6,17 +6,15 @@ const { client } = useMatrixClient()
 const { editAccountData } = useClientActions()
 
 const enable = () => {
-  const newContent = addUserRoomImagePacks(client.value, [
+  const content = getUserRoomImagePacks(client.value)
+  const newContent = addUserRoomImagePacks(content, [
     {
       packIds: [props.pack.stateKey],
       roomId: props.pack.roomId,
     },
   ])
 
-  editAccountData.mutate(
-    { content: newContent, event: AccountDataEvent.PoniesEmoteRooms },
-    { onSuccess: () => (open.value = false) },
-  )
+  editAccountData.mutate(AccountDataEvent.PoniesEmoteRooms, newContent, { onSuccess: () => (open.value = false) })
 }
 </script>
 

@@ -1,4 +1,4 @@
-import { ICON__DIRECT_ROOM, ICON__ENCRYPTED } from './icon.ts'
+import { ICON__DIRECT_ROOM, ICON__EMOJI, ICON__ENCRYPTED, ICON__STICKER } from './icon.ts'
 
 export type AppLayoutSlotName = (typeof GENERAL__APP_LAYOUT_SLOT_NAMES)[number]
 
@@ -31,6 +31,7 @@ export const GENERAL__SORT_SELECT_OPTIONS = [
   'date-created',
   'last-active',
   'verified',
+  'enabled',
 ] as const
 
 export const GENERAL__TOAST_EXIT_MS = 150
@@ -43,6 +44,14 @@ export const GENERAL__TOOLTIP_ICON_META = {
   encrypted: {
     icon: ICON__ENCRYPTED,
     text: 'Encrypted',
+  },
+  imagePackEmoji: {
+    icon: ICON__EMOJI,
+    text: 'Usable as emojis',
+  },
+  imagePackSticker: {
+    icon: ICON__STICKER,
+    text: 'Usable as stickers',
   },
 } as const
 

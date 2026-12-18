@@ -47,3 +47,17 @@ export function formatBytes(bytes: number, decimals = 2) {
 
   return `${parseFloat((bytes / k ** i).toFixed(dm))} ${sizes[i]}`
 }
+
+export function suffixWithNum(
+  name: string,
+  suffixWhile: (newName: string, curr: number) => boolean,
+  delimiter = '',
+  maxLength = Infinity,
+) {
+  let newName = name.slice(0, maxLength)
+  for (let i = 1; suffixWhile(newName, i); i++) {
+    const suffix = `${delimiter}${i}`
+    newName = `${name.slice(0, maxLength - suffix.length)}${suffix}`
+  }
+  return newName
+}

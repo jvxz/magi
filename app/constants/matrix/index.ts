@@ -4,6 +4,8 @@ import { HistoryVisibility, AuthType, EventType, JoinRule } from 'matrix-js-sdk'
 
 import type { AvatarImageSize } from '../../utils/matrix/types'
 
+import { CustomEventType } from './enum'
+
 // https://github.com/cinnyapp/cinny/blob/5e00d517ebd6b77663e41bcbe888b37df6d3b3d9/src/app/hooks/useAccountManagement.ts#L6-L11
 export const MATRIX__ACCOUNT_MANAGEMENT_ACTIONS = {
   ACCOUNT_DEACTIVATE: 'org.matrix.account_deactivate',
@@ -39,18 +41,6 @@ export const MATRIX__ALLOWED_ATTRS_PER_TAG = {
   ol: ['start'],
   span: ['data-mx-bg-color', 'data-mx-color', 'data-mx-spoiler', 'data-mx-maths'],
 } as const
-
-export const MATRIX__ALLOWED_AVATAR_FILE_TYPES = {
-  accept: {
-    'image/apng': ['.apng'],
-    'image/avif': ['.avif'],
-    'image/gif': ['.gif'],
-    'image/jpeg': ['.jpg', '.jpeg'],
-    'image/png': ['.png'],
-    'image/webp': ['.webp'],
-  },
-  description: 'Image files',
-}
 
 export const MATRIX__ALLOWED_TAGS = [
   'a',
@@ -110,6 +100,7 @@ export const MATRIX__CONFIGURABLE_ROOM_SETTINGS = [
   EventType.RoomHistoryVisibility,
   EventType.RoomCanonicalAlias,
   EventType.RoomEncryption,
+  CustomEventType.PoniesRoomEmotes,
 ] as const satisfies (keyof StateEvents)[]
 
 // https://spec.matrix.org/v1.19/client-server-api/#mroompower_levels

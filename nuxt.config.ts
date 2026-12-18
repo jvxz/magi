@@ -249,6 +249,7 @@ export default defineNuxtConfig({
         '@tiptap/extension-placeholder',
         '@tiptap/pm/model',
         '@tiptap/pm/state',
+        '@tiptap/pm/view',
         '@tiptap/starter-kit',
         '@tiptap/vue-3',
         'dompurify',

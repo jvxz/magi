@@ -29,7 +29,7 @@ const virtualizer = useListVirtualizer(
   () => props.scrollEl,
   {
     estimateSize: (item, i) => props.estimateSize(item, i),
-    gap: props.gap,
+    gap: () => props.gap,
     getItemKey: item => props.getItemKey(item),
     scrollMargin,
   },

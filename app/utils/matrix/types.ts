@@ -1,7 +1,6 @@
 import type { EmptyObject } from 'es-toolkit/types'
 import type {
   ClientEventHandlerMap,
-  EventType,
   EmittedEvents,
   EventEmitterEvents,
   Listener,
@@ -9,11 +8,9 @@ import type {
   Room,
   StateEvents,
   User,
-  Visibility,
 } from 'matrix-js-sdk'
 import type { MatrixClient } from 'matrix-js-sdk/lib/client'
 import type { ImageInfo } from 'matrix-js-sdk/lib/types'
-import type { RoomPowerLevelsEventContent } from 'matrix-js-sdk/lib/types'
 
 import type { MATRIX__CONFIGURABLE_ROOM_SETTINGS } from '../../constants/matrix'
 
@@ -76,13 +73,6 @@ export enum AccountDataEvent {
 }
 
 export type StateRoomSettings = Pick<StateEvents, (typeof MATRIX__CONFIGURABLE_ROOM_SETTINGS)[number]>
-export interface RoomSettings extends StateRoomSettings {
-  directoryVisibility: Visibility
-  localAliases: string[]
-  [EventType.RoomPowerLevels]: RoomPowerLevelsEventContent & {
-    events: Partial<Record<EventType, number>>
-  }
-}
 
 export type ImagePackUsage = 'emoticon' | 'sticker'
 
@@ -90,6 +80,7 @@ export interface PackImage {
   url: string
   body?: string
   info: ImageInfo
+  usage?: ImagePackUsage[]
 }
 
 export interface ImagePackMeta {

@@ -1,8 +1,18 @@
-import type { Room } from 'matrix-js-sdk'
+import type { Room, Visibility } from 'matrix-js-sdk'
+import type { RoomPowerLevelsEventContent } from 'matrix-js-sdk/lib/types'
 
 import { toRef } from '@vueuse/core'
 import { isEqual, toMerged } from 'es-toolkit'
 import { EventType, HistoryVisibility } from 'matrix-js-sdk'
+
+export interface RoomSettings extends StateRoomSettings {
+  directoryVisibility: Visibility
+  localAliases: string[]
+  imagePacks: EditableRoomImagePack[]
+  [EventType.RoomPowerLevels]: RoomPowerLevelsEventContent & {
+    events: Partial<Record<EventType, number>>
+  }
+}
 
 type ExtraKey = Exclude<keyof RoomSettings, keyof StateRoomSettings>
 
@@ -17,6 +27,7 @@ export function useRoomSettings(roomInput: MaybeRefOrGetter<Room>) {
   const stateSettings = useRoomComputed(room, getRoomSettings)
   const directoryVisibility = useRoomDirectoryVisibility(room)
   const { localAliases } = useRoomAliases(room)
+  const roomImagePacks = useRoomImagePacks(room)
 
   const currentRoomSettings = computed<RoomSettings>(() => {
     const pl = stateSettings.value[EventType.RoomPowerLevels]
@@ -37,6 +48,7 @@ export function useRoomSettings(roomInput: MaybeRefOrGetter<Room>) {
       },
       directoryVisibility: directoryVisibility.data.value,
       localAliases: localAliases.value,
+      imagePacks: roomImagePacks.value.map(p => toEditableImagePack(p)),
     }
   })
 
@@ -46,6 +58,20 @@ export function useRoomSettings(roomInput: MaybeRefOrGetter<Room>) {
 
       await client.value.setRoomDirectoryVisibility(room.value.roomId, value)
       qc.setQueryData($qk.roomDirectoryVisibility(room.value.roomId), value)
+    },
+    imagePacks: async newCurrentPacks => {
+      if (!permissions.canEditImagePacks.value) return
+
+      for (const pack of newCurrentPacks) {
+        if (pack.present) continue
+
+        await client.value.sendStateEvent(
+          room.value.roomId,
+          CustomEventType.PoniesRoomEmotes,
+          {} as ImagePackContent,
+          pack.stateKey,
+        )
+      }
     },
     localAliases: async value => {
       if (!permissions.canEditCanonicalAlias.value) return

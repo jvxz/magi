@@ -1,5 +1,10 @@
 import type { MatrixError, UploadOpts, UploadProgress, UploadResponse } from 'matrix-js-sdk'
 
+export interface UploadContentOpts extends UploadOpts {
+  file: UploadContentFile
+  id?: string
+}
+
 export function useUploadContent() {
   const { client } = useMatrixClient()
   const { mediaConfig } = useMediaConfig()
@@ -8,7 +13,7 @@ export function useUploadContent() {
   const abortController = shallowRef<AbortController>()
 
   const uploadContentMutation = useMutation({
-    mutationFn: async (params: Omit<UploadOpts, 'progressHandler'> & { file: UploadContentFile }) => {
+    mutationFn: async (params: UploadOpts & { file: UploadContentFile }) => {
       const { file, ...opts } = params ?? {}
 
       const maxSize = mediaConfig.value?.['m.upload.size']
@@ -20,7 +25,7 @@ export function useUploadContent() {
         uploadContent(client.value, file!, {
           ...opts,
           abortController: abortController.value,
-          progressHandler: p => (progress.value = p),
+          progressHandler: opts.progressHandler ?? (p => (progress.value = p)),
         }),
       )
 

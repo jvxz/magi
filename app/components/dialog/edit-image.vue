@@ -3,7 +3,7 @@ import type { DialogRootProps } from 'reka-ui'
 
 import type { GlobalDialogMap } from '~/composables/use-global-dialog'
 
-export type DialogTextProps = DialogRootProps & GlobalDialogMap['editAvatar']
+export type DialogTextProps = DialogRootProps & GlobalDialogMap['editImage']
 
 const props = withDefaults(defineProps<DialogTextProps>(), { modal: true })
 
@@ -11,39 +11,34 @@ const open = defineModel<boolean>('open')
 const { uploadContent, progress } = useUploadContent()
 const { isPending: isUploading } = uploadContent
 
-const fs = useFileDialog({ accept: Object.keys(MATRIX__ALLOWED_AVATAR_FILE_TYPES.accept).join(','), multiple: false })
-const selectedFile = computed(() => fs.files.value?.[0])
+const { open: pickFile } = useFilePicker({ accept: 'image', multiple: false, reset: true })
+const selectedFile = shallowRef<File>()
 const fileSize = computed(() => selectedFile.value?.size ?? 0)
 
 const objectUrl = useObjectUrl(selectedFile)
 
 const isOpening = ref(false)
-const openFileDialog = () => {
+const openFileDialog = async () => {
   isOpening.value = true
-  fs.open()
-}
 
-fs.onCancel(() => {
-  isOpening.value = false
-})
-
-fs.onChange(async () => {
   try {
-    if (!selectedFile.value) return
+    const file = (await pickFile())?.[0]
+    if (!file) return
+    selectedFile.value = file
 
-    const { content_uri: mxc } = await uploadContent.mutateAsync({ file: selectedFile.value })
+    const { content_uri: mxc } = await uploadContent.mutateAsync({ file })
 
-    props.onAction(mxc, selectedFile.value)
+    props.onAction(mxc, file)
     open.value = false
   } catch {
     // reported by useUploadContent's onError
   } finally {
     isOpening.value = false
   }
-})
+}
 
 const handleDelete = () => {
-  props.onAction(undefined, undefined)
+  props.onAction(null, undefined)
   open.value = false
 }
 
@@ -52,8 +47,6 @@ const uploadProgress = computed(() => {
   return progress.value.loaded / progress.value.total
 })
 
-onMounted(() => fs.reset())
-
 const delegated = reactiveOmit(props, ['onAction', 'open'])
 </script>
 
@@ -61,7 +54,7 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
   <UDialogRoot v-bind="delegated" v-model:open="open">
     <UDialogContent>
       <UDialogHeader>
-        <UDialogTitle> Upload avatar </UDialogTitle>
+        <UDialogTitle> Upload image </UDialogTitle>
       </UDialogHeader>
 
       <div class="h-26">
@@ -71,7 +64,7 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
             <span class="text-sm">Upload</span>
           </UButton>
 
-          <UButton :disabled="isOpening" class="text-2xl flex-col" @click="handleDelete">
+          <UButton :disabled="isOpening || !canDelete" class="text-2xl flex-col" @click="handleDelete">
             <Icon :name="ICON__DELETE" class="text-2xl" />
             <span class="text-sm">Delete</span>
           </UButton>

@@ -58,7 +58,7 @@
   --danger-foreground: oklch(0.985 0 0);
   --danger-hover: oklch(0.6 0.2 23 / 0.1);
 
-  --overlay: oklch(0% 0 0 / 0.75);
+  --overlay: oklch(0% 0 0 / 0.5);
   /* end default palette tokens */
 }
 

@@ -3,7 +3,13 @@ import type { ProgressRootEmits, ProgressRootProps } from 'reka-ui'
 
 import { useForwardPropsEmits } from 'reka-ui'
 
-export type UProgressRootProps = ProgressRootProps & { class?: string; progress: number }
+export type UProgressRootProps = ProgressRootProps & {
+  class?: string
+  /**
+   * @example 0.5 -> 50%
+   */
+  progress: number
+}
 export type UProgressRootEmits = ProgressRootEmits
 
 const props = defineProps<UProgressRootProps>()
