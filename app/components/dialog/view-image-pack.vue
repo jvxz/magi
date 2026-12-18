@@ -189,11 +189,11 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
       }
     "
   >
-    <UDialogContent size="sm" class="p-0 gap-0 flex border-0">
+    <UDialogContent size="sm" class="p-0 border-0 flex gap-0">
       <UDropZone
+        ref="dropzone"
         :disabled="!canEditImagePack"
         :multiple="true"
-        ref="dropzone"
         @drop="
           e => {
             if (e) handleAddImages(e)
@@ -223,8 +223,8 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
 
               <UEditableRoot
                 v-if="canEditImagePack"
-                :disabled="isCommitting"
                 v-model:model-value="packName"
+                :disabled="isCommitting"
                 class="pe-1 flex max-h-1lh items-center justify-center"
               >
                 <UEditableArea>
@@ -288,8 +288,8 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
 
           <!-- image list -->
           <DialogViewImagePackList
-            :isCommitting
             v-model:images="unsavedChanges.images"
+            :is-committing
             :uploads
             :search-query
             :can-edit="canEditImagePack"
