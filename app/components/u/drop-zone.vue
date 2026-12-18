@@ -8,6 +8,7 @@ export interface UDropZoneProps extends Omit<UseDropZoneOptions, 'onDrop' | 'onE
   class?: HTMLAttributes['class']
   scale?: VariantProps<typeof variants>['scale']
   label?: string
+  disabled?: boolean
 }
 export interface UDropZoneEmits {
   drop: Parameters<NonNullable<UseDropZoneOptions['onDrop']>>
@@ -38,13 +39,23 @@ const innerElementBounding = useElementBounding(innerElement)
 
 const dropzone = useDropZone(innerElement, {
   ...props,
-  onDrop: (...e) => emits('drop', ...e),
+  onDrop: (...e) => {
+    if (props.disabled) return
+    emits('drop', ...e)
+  },
   onEnter: (...e) => {
+    if (props.disabled) return
     innerElementBounding.update()
     emits('enter', ...e)
   },
-  onLeave: (...e) => emits('leave', ...e),
-  onOver: (...e) => emits('over', ...e),
+  onLeave: (...e) => {
+    if (props.disabled) return
+    emits('leave', ...e)
+  },
+  onOver: (...e) => {
+    if (props.disabled) return
+    emits('over', ...e)
+  },
 })
 
 const forwarded = useForwardPropsEmits(props)
@@ -58,7 +69,7 @@ defineExpose(dropzone)
 
   <Teleport to="body">
     <div
-      v-if="dropzone.isOverDropZone.value"
+      v-if="dropzone.isOverDropZone.value && !disabled"
       :class="cn('fixed inset-0 pointer-events-none z-overlay p-2 bg-overlay', props.class)"
       :style="{
         width: `${innerElementBounding.width.value}px`,

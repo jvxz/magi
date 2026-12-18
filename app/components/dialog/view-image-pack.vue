@@ -191,6 +191,7 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
   >
     <UDialogContent size="sm" class="p-0 gap-0 flex border-0">
       <UDropZone
+        :disabled="!canEditImagePack"
         :multiple="true"
         ref="dropzone"
         @drop="
