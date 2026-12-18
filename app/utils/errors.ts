@@ -48,6 +48,19 @@ export const authErrors = defineErrorCatalog('auth', {
 })
 
 export const uploadErrors = defineErrorCatalog('upload', {
+  FILES_INVALID: {
+    fix: 'Copy the error to see which ones',
+    message: ({
+      count,
+      acceptableType,
+      why: _,
+    }: {
+      count: number
+      acceptableType: ValidatableFiles
+      why: string /* purely for forced type, unused */
+    }) =>
+      `${count} ${handlePlural(count, 'files are', 'file is')} not a ${acceptableType} ${handlePlural(count, 'files', 'file')}`,
+  },
   FILES_TOO_LARGE: {
     fix: 'Copy the error to see which ones',
     message: ({

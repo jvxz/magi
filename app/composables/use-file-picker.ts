@@ -1,18 +1,12 @@
 import type { UseFileDialogOptions } from '@vueuse/core'
 
-interface UseFilePickerOptions extends Omit<UseFileDialogOptions, 'accept'> {
-  /**
-   * force max file size from homeserver media config
-   */
-  useMaxSize?: MaybeRefOrGetter<boolean>
-  alertTooLarge?: MaybeRefOrGetter<boolean>
-  accept?: ValidatableFiles
-}
+interface UseFilePickerOptions extends Omit<UseFileDialogOptions, 'accept'>, UseFileFilterOptions {}
 
 export function useFilePicker(opts: UseFilePickerOptions = {}) {
-  const { useMaxSize = true, alertTooLarge = true } = opts
+  const { useMaxSize = true, alertTooLarge = true, accept } = opts
   const { mediaConfig } = useMediaConfig()
   const { notifyError } = useNotifications()
+  const { filter, partition } = useFileFilter({ accept })
 
   const {
     open: openRaw,
@@ -20,35 +14,14 @@ export function useFilePicker(opts: UseFilePickerOptions = {}) {
     ...fileDialog
   } = useFileDialog({
     ...opts,
-    accept: opts.accept ? fileValidators[opts.accept].accept.join(',') : undefined,
+    accept: toValue(accept) ? fileValidators[toValue(accept)!].accept.join(',') : undefined,
   })
-
-  const partitionBySize = async (files: FileList) => {
-    const dataTransfer = new DataTransfer()
-    const tooLarge: File[] = []
-    const invalid: File[] = []
-    for (const file of files) {
-      if (file.size > mediaConfig.value['m.upload.size']) {
-        tooLarge.push(file)
-        continue
-      }
-
-      if (opts.accept && (await fileValidators[opts.accept].validate(file))) {
-        invalid.push(file)
-        continue
-      }
-
-      dataTransfer.items.add(file)
-    }
-
-    return { invalid, tooLarge, valid: dataTransfer.files }
-  }
 
   const files = computedAsync(async () => {
     const files = fileDialogFiles.value
     if (!files) return null
 
-    return !toValue(useMaxSize) ? files : (await partitionBySize(files)).valid
+    return !toValue(useMaxSize) ? files : await filter(files)
   }, null)
 
   const open = async () => {
@@ -64,7 +37,7 @@ export function useFilePicker(opts: UseFilePickerOptions = {}) {
 
     if (!toValue(useMaxSize) || !selected) return selected
 
-    const { tooLarge, valid } = await partitionBySize(selected)
+    const { tooLarge, valid } = await partition(selected)
 
     if (toValue(alertTooLarge) && tooLarge.length)
       notifyError(
