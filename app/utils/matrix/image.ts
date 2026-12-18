@@ -165,6 +165,7 @@ export function getPackScopeRoomIds(client: MatrixClient, roomOrId: MaybeRoomOrI
 }
 
 export function sanitizePackImageName(name: string) {
-  const sanitized = deburr(name).replace(/[^\w-]+/g, '_')
+  const withoutExtension = name.replace(REGEX__FILE_EXTENSION, '')
+  const sanitized = deburr(withoutExtension).replace(/[^\w-]+/g, '_')
   return trim(sanitized, '_').slice(0, 100) || 'image'
 }
