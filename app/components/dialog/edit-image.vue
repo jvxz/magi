@@ -11,36 +11,31 @@ const open = defineModel<boolean>('open')
 const { uploadContent, progress } = useUploadContent()
 const { isPending: isUploading } = uploadContent
 
-const fs = useFileDialog({ accept: Object.keys(MATRIX__ALLOWED_AVATAR_FILE_TYPES.accept).join(','), multiple: false })
-const selectedFile = computed(() => fs.files.value?.[0])
+const { open: pickFile } = useFilePicker({ accept: 'image', multiple: false, reset: true })
+const selectedFile = shallowRef<File>()
 const fileSize = computed(() => selectedFile.value?.size ?? 0)
 
 const objectUrl = useObjectUrl(selectedFile)
 
 const isOpening = ref(false)
-const openFileDialog = () => {
+const openFileDialog = async () => {
   isOpening.value = true
-  fs.open()
-}
 
-fs.onCancel(() => {
-  isOpening.value = false
-})
-
-fs.onChange(async () => {
   try {
-    if (!selectedFile.value) return
+    const file = (await pickFile())?.[0]
+    if (!file) return
+    selectedFile.value = file
 
-    const { content_uri: mxc } = await uploadContent.mutateAsync({ file: selectedFile.value })
+    const { content_uri: mxc } = await uploadContent.mutateAsync({ file })
 
-    props.onAction(mxc, selectedFile.value)
+    props.onAction(mxc, file)
     open.value = false
   } catch {
     // reported by useUploadContent's onError
   } finally {
     isOpening.value = false
   }
-})
+}
 
 const handleDelete = () => {
   props.onAction(null, undefined)
@@ -51,8 +46,6 @@ const uploadProgress = computed(() => {
   if (!progress.value) return 0
   return progress.value.loaded / progress.value.total
 })
-
-onMounted(() => fs.reset())
 
 const delegated = reactiveOmit(props, ['onAction', 'open'])
 </script>
