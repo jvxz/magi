@@ -1,11 +1,12 @@
 import type { UseFileDialogOptions } from '@vueuse/core'
 
-interface UseFilePickerOptions extends Omit<UseFileDialogOptions, 'accept'>, UseFileFilterOptions {}
+interface UseFilePickerOptions extends Omit<UseFileDialogOptions, 'accept'>, UseFileFilterOptions {
+  alertTooLarge?: MaybeRefOrGetter<boolean>
+  alertInvalid?: MaybeRefOrGetter<boolean>
+}
 
 export function useFilePicker(opts: UseFilePickerOptions = {}) {
-  const { useMaxSize = true, alertTooLarge = true, accept } = opts
-  const { mediaConfig } = useMediaConfig()
-  const { notifyError } = useNotifications()
+  const { useMaxSize = true, alertTooLarge = true, alertInvalid = true, accept } = opts
   const { filter, partition } = useFileFilter({ accept })
 
   const {
@@ -37,18 +38,10 @@ export function useFilePicker(opts: UseFilePickerOptions = {}) {
 
     if (!toValue(useMaxSize) || !selected) return selected
 
-    const { tooLarge, valid } = await partition(selected)
+    const { tooLarge, valid, ...p } = await partition(selected)
 
-    if (toValue(alertTooLarge) && tooLarge.length)
-      notifyError(
-        uploadErrors.FILES_TOO_LARGE({
-          count: tooLarge.length,
-          maxSize: mediaConfig.value['m.upload.size'],
-          why: tooLarge.map(f => f.name).join('\n'),
-        }),
-      )
-
-    return valid
+    if (toValue(alertTooLarge)) p.alertTooLarge()
+    if (toValue(alertInvalid)) p.alertInvalid()
   }
 
   return { ...fileDialog, files, open }

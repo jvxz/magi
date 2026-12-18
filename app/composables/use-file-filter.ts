@@ -3,7 +3,6 @@ export interface UseFileFilterOptions {
    * force max file size from homeserver media config
    */
   useMaxSize?: MaybeRefOrGetter<boolean>
-  alertTooLarge?: MaybeRefOrGetter<boolean>
   accept?: MaybeRefOrGetter<ValidatableFiles>
 }
 
