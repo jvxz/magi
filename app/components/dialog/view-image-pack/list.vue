@@ -1,7 +1,12 @@
 <script lang="ts" setup>
 import { useFilter } from 'reka-ui'
 
-const { searchQuery } = defineProps<{ searchQuery: string; canEdit: boolean }>()
+const { searchQuery } = defineProps<{
+  searchQuery: string
+  canEdit: boolean
+  uploads: Map<string, globalThis.QueuedUpload>
+  isCommitting: boolean
+}>()
 
 const images = defineModel<Record<string, EditablePackImage>>('images', { required: true })
 
@@ -25,6 +30,11 @@ const getNameError = (shortcode: string, value: string) => {
   if (!REGEX__IMAGE_PACK_SHORTCODE.test(name)) return 'Invalid characters'
   if (objectEntries(images.value).some(([key, image]) => key !== shortcode && image.name === name))
     return `"${name}" is already taken`
+}
+
+const handleRemove = (shortcode: string, image: EditablePackImage) => {
+  if (image.file) delete images.value[shortcode]
+  else images.value[shortcode]!.present = !images.value[shortcode]!.present
 }
 </script>
 
@@ -64,9 +74,11 @@ const getNameError = (shortcode: string, value: string) => {
             :class="!packImage.present && 'opacity-50'"
           />
 
-          <div v-if="packImage.present" class="flex gap-2 min-w-0 items-center">
+          <div v-if="packImage.present && !uploads.has(packImage.name)" class="flex gap-2 min-w-0 items-center">
             <UEditableRoot
               v-if="canEdit"
+              :disabled="isCommitting"
+              :activation-mode="isCommitting ? 'none' : 'focus'"
               submit-mode="enter"
               :model-value="packImage.name"
               :default-value="packImage.name"
@@ -100,6 +112,14 @@ const getNameError = (shortcode: string, value: string) => {
               {{ getNameError(shortcode, draft.name) }}
             </p>
           </div>
+          <div v-else-if="packImage.present && uploads.has(packImage.name)" class="ps-1 flex flex-col w-full">
+            <span>{{ packImage.name }}</span>
+            <UProgressBar
+              v-if="uploads.get(packImage.name)"
+              class="w-full"
+              :progress="uploads.get(packImage.name)!.progress.value"
+            />
+          </div>
           <p v-else class="ps-1.5 line-through" :class="!packImage.present && 'opacity-50'">{{ shortcode }}</p>
 
           <div class="shrink-0 grow" />
@@ -107,9 +127,10 @@ const getNameError = (shortcode: string, value: string) => {
           <div class="pe-0.5 shrink-0">
             <UButton
               v-if="canEdit"
+              :disabled="isCommitting"
               size="icon-sm"
               :variant="packImage.present ? 'danger' : 'ghost-raised'"
-              @click="() => (images[shortcode]!.present = !images[shortcode]!.present)"
+              @click="handleRemove(shortcode, packImage)"
             >
               <Icon :name="packImage.present ? ICON__DELETE : ICON__UNDO" />
             </UButton>

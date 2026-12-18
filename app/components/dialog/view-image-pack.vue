@@ -56,13 +56,14 @@ const handleReset = () => {
 
 const roomActions = useRoomActions(() => (props.pack.type === 'room' ? props.pack.roomId : undefined))
 const clientActions = useClientActions()
-const { upload } = useUploadQueue()
+const { upload, uploads } = useUploadQueue()
 async function editPackFn(pack: EditableImagePack) {
   for (const [key, image] of objectEntries(pack.images)) {
     if (!image.present || !(image.file instanceof File)) continue
 
     const { promise } = upload({
       file: image.file,
+      id: image.name,
       type: image.file.type,
     })
 
@@ -194,6 +195,7 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
 
           <UEditableRoot
             v-if="canEditImagePack"
+            :disabled="isCommitting"
             v-model:model-value="packName"
             class="pe-1 flex max-h-1lh items-center justify-center"
           >
@@ -252,7 +254,13 @@ const handleAvatarEdit: GlobalDialogMap['editImage']['onAction'] = url => {
       </div>
 
       <!-- image list -->
-      <DialogViewImagePackList v-model:images="unsavedChanges.images" :search-query :can-edit="canEditImagePack" />
+      <DialogViewImagePackList
+        :isCommitting
+        v-model:images="unsavedChanges.images"
+        :uploads
+        :search-query
+        :can-edit="canEditImagePack"
+      />
 
       <UDialogUnsavedChanges
         ref="unsavedChanges"
