@@ -48,10 +48,23 @@ export const authErrors = defineErrorCatalog('auth', {
 })
 
 export const uploadErrors = defineErrorCatalog('upload', {
+  FILES_TOO_LARGE: {
+    fix: 'Copy the error to see which ones',
+    message: ({
+      count,
+      maxSize,
+      why: _,
+    }: {
+      count: number
+      maxSize: number
+      why: string /* purely for forced type, unused */
+    }) => `${count} ${handlePlural(count, 'files are', 'file is')} larger than ${formatBytes(maxSize)}`,
+  },
   FILE_TOO_LARGE: {
     fix: 'Pick a smaller file or compress it first',
     message: ({ maxSize }: { maxSize?: number }) =>
       isUndefined(maxSize) ? 'File is too large' : `File is larger than ${formatBytes(maxSize)}`,
+    why: 'Your homeserver denies files larger than a certain size',
   },
   UPLOAD_FAILED: {
     message: 'Failed to upload file',
