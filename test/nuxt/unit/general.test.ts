@@ -34,4 +34,17 @@ describe('general', () => {
     })
     expect(eventUrl.startsWith(`https://matrix.to/#/${roomId}/${eventId}`)).toBe(true)
   })
+
+  it('keeps suffixed names within the max length', () => {
+    const name = 'a'.repeat(100)
+    const taken = new Set([name])
+    for (let i = 1; i <= 10; i++) {
+      const next = suffixWithNum(name, n => taken.has(n), '_', 100)
+      expect(next).toHaveLength(100)
+      expect(next.endsWith(`_${i}`)).toBe(true)
+      taken.add(next)
+    }
+
+    expect(suffixWithNum('pack', n => n === 'pack')).toBe('pack1')
+  })
 })
