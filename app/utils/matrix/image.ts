@@ -1,0 +1,51 @@
+import type { MatrixEvent, Room } from 'matrix-js-sdk'
+import type { StickerEventContent } from 'matrix-js-sdk/lib/types'
+
+import { EventType } from 'matrix-js-sdk'
+
+export interface ImagePack extends ImagePackMeta {
+  id: string
+  roomId: string | undefined
+  creator: string | undefined
+  createdAt: number
+  images: Record<string, PackImage>
+}
+
+export function getRoomImagePacks(room: Room) {
+  return getStateEvents(room, CustomEventType.PoniesRoomEmotes as any)
+}
+
+export function getRoomImagePack(room: Room, packStateKey: string) {
+  const event = getRoomImagePacks(room)
+  return event.find(e => e.getStateKey() === packStateKey)
+}
+
+export function getImagePackId(roomId: string, stateKey: string) {
+  return `${roomId}/${stateKey}`
+}
+
+export function formatImagePack(event: MatrixEvent | undefined): ImagePack | undefined {
+  if (
+    !event ||
+    !([CustomEventType.PoniesRoomEmotes, AccountDataEvent.PoniesUserEmotes] as any[]).includes(event.getType())
+  )
+    return
+
+  const { images, pack } = event.getContent<ImagePackContent>()
+  const roomId = event.getRoomId()
+  const id = roomId ? getImagePackId(roomId, event.getStateKey() ?? '') : 'user'
+
+  return {
+    ...pack,
+    createdAt: event.getTs(),
+    creator: event.getSender(),
+    id,
+    images: images ?? {},
+    roomId: event.getRoomId(),
+  }
+}
+
+export function getStickerName(event: MatrixEvent) {
+  assert(event.getType() === EventType.Sticker, 'event type was not sticker when getting sticker name')
+  return event.getContent<StickerEventContent>().body
+}
