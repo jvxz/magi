@@ -109,28 +109,14 @@ whenever(
 const unsavedChangesAlert = useTemplateRef('unsavedChanges')
 
 const isAddingImages = ref(false)
-const {
-  open: openFileDialog,
-  onChange,
-  onCancel,
-} = useFileDialog({
-  accept: Object.keys(MATRIX__ALLOWED_AVATAR_FILE_TYPES.accept).join(','),
-  multiple: true,
-})
+const { open: openFileDialog } = useFilePicker({ accept: 'image', useMaxSize: true })
 const handleAddImages = async () => {
   isAddingImages.value = true
-  openFileDialog()
 
   try {
-    const { promise, resolve } = Promise.withResolvers<FileList | null>()
-    const changeHook = onChange(resolve)
-    const cancelHook = onCancel(() => resolve(null))
-    const selected = await promise.finally(() => {
-      changeHook.off()
-      cancelHook.off()
-    })
-
+    const selected = await openFileDialog()
     if (!selected) return
+
     for (const file of selected) {
       const { images } = unsavedChanges.value
       const takenNames = new Set(Object.entries(images).flatMap(([key, image]) => [key, image.name]))

@@ -42,18 +42,6 @@ export const MATRIX__ALLOWED_ATTRS_PER_TAG = {
   span: ['data-mx-bg-color', 'data-mx-color', 'data-mx-spoiler', 'data-mx-maths'],
 } as const
 
-export const MATRIX__ALLOWED_AVATAR_FILE_TYPES = {
-  accept: {
-    'image/apng': ['.apng'],
-    'image/avif': ['.avif'],
-    'image/gif': ['.gif'],
-    'image/jpeg': ['.jpg', '.jpeg'],
-    'image/png': ['.png'],
-    'image/webp': ['.webp'],
-  },
-  description: 'Image files',
-}
-
 export const MATRIX__ALLOWED_TAGS = [
   'a',
   'code',
