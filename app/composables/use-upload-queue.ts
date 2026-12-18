@@ -17,8 +17,7 @@ export function useUploadQueue() {
   const cancelAll = () => uploads.forEach(({ cancel }) => cancel())
 
   const upload = (opts: Omit<UploadContentOpts, 'abortController' | 'progressHandler'>) => {
-    const { file } = opts
-    const id = crypto.randomUUID()
+    const { file, id = crypto.randomUUID() } = opts
     const abortController = new AbortController()
     const progress = ref(0)
 

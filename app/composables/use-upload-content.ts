@@ -2,6 +2,7 @@ import type { MatrixError, UploadOpts, UploadProgress, UploadResponse } from 'ma
 
 export interface UploadContentOpts extends UploadOpts {
   file: UploadContentFile
+  id?: string
 }
 
 export function useUploadContent() {
