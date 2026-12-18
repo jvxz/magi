@@ -1,3 +1,5 @@
+import type { MatrixEvent } from 'matrix-js-sdk'
+
 import { createClient, User } from 'matrix-js-sdk'
 import { vi } from 'vitest'
 
@@ -5,9 +7,10 @@ import { DEFAULT_MOCK_NAMES, generateFakeHomeserver } from './factories'
 
 interface MockClientOptions {
   userId?: string
+  accountDataEvents?: MatrixEvent[]
 }
 
-export function mockClient({ userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOptions = {}) {
+export function mockClient({ accountDataEvents, userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOptions = {}) {
   const baseClient = createClient({ baseUrl: generateFakeHomeserver() })
   const client = Object.assign(baseClient, {
     getJoinedRooms: () => baseClient.store.getRooms().map(r => r.roomId),
@@ -19,6 +22,8 @@ export function mockClient({ userId = DEFAULT_MOCK_NAMES[0]! }: MockClientOption
     redactEvent: vi.fn(),
     sendEvent: vi.fn(),
   })
+
+  client.store.storeAccountDataEvents(accountDataEvents ?? [])
 
   useMatrixClient().client.value = client
   return client

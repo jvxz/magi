@@ -10,8 +10,11 @@ export function useRoomEventReactions(
 ) {
   const room = useRoom(roomOrId)
   const event = useRoomLiveEvent(roomOrId, eventOrId)
-  const { bumpRecentReaction } = useRecentReactions()
-  const { getEmojiByReaction } = useRoomEmoji(() => (room.value ? [room.value.roomId] : []))
+  const { bump: bumpRecentReaction } = useRecentReactions()
+  const { client } = useMatrixClient()
+  const { getEmojiByReaction } = useRoomPackImage(() =>
+    room.value ? getPackScopeRoomIds(client.value, room.value) : [],
+  )
 
   const reactions = computed(() => {
     if (!room.value || !event.value) return

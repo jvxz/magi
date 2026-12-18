@@ -28,18 +28,27 @@ export const useUserImagePacks = createGlobalState(() => {
     return roomPacks
   })
 
-  const allEmojiPacks = computed(() => {
-    const allEmojiPacks: ImagePack[] = []
-    const packs = [userEmotes.value, ...(roomPacks.value?.values() ?? [])]
-    for (const pack of packs) {
-      if (!pack) continue
-      if (pack.usage?.length && !pack.usage.includes('emoticon')) continue
+  const allPacks = computed(() => [
+    ...(userEmotes.value ? [userEmotes.value] : []),
+    ...(roomPacks.value?.values() ?? []),
+  ])
+  const allEmojiPacks = shallowRef<ImagePack[]>([])
+  const allStickerPacks = shallowRef<ImagePack[]>([])
 
-      allEmojiPacks.push(pack)
+  watchEffect(() => {
+    const emojis: ImagePack[] = []
+    const stickers: ImagePack[] = []
+
+    for (const pack of allPacks.value) {
+      if (!pack) continue
+
+      if (isPackUsableAs(pack, 'emoticon')) emojis.push(pack)
+      if (isPackUsableAs(pack, 'sticker')) stickers.push(pack)
     }
 
-    return allEmojiPacks
+    allEmojiPacks.value = emojis
+    allStickerPacks.value = stickers
   })
 
-  return { allEmojiPacks, roomPacks, userEmotes }
+  return { allEmojiPacks, allPacks, allStickerPacks, roomPacks, userEmotes }
 })

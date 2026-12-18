@@ -1,7 +1,7 @@
 import { ContentHelpers } from 'matrix-js-sdk'
 
 export function useRoomMessaging(roomOrId: MaybeRefOrGetter<MaybeRoomOrId | undefined>) {
-  const { message } = useRoomActions(roomOrId)
+  const { message, sticker: stickerMut } = useRoomActions(roomOrId)
 
   const sendTextMessage = (body: string, formattedBody: string, mentionedUserIds?: Set<string> | string[]) => {
     const content = ContentHelpers.makeHtmlMessage(body, formattedBody)
@@ -18,7 +18,10 @@ export function useRoomMessaging(roomOrId: MaybeRefOrGetter<MaybeRoomOrId | unde
     })
   }
 
+  const sendSticker = stickerMut.mutate
+
   return {
+    sendSticker,
     sendTextMessage,
   }
 }

@@ -3,9 +3,14 @@ import type { TabsTriggerProps } from 'reka-ui'
 
 import { useForwardProps } from 'reka-ui'
 
-export type UTabsTriggerProps = TabsTriggerProps & { class?: HTMLAttributes['class'] }
+import type { UButtonProps } from '../button.vue'
 
-const props = defineProps<UTabsTriggerProps>()
+export type UTabsTriggerProps = TabsTriggerProps & UButtonProps & { class?: HTMLAttributes['class'] }
+
+const props = withDefaults(defineProps<UTabsTriggerProps>(), {
+  size: 'default',
+  variant: 'ghost',
+})
 
 const delegated = reactiveOmit(props, 'class')
 
@@ -17,8 +22,8 @@ const forwarded = useForwardProps(delegated)
     v-bind="forwarded"
     :class="
       cn(
-        interactiveBase({ variant: 'ghost' }),
-        'relative inline-flex flex-1 size-full cursor-default items-center justify-center border-0 bg-transparent text-sm text-muted-foreground data-[state=checked]:bg-muted data-[state=checked]:text-foreground',
+        interactiveBase({ variant, size }),
+        'hover:(bg-hover) data-[state=checked]:(bg-selected hover:bg-selected text-foreground)',
         props.class,
       )
     "

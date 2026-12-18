@@ -11,8 +11,6 @@ import { useEditor } from '@tiptap/vue-3'
 import { toRef } from '@vueuse/core'
 import { useFilter } from 'reka-ui'
 
-import { getEmojiNodeAttrs } from '~/components/emoji-picker/root.vue'
-
 type SuggestionItem = { id: string; label: string } & (
   | {
       user: RoomMember
@@ -56,9 +54,7 @@ export function useRoomInput(roomInput: MaybeRefOrGetter<Room>, spaceInput?: May
     return new Map(roomSpace.children_state.filter(c => c.content.via?.length).map(c => [c.state_key, c.content.via]))
   })
 
-  const { allEmojis, getEmojisByShortcode } = useRoomEmoji(() =>
-    space.value ? [room.value.roomId, space.value.roomId] : [room.value.roomId],
-  )
+  const { allEmojis, getEmojisByShortcode } = useRoomPackImage(() => getPackScopeRoomIds(client.value, room.value))
 
   const { createSuggestion, filteredItems, highlightedIdx, listHeight, open, selectItem } =
     useEditorSuggestions<SuggestionItem>()
