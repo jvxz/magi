@@ -241,8 +241,8 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(vitest@5.1.1)
       '@vue/content-mapper':
-        specifier: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.1/vue-content-mapper-4.0.0-alpha.6.tgz
-        version: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.1/vue-content-mapper-4.0.0-alpha.6.tgz(typescript@7.1.0-beta)
+        specifier: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz
+        version: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz(typescript@7.1.0-beta)
       '@vue/language-core':
         specifier: ^4.0.0-alpha.5
         version: 4.0.0-alpha.5(typescript@7.1.0-beta)
@@ -4655,11 +4655,11 @@ packages:
   '@vue/compiler-vapor@3.6.0-rc.15':
     resolution: {integrity: sha512-VetAFW1F0LpMAt+JJMFMeAgaePyRRzQjElXwpl19/EfIlC8/OVScunKSlfpZs8jK+x3qLNNFvJHe47Ho4k2Ygw==}
 
-  '@vue/content-mapper@https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.1/vue-content-mapper-4.0.0-alpha.6.tgz':
-    resolution: {integrity: sha512-DJafkztkVPuoNJnG9hDv2l+mOscGVl4hJoKkd5jJ/PVKFnJgpoy19FvP2QrT1K3nJ+M9S0d6TIl4gx+bdhLKPA==, tarball: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.1/vue-content-mapper-4.0.0-alpha.6.tgz}
+  '@vue/content-mapper@https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz':
+    resolution: {integrity: sha512-ABFSs5jrJJAUSjE6tK+HLctAlDiwh9YrlsU0/mPJLAQ7t9j79HtnpTJIIeWRPFZMwF3Z026yFwysByzeVJLLlg==, tarball: https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz}
     version: 4.0.0-alpha.6
     peerDependencies:
-      typescript: '>=7.1.0-beta'
+      typescript: '>=7.1.0-beta || >=7.1.1-0 || >=7.2.0-0'
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -13525,7 +13525,7 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.3.0
 
-  '@vue/content-mapper@https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.1/vue-content-mapper-4.0.0-alpha.6.tgz(typescript@7.1.0-beta)':
+  '@vue/content-mapper@https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz(typescript@7.1.0-beta)':
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/shared': 3.5.47
