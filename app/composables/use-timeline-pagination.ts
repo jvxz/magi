@@ -20,6 +20,7 @@ interface Options<T> {
 
 const ARM_VIEWPORTS = 0.5
 const FILL_VIEWPORTS = 3
+const EAGER_FILL_STEPS = 8
 const PREFETCH_PAGES = 3
 
 const DROP_VIEWPORTS = 2
@@ -238,7 +239,7 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
       }
     }
 
-    while (isArmed(dir, FILL_VIEWPORTS)) {
+    for (let step = 0; isArmed(dir, step < EAGER_FILL_STEPS ? FILL_VIEWPORTS : ARM_VIEWPORTS); step++) {
       const sourceBefore = source.value.length
       const result = await paginate(dir)
 
