@@ -298,6 +298,11 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
         syncScrollTop()
         isAdjusting = false
       }
+
+      const hasNewer = !!bounds.value && bounds.value.e < source.value.length - 1
+      if (request.dir === 'backward' && !queuedFill && hasNewer && isArmed('forward', ARM_VIEWPORTS)) {
+        queuedFill = { dir: 'forward', force: true }
+      }
     }
   }
 
