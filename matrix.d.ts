@@ -1,16 +1,16 @@
 import type { ImageInfo as MatrixImageInfo, ImageContent as MatrixImageContent } from 'matrix-js-sdk/lib/types'
 
 import type { CustomEventType } from '~/constants/matrix/enum'
-import type { AccountDataEvent, ImagePackContent, UserRoomImagePackContent } from '~/utils/matrix/types'
+import type { AccountDataEvent, RoomEmotesEventContent, UserRoomImagePackContent } from '~/utils/matrix/types'
 
 declare module 'matrix-js-sdk/lib/@types/event' {
   interface AccountDataEvents {
     [AccountDataEvent.PoniesEmoteRooms]: UserRoomImagePackContent
-    [AccountDataEvent.PoniesUserEmotes]: ImagePackContent
+    [AccountDataEvent.PoniesUserEmotes]: RoomEmotesEventContent
   }
 
   interface StateEvents {
-    [CustomEventType.PoniesRoomEmotes]: ImagePackContent
+    [CustomEventType.PoniesRoomEmotes]: RoomEmotesEventContent
   }
 }
 

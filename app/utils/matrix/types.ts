@@ -90,7 +90,7 @@ export interface ImagePackMeta {
   attribution?: string
 }
 
-export interface ImagePackContent {
+export interface RoomEmotesEventContent {
   pack?: ImagePackMeta
   images: Record<string, PackImage>
 }
