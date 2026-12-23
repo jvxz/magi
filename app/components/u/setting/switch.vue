@@ -17,7 +17,13 @@ const modelValue = useVModel(props, 'modelValue', emits, { passive: true })
 </script>
 
 <template>
-  <USettingComposite v-slot="{ id }" v-bind="delegated" data-slot="setting-switch">
-    <USwitch :id v-model="modelValue" :variant />
+  <USettingComposite v-bind="delegated" data-slot="setting-switch">
+    <template v-if="$slots.description" #description>
+      <slot name="description" />
+    </template>
+
+    <template #default="{ id }">
+      <USwitch :id v-model="modelValue" :variant />
+    </template>
   </USettingComposite>
 </template>

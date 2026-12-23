@@ -14,7 +14,7 @@ const delegated = reactiveOmit(props, ['label', 'description'])
 
 <template>
   <USettingRoot v-slot="{ id }" v-bind="delegated">
-    <USettingHeader v-if="label || description">
+    <USettingHeader v-if="label || description || $slots.label || $slots.description">
       <slot v-if="label || $slots.label" name="label">
         <USettingTitle>
           <span>{{ label }}</span>
