@@ -20,6 +20,7 @@ interface Options<T> {
 
 const ARM_VIEWPORTS = 0.5
 const FILL_VIEWPORTS = 3
+const EAGER_FILL_STEPS = 8
 const PREFETCH_PAGES = 3
 
 const DROP_VIEWPORTS = 2
@@ -238,7 +239,7 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
       }
     }
 
-    for (let step = 0; step < 8 && isArmed(dir, FILL_VIEWPORTS); step++) {
+    for (let step = 0; isArmed(dir, step < EAGER_FILL_STEPS ? FILL_VIEWPORTS : ARM_VIEWPORTS); step++) {
       const sourceBefore = source.value.length
       const result = await paginate(dir)
 
@@ -296,6 +297,11 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
       } finally {
         syncScrollTop()
         isAdjusting = false
+      }
+
+      const hasNewer = !!bounds.value && bounds.value.e < source.value.length - 1
+      if (request.dir === 'backward' && !queuedFill && hasNewer && isArmed('forward', ARM_VIEWPORTS)) {
+        queuedFill = { dir: 'forward', force: true }
       }
     }
   }
@@ -429,6 +435,7 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
 
     writeScrollTop(el, state.atTail ? el.scrollHeight : row.offsetTop - state.anchorOffset)
     watchScroll()
+    void requestFill('backward', true)
     return true
   }
 

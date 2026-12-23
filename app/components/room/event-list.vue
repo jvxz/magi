@@ -9,6 +9,7 @@ const scrollStates = new Map<string, TimelineScrollState>()
 </script>
 
 <script lang="ts" setup>
+import { isEqual } from 'es-toolkit'
 import { Direction, EventType } from 'matrix-js-sdk'
 
 const { room: selectedRoom } = injectRoomInstanceContext()
@@ -58,6 +59,17 @@ const {
   pageSize: 20,
   source: events,
 })
+
+const settings = useSettings()
+watch(
+  () => ({ ...settings.value.messaging.visibleEventTypes }),
+  async (current, prev) => {
+    if (isEqual(current, prev)) return
+
+    const state = captureState()
+    if (!state || !(await restoreState(state))) await reset()
+  },
+)
 
 watchEffect(() => {
   isPaginationBusy.value = isPaginating.value.backward || isPaginating.value.forward

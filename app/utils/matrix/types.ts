@@ -3,6 +3,7 @@ import type {
   ClientEventHandlerMap,
   EmittedEvents,
   EventEmitterEvents,
+  EventType,
   Listener,
   MatrixEvent,
   Room,
@@ -12,7 +13,7 @@ import type {
 import type { MatrixClient } from 'matrix-js-sdk/lib/client'
 import type { ImageInfo } from 'matrix-js-sdk/lib/types'
 
-import type { MATRIX__CONFIGURABLE_ROOM_SETTINGS } from '../../constants/matrix'
+import type { MATRIX__CONFIGURABLE_ROOM_SETTINGS, MATRIX__RENDERABLE_EVENT_TYPES } from '../../constants/matrix'
 
 export type EmitterListener<T extends EventEmitterEvents | EmittedEvents> = Listener<
   EmittedEvents,
@@ -48,6 +49,12 @@ export enum RoomAccountDataEvent {
   Tag = 'm.tag',
   MarkedUnread = 'm.marked_unread',
 }
+
+export type RenderableEventType = (typeof MATRIX__RENDERABLE_EVENT_TYPES)[number]
+export type SystemMessageEventType = Exclude<
+  RenderableEventType,
+  EventType.RoomMessage | EventType.RoomMessageEncrypted | EventType.Sticker
+>
 
 // adapted from https://github.com/cinnyapp/cinny/blob/80fd8863c9a07e89d6a2037e3e196cd8f372a2b1/src/types/matrix/accountData.ts#L1-L19
 export enum AccountDataEvent {
@@ -90,7 +97,7 @@ export interface ImagePackMeta {
   attribution?: string
 }
 
-export interface ImagePackContent {
+export interface RoomEmotesEventContent {
   pack?: ImagePackMeta
   images: Record<string, PackImage>
 }

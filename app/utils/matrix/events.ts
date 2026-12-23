@@ -1,7 +1,15 @@
 import type { IContent, IEvent, Room, ImageContent } from 'matrix-js-sdk'
-import type { RoomMemberEventContent } from 'matrix-js-sdk/lib/types'
+import type {
+  RoomAvatarEventContent,
+  RoomCanonicalAliasEventContent,
+  RoomGuestAccessEventContent,
+  RoomJoinRulesEventContent,
+  RoomMemberEventContent,
+  RoomNameEventContent,
+  RoomTopicEventContent,
+} from 'matrix-js-sdk/lib/types'
 
-import { EventType, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
+import { EventType, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
 
 export type FilterMatrixEventPredicate = EventType | string | ((event: MatrixEvent) => boolean)
 
@@ -329,6 +337,22 @@ export function canDecryptEvent(event: MatrixEvent | Partial<IEvent> | undefined
   return matrixEvent.shouldAttemptDecryption()
 }
 
+// https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/room.ts#L330-L334
+export function trimReplyFromBody(body: string): string {
+  const match = body.match(REGEX__REPLY_BODY)
+  if (!match) return body
+
+  return body.slice(match[0].length)
+}
+
+export function formatReplyPreviewBody(body: string | undefined) {
+  return body?.match(REGEX__REPLY_PREVIEW_BODY)?.[1] ?? body
+}
+
+export function resolveEventId(eventOrId: MaybeEventOrId) {
+  return eventOrId instanceof MatrixEvent ? eventOrId.getId() : eventOrId
+}
+
 type MembershipEventContent = Prettify<
   | MembershipEventBan
   | MembershipEventInvite
@@ -458,7 +482,7 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
     }
   }
 
-  const subjectName = content.displayname ?? getDisplayNameFallback(subject)
+  const subjectName = content.displayname || getDisplayNameFallback(subject)
   const senderName = getDisplayNameFallback(sender)
 
   const membership = content.membership
@@ -553,7 +577,8 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
   }
 
   // profile changes (membership stayed the same)
-  if (content.displayname !== prev?.displayname) {
+  // null, empty and missing values all mean unset
+  if ((content.displayname || undefined) !== (prev?.displayname || undefined)) {
     if (!content.displayname && prev?.displayname) {
       return {
         data: {
@@ -579,7 +604,7 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
   }
 
   // avatar
-  if (prev?.avatar_url !== content.avatar_url) {
+  if ((content.avatar_url || undefined) !== (prev?.avatar_url || undefined)) {
     if (!content.avatar_url && prev?.avatar_url) {
       return {
         data: {
@@ -611,18 +636,217 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
   }
 }
 
-// https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/room.ts#L330-L334
-export function trimReplyFromBody(body: string): string {
-  const match = body.match(REGEX__REPLY_BODY)
-  if (!match) return body
+type MembershipKind = MembershipEventContent['type']
+const MEMBERSHIP_TOGGLES = {
+  avatar: 'profile',
+  ban: 'moderation',
+  displayName: 'profile',
+  invite: 'invitesKnocks',
+  join: 'joinsLeaves',
+  kick: 'moderation',
+  knock: 'invitesKnocks',
+  leave: 'joinsLeaves',
+  unban: 'moderation',
+  unknown: undefined,
+} as const satisfies Record<MembershipKind, string | undefined>
 
-  return body.slice(match[0].length)
+export type TimelineToggle =
+  | NonNullable<(typeof MEMBERSHIP_TOGGLES)[MembershipKind]>
+  | Exclude<SystemMessageEventType, EventType.RoomMember>
+
+export function getTimelineToggle(event: MatrixEvent): TimelineToggle | undefined {
+  const type = event.getType() as RenderableEventType
+
+  switch (type) {
+    case EventType.RoomMember:
+      return MEMBERSHIP_TOGGLES[parseMembershipEvent(event).type]
+    case EventType.RoomMessage:
+    case EventType.RoomMessageEncrypted:
+    case EventType.Sticker:
+      return undefined
+    default:
+      return type
+  }
 }
 
-export function formatReplyPreviewBody(body: string | undefined) {
-  return body?.match(REGEX__REPLY_PREVIEW_BODY)?.[1] ?? body
+interface MessageRenderPayload {
+  icon?: string
+  message: string
 }
 
-export function resolveEventId(eventOrId: MaybeEventOrId) {
-  return eventOrId instanceof MatrixEvent ? eventOrId.getId() : eventOrId
+const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEvent) => MessageRenderPayload } = {
+  [EventType.RoomMember]: event => {
+    const parsed = parseMembershipEvent(event)
+    if (parsed.type === 'ban') {
+      return {
+        icon: ICON__BAN,
+        message: `${mdBold(parsed.data.bannedName)} was banned by ${mdBold(parsed.data.bannerName)}`,
+      }
+    }
+
+    if (parsed.type === 'unban') {
+      return {
+        icon: ICON__UNBAN,
+        message: `${mdBold(parsed.data.unbannedName)} was unbanned by ${mdBold(parsed.data.unbannerName)}`,
+      }
+    }
+
+    if (parsed.type === 'kick') {
+      return {
+        icon: ICON__KICK,
+        message: `${mdBold(parsed.data.kickedName)} was kicked by ${mdBold(parsed.data.kickerName)}`,
+      }
+    }
+
+    if (parsed.type === 'displayName') {
+      if (parsed.data.type === 'changed') {
+        return {
+          icon: ICON__DISPLAY_NAME,
+          message: `${mdBold(parsed.data.to)} changed their display name`,
+        }
+      }
+
+      if (parsed.data.type === 'removed') {
+        return {
+          icon: ICON__DISPLAY_NAME_REMOVED,
+          message: `${mdBold(parsed.data.name)} removed their display name`,
+        }
+      }
+    }
+
+    if (parsed.type === 'avatar') {
+      if (parsed.data.type === 'changed') {
+        return {
+          icon: ICON__AVATAR,
+          message: `${mdBold(parsed.data.name)} changed their avatar`,
+        }
+      }
+
+      if (parsed.data.type === 'removed') {
+        return {
+          icon: ICON__AVATAR_REMOVED,
+          message: `${mdBold(parsed.data.name)} removed their avatar`,
+        }
+      }
+    }
+
+    if (parsed.type === 'leave') {
+      return {
+        icon: ICON__LEAVE,
+        message: `${mdBold(parsed.data.name)} left the room`,
+      }
+    }
+
+    if (parsed.type === 'join') {
+      return {
+        icon: ICON__JOIN,
+        message: `${mdBold(parsed.data.name)} joined the room`,
+      }
+    }
+
+    if (parsed.type === 'invite') {
+      return {
+        icon: ICON__INVITE,
+        message: `${mdBold(parsed.data.invitedName)} was invited to the room by ${mdBold(parsed.data.inviterName)}`,
+      }
+    }
+
+    if (parsed.type === 'knock') {
+      return {
+        icon: ICON__KNOCK,
+        message: `${mdBold(parsed.data.name)} knocked on the room`,
+      }
+    }
+
+    return {
+      icon: ICON__UNKNOWN,
+      message: 'Unknown membership event',
+    }
+  },
+  [EventType.RoomCanonicalAlias]: event => {
+    const { alias } = event.getContent<RoomCanonicalAliasEventContent>()
+    const { alias: prevAlias } = event.getPrevContent() as RoomCanonicalAliasEventContent
+
+    // the same event also carries alt_aliases
+    if ((alias || undefined) === (prevAlias || undefined)) {
+      return {
+        icon: ICON__CANONICAL_ALIAS,
+        message: 'Room alternative addresses were updated',
+      }
+    }
+
+    return {
+      icon: alias ? ICON__CANONICAL_ALIAS : ICON__CANONICAL_ALIAS_REMOVED,
+      message: alias ? `Room primary alias was changed to ${mdBold(alias)}` : `Room primary alias was removed`,
+    }
+  },
+  [EventType.RoomName]: event => {
+    const { name } = event.getContent<RoomNameEventContent>()
+    return {
+      icon: name ? ICON__ROOM_NAME : ICON__ROOM_NAME_REMOVED,
+      message: name ? `Room name was changed to ${mdBold(name)}` : `Room name was removed`,
+    }
+  },
+  [EventType.RoomAvatar]: event => {
+    const { url } = event.getContent<RoomAvatarEventContent>()
+    return {
+      icon: url ? ICON__AVATAR : ICON__AVATAR_REMOVED,
+      message: url ? `Room avatar was changed` : `Room avatar was removed`,
+    }
+  },
+  [EventType.RoomEncryption]: () => ({
+    icon: ICON__ENCRYPTED,
+    message: 'Room encryption was enabled',
+  }),
+  [EventType.RoomGuestAccess]: event => {
+    const { guest_access } = event.getContent<RoomGuestAccessEventContent>()
+    return {
+      icon: guest_access === GuestAccess.CanJoin ? ICON__ROOM_GUEST_ACCESS : ICON__ROOM_GUEST_ACCESS_FORBIDDEN,
+      message: `Room guest access policy now ${guest_access === GuestAccess.CanJoin ? 'allows' : 'forbids'} guests`,
+    }
+  },
+  [CustomEventType.PoniesRoomEmotes]: event => {
+    const { images, pack } = event.getContent<RoomEmotesEventContent>()
+    const prev = event.getPrevContent() as RoomEmotesEventContent
+    const existed = Object.keys(prev).length > 0
+    const deleted = images === undefined && pack === undefined
+    const packName = (deleted ? prev.pack : pack)?.display_name ?? event.getStateKey()
+
+    const suffix = deleted ? 'was deleted' : existed ? 'was updated' : 'was created'
+    return {
+      icon: deleted ? ICON__IMAGE_PACK_DELETED : ICON__IMAGE_PACK,
+      message: `Image pack${packName ? ` ${mdBold(packName)}` : ''} ${suffix}`,
+    }
+  },
+  [EventType.RoomJoinRules]: event => {
+    const { join_rule } = event.getContent<RoomJoinRulesEventContent>()
+    return {
+      icon: ICON__JOIN,
+      message: join_rule ? `Room join policy is now ${mdBold(join_rule)}` : 'Room join policy was changed',
+    }
+  },
+  [EventType.RoomTopic]: event => {
+    const { topic } = event.getContent<RoomTopicEventContent>()
+    return {
+      icon: topic ? ICON__ROOM_TOPIC : ICON__ROOM_TOPIC_REMOVED,
+      message: `Room topic was ${topic ? 'updated' : 'removed'}`,
+    }
+  },
+}
+
+export function resolveSystemMessage(event: MatrixEvent): MessageRenderPayload {
+  assert(isEventRenderable(event), 'attempted to resolve system message of unrenderable event type')
+
+  const type = event.getType() as SystemMessageEventType
+  return systemMessageBuilders[type](event)
+}
+
+export function isEventRenderable(event: MatrixEvent) {
+  return MATRIX__RENDERABLE_EVENT_TYPES.includes(event.getType() as any)
+}
+
+export function isEventShown(event: MatrixEvent, toggles: Record<TimelineToggle, boolean>) {
+  if (!isEventRenderable(event)) return false
+  const key = getTimelineToggle(event)
+  return !key || toggles[key]
 }

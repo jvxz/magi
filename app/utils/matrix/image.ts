@@ -85,7 +85,7 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
   )
     return
 
-  const { images, pack } = event.getContent<ImagePackContent>()
+  const { images, pack } = event.getContent<RoomEmotesEventContent>()
   if (images === undefined && pack === undefined) return undefined
 
   const roomId = event.getRoomId()
@@ -104,7 +104,7 @@ export function formatImagePack(event: MatrixEvent | undefined): ImagePack | und
     : { ...base, id: 'user', type: 'user' }
 }
 
-export function toImagePackContent(p: ImagePack): ImagePackContent {
+export function toImagePackContent(p: ImagePack): RoomEmotesEventContent {
   return {
     images: p.images,
     pack: pick(p, ['display_name', 'avatar_url', 'usage', 'attribution']),

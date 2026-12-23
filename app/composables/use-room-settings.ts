@@ -68,7 +68,7 @@ export function useRoomSettings(roomInput: MaybeRefOrGetter<Room>) {
         await client.value.sendStateEvent(
           room.value.roomId,
           CustomEventType.PoniesRoomEmotes,
-          {} as ImagePackContent,
+          {} as RoomEmotesEventContent,
           pack.stateKey,
         )
       }
