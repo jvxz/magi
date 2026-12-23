@@ -2,10 +2,12 @@ import type { NuxtTemplate } from 'nuxt/schema'
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { addTemplate, defineNuxtModule } from 'nuxt/kit'
+import { addTemplate, defineNuxtModule, updateTemplates } from 'nuxt/kit'
 
 const DECLARATION_RE =
   /^( {2}const | {4}readonly | {2}|export const )([\w$]+): (?:UnwrapRef<)?typeof import\((["'][^"']+["'])\)(?:\.([\w$]+)|\[["']([^"']+)["']\])?>?$/
+
+const IMPORT_TYPES_RE = /(?:^|\/)import(?:s|-aliases)\.d\.ts$/
 
 interface Alias {
   name: string
@@ -58,6 +60,8 @@ export default defineNuxtModule({
       serverNames.has(name) ? `  const ${name}: typeof _Aliases.${name}` : `  export import ${name} = _Aliases.${name}`
 
     nuxt.hook('ready', () => {
+      nuxt.hook('builder:watch', () => updateTemplates({ filter: t => IMPORT_TYPES_RE.test(t.filename) }))
+
       nuxt.hook('prepare:types', async () => {
         const serverNames = await readServerNames()
         const path = join(nuxt.options.buildDir, 'types/imports.d.ts')
