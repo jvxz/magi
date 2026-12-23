@@ -772,8 +772,8 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
   [EventType.RoomName]: event => {
     const { name } = event.getContent<RoomNameEventContent>()
     return {
-      icon: ICON__ROOM_NAME,
-      message: `Room name was changed to **${name}**`,
+      icon: name ? ICON__ROOM_NAME : ICON__ROOM_NAME_REMOVED,
+      message: name ? `Room name was changed to **${name}**` : `Room name was removed`,
     }
   },
   [EventType.RoomAvatar]: event => {
