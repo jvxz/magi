@@ -17,6 +17,11 @@ withDefaults(defineProps<RoomEventProps>(), {
 
 const { event, grouped } = injectEventListItemContext()
 const { room } = injectRoomInstanceContext()
+const settings = useSettings()
+
+const hasContextMenu = computed(
+  () => MATRIX__REACTABLE_EVENT_TYPES.includes(event.value.getType()) || settings.value.advanced.developerMode,
+)
 </script>
 
 <template>
@@ -28,6 +33,7 @@ const { room } = injectRoomInstanceContext()
       event,
       room,
     }"
+    :disabled="!hasContextMenu"
     data-testid="event-root"
     :data-event-id="event.getId()"
     data-event
