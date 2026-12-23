@@ -76,7 +76,7 @@ const shouldRender = computed(() => {
 
           <p
             v-if="!isReplyEventRedacted && replyEvent"
-            class="truncate max-w-1/2 line-clamp-1"
+            class="max-w-1/2 truncate line-clamp-1"
             :class="{
               'italic text-muted-foreground':
                 replyEvent?.isDecryptionFailure() || !replyEventBody || isReplyEventRedacted,
