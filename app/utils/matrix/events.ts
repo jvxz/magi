@@ -795,9 +795,9 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
     }
   },
   [CustomEventType.PoniesRoomEmotes]: event => {
-    const { pack } = event.getContent<RoomEmotesEventContent>()
+    const { images, pack } = event.getContent<RoomEmotesEventContent>()
     const existed = Object.keys(event.getPrevContent()).length > 0
-    const deleted = !pack
+    const deleted = images === undefined && pack === undefined
     const packName = pack?.display_name ?? event.getStateKey()
 
     const suffix = deleted ? 'was deleted' : existed ? 'was updated' : 'was created'
