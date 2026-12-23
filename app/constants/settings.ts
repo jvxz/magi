@@ -157,6 +157,10 @@ export const SETTINGS__ITEM_METADATA: SettingsItemMetadata = {
       description: 'Share your typing status with the current room',
       title: 'Emit typing status',
     },
+    visibleEventTypes: {
+      description: 'Choose which system events show up in the event list',
+      title: 'Visible system event types',
+    },
   },
 }
 
