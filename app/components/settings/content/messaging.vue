@@ -30,8 +30,8 @@ provideSettingsContentMessagingContext({ unsavedChanges })
 <template>
   <SettingsContentLayout>
     <USettingSwitch
-      variant="raised"
       v-model:model-value="unsavedChanges.unsavedChanges.value.typingEvents"
+      variant="raised"
       :label="SETTINGS__ITEM_METADATA.messaging.typingEvents.title"
       :description="SETTINGS__ITEM_METADATA.messaging.typingEvents.description"
     />

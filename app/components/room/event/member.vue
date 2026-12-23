@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { EventType } from 'matrix-js-sdk'
-
 import { injectEventListItemContext } from './generic.vue'
 
 const { event } = injectEventListItemContext()
