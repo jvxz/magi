@@ -32,7 +32,7 @@ const { canRedactOwnMessages, canRedactMessages } = useRoomMemberPermissions(
 
 const canRedact = computed(
   () =>
-    isMessageBodyEvent(props.event) &&
+    MATRIX__REACTABLE_EVENT_TYPES.includes(props.event.getType()) &&
     (props.event.getSender() === self.value?.userId ? canRedactOwnMessages.value : canRedactMessages.value),
 )
 
