@@ -59,6 +59,9 @@ const {
   source: events,
 })
 
+const settings = useSettings()
+watchDeep(() => settings.value.messaging.visibleEventTypes, reset, { flush: 'post' })
+
 watchEffect(() => {
   isPaginationBusy.value = isPaginating.value.backward || isPaginating.value.forward
 })

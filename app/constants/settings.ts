@@ -1,5 +1,7 @@
 import type { PublicRuntimeConfig } from 'nuxt/schema'
 
+import { EventType } from 'matrix-js-sdk'
+
 import {
   ICON__ACCESSIBILITY,
   ICON__ADVANCED,
@@ -23,6 +25,7 @@ export interface Settings {
   }
   messaging: {
     typingEvents: boolean
+    visibleEventTypes: Record<TimelineToggle, boolean>
   }
   devices: object
   general: object
@@ -100,6 +103,20 @@ export const SETTINGS__DEFAULTS: EnforcedSettingsKeys<Settings> = {
   general: {},
   messaging: {
     typingEvents: true,
+    visibleEventTypes: {
+      invitesKnocks: true,
+      joinsLeaves: true,
+      moderation: true,
+      profile: false,
+      [EventType.RoomName]: true,
+      [EventType.RoomAvatar]: true,
+      [EventType.RoomTopic]: true,
+      [EventType.RoomJoinRules]: true,
+      [EventType.RoomGuestAccess]: true,
+      [EventType.RoomCanonicalAlias]: true,
+      [EventType.RoomEncryption]: true,
+      [CustomEventType.PoniesRoomEmotes]: true,
+    },
   },
 }
 

@@ -18,6 +18,7 @@ const CONTINUABLE_TYPES: string[] = [EventType.RoomMessage, EventType.Sticker]
 export function useEventGrouping(opts: Opts) {
   const timezone = getCurrentTimezone()
   const { events: rawEvents, eventsPaginated } = opts
+  const settings = useSettings()
 
   const groupedAll = computed<GroupedEvent>(() => {
     let prevEvent: MatrixEvent | undefined
@@ -32,6 +33,13 @@ export function useEventGrouping(opts: Opts) {
 
     for (let i = 0; i < rawEvents.value.length; i++) {
       const event = rawEvents.value[i]!
+
+      if (!isEventShown(event, settings.value.messaging.visibleEventTypes)) {
+        grouped.push(false)
+        dateDiffed.push(false)
+        events.push(event)
+        continue
+      }
 
       const type = event.getType()
       const prevType = prevEvent?.getType()
@@ -49,7 +57,7 @@ export function useEventGrouping(opts: Opts) {
       grouped.push(shouldGroup)
       events.push(event)
 
-      const isDateDiffed = event.getTs() >= nextDayMs
+      const isDateDiffed = isEventRenderable(event) && event.getTs() >= nextDayMs
       if (isDateDiffed) {
         nextDayMs = Temporal.Instant.fromEpochMilliseconds(event.getTs())
           .toZonedDateTimeISO(timezone)

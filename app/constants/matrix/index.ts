@@ -161,6 +161,21 @@ export const MATRIX__REACTABLE_EVENT_TYPES: (
   'org.matrix.msc3381.poll.start',
 ]
 
+export const MATRIX__RENDERABLE_EVENT_TYPES = [
+  EventType.RoomMessageEncrypted,
+  EventType.RoomMessage,
+  EventType.RoomMember,
+  EventType.Sticker,
+  CustomEventType.PoniesRoomEmotes,
+  EventType.RoomCanonicalAlias,
+  EventType.RoomAvatar,
+  EventType.RoomName,
+  EventType.RoomEncryption,
+  EventType.RoomGuestAccess,
+  EventType.RoomJoinRules,
+  EventType.RoomTopic,
+] as const satisfies (EventType | CustomEventType.PoniesRoomEmotes)[]
+
 // https://github.com/cinnyapp/cinny/blob/80fd8863c9a07e89d6a2037e3e196cd8f372a2b1/src/app/components/create-room/utils.ts#L81-L87
 export const MATRIX__ROOM_INITIAL_STATE_ENCRYPTION = {
   content: {
