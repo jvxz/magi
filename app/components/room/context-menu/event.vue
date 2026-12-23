@@ -30,8 +30,10 @@ const { canRedactOwnMessages, canRedactMessages } = useRoomMemberPermissions(
   () => self.value?.userId,
 )
 
-const canRedact = computed(() =>
-  props.event.getSender() === self.value?.userId ? canRedactOwnMessages.value : canRedactMessages.value,
+const canRedact = computed(
+  () =>
+    isMessageBodyEvent(props.event) &&
+    (props.event.getSender() === self.value?.userId ? canRedactOwnMessages.value : canRedactMessages.value),
 )
 
 const { current } = useMagicKeys()
@@ -49,7 +51,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
 </script>
 
 <template>
-  <template v-if="event && MATRIX__REACTABLE_EVENT_TYPES.includes(event.getType())">
+  <template v-if="MATRIX__REACTABLE_EVENT_TYPES.includes(event.getType())">
     <div class="flex items-center justify-around">
       <ContextMenuItem v-for="emoji in firstFourRecentReactions" :key="emoji.key" as-child>
         <UButton
@@ -82,26 +84,22 @@ const { messageNodes } = useMessageBodyNodes(props.event)
     >
       View reactions
     </UContextMenuItem>
+  </template>
 
-    <UContextMenuItem v-if="canRedact" variant="danger" @select="handleDeleteMessage">
-      Delete message
+  <UContextMenuItem v-if="canRedact" variant="danger" @select="handleDeleteMessage"> Delete message </UContextMenuItem>
+
+  <template v-if="$settings.value.advanced.developerMode">
+    <UContextMenuSeparator v-if="canRedact || MATRIX__REACTABLE_EVENT_TYPES.includes(event.getType())" />
+
+    <UContextMenuItem @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(props.event, null, 2) })">
+      View source
     </UContextMenuItem>
 
-    <template v-if="$settings.value.advanced.developerMode">
-      <UContextMenuSeparator />
-
-      <UContextMenuItem
-        @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(props.event, null, 2) })"
-      >
-        View source
-      </UContextMenuItem>
-
-      <UContextMenuItem
-        v-if="[EventType.RoomMessage, EventType.RoomMessageEncrypted].includes(event.getType() as EventType)"
-        @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(messageNodes, null, 2) })"
-      >
-        View node structure
-      </UContextMenuItem>
-    </template>
+    <UContextMenuItem
+      v-if="[EventType.RoomMessage, EventType.RoomMessageEncrypted].includes(event.getType() as EventType)"
+      @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(messageNodes, null, 2) })"
+    >
+      View node structure
+    </UContextMenuItem>
   </template>
 </template>
