@@ -41,7 +41,7 @@ const shouldRender = computed(() => {
       <div v-if="isReplyEvent" class="text-sm flex gap-1.5 items-center relative">
         <Icon
           :name="ICON__REPLY_CONNECTOR"
-          class="text-muted-foreground shrink-0 h-6 w-12 translate-x-2.5 translate-y-1"
+          class="text-muted-foreground opacity-80 shrink-0 h-6 w-12 translate-x-2.5 translate-y-1"
         />
 
         <div class="ms-1.5 size-3.5 aspect-square">
@@ -68,15 +68,15 @@ const shouldRender = computed(() => {
             <UButton
               :title="replyEventProfile.displayname"
               variant="ghost-inline"
-              class="text-muted-foreground font-medium shrink-0 max-w-1/4 truncate"
+              class="text-muted-foreground font-medium shrink-0 max-w-md items-start line-clamp-1"
             >
-              {{ replyEventProfile.displayname }}
+              <span>{{ replyEventProfile.displayname }}</span>
             </UButton>
           </UProfilePopoverTrigger>
 
           <p
             v-if="!isReplyEventRedacted && replyEvent"
-            class="w-full truncate"
+            class="max-w-1/2 truncate line-clamp-1"
             :class="{
               'italic text-muted-foreground':
                 replyEvent?.isDecryptionFailure() || !replyEventBody || isReplyEventRedacted,
