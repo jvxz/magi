@@ -482,7 +482,7 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
     }
   }
 
-  const subjectName = content.displayname ?? getDisplayNameFallback(subject)
+  const subjectName = content.displayname || getDisplayNameFallback(subject)
   const senderName = getDisplayNameFallback(sender)
 
   const membership = content.membership
@@ -577,7 +577,8 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
   }
 
   // profile changes (membership stayed the same)
-  if (content.displayname !== prev?.displayname) {
+  // null, empty and missing values all mean unset
+  if ((content.displayname || undefined) !== (prev?.displayname || undefined)) {
     if (!content.displayname && prev?.displayname) {
       return {
         data: {
@@ -603,7 +604,7 @@ export function parseMembershipEvent(event: MatrixEvent): MembershipEventContent
   }
 
   // avatar
-  if (prev?.avatar_url !== content.avatar_url) {
+  if ((content.avatar_url || undefined) !== (prev?.avatar_url || undefined)) {
     if (!content.avatar_url && prev?.avatar_url) {
       return {
         data: {
@@ -764,6 +765,16 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
   },
   [EventType.RoomCanonicalAlias]: event => {
     const { alias } = event.getContent<RoomCanonicalAliasEventContent>()
+    const { alias: prevAlias } = event.getPrevContent() as RoomCanonicalAliasEventContent
+
+    // the same event also carries alt_aliases
+    if ((alias || undefined) === (prevAlias || undefined)) {
+      return {
+        icon: ICON__CANONICAL_ALIAS,
+        message: 'Room alternative addresses were updated',
+      }
+    }
+
     return {
       icon: alias ? ICON__CANONICAL_ALIAS : ICON__CANONICAL_ALIAS_REMOVED,
       message: alias ? `Room primary alias was changed to ${mdBold(alias)}` : `Room primary alias was removed`,
@@ -796,9 +807,10 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
   },
   [CustomEventType.PoniesRoomEmotes]: event => {
     const { images, pack } = event.getContent<RoomEmotesEventContent>()
-    const existed = Object.keys(event.getPrevContent()).length > 0
+    const prev = event.getPrevContent() as RoomEmotesEventContent
+    const existed = Object.keys(prev).length > 0
     const deleted = images === undefined && pack === undefined
-    const packName = pack?.display_name ?? event.getStateKey()
+    const packName = (deleted ? prev.pack : pack)?.display_name ?? event.getStateKey()
 
     const suffix = deleted ? 'was deleted' : existed ? 'was updated' : 'was created'
     return {
@@ -810,7 +822,7 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
     const { join_rule } = event.getContent<RoomJoinRulesEventContent>()
     return {
       icon: ICON__JOIN,
-      message: `Room join policy is now ${mdBold(join_rule)}`,
+      message: join_rule ? `Room join policy is now ${mdBold(join_rule)}` : 'Room join policy was changed',
     }
   },
   [EventType.RoomTopic]: event => {
