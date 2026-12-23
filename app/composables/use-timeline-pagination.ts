@@ -238,7 +238,7 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
       }
     }
 
-    for (let step = 0; step < 8 && isArmed(dir, FILL_VIEWPORTS); step++) {
+    while (isArmed(dir, FILL_VIEWPORTS)) {
       const sourceBefore = source.value.length
       const result = await paginate(dir)
 
@@ -429,6 +429,7 @@ export function useTimelinePagination<T>(container: Ref<HTMLElement | null | und
 
     writeScrollTop(el, state.atTail ? el.scrollHeight : row.offsetTop - state.anchorOffset)
     watchScroll()
+    void requestFill('backward', true)
     return true
   }
 
