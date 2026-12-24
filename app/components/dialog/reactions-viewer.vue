@@ -23,7 +23,7 @@ watch(currentRoom, () => (open.value = false))
         </VisuallyHidden>
       </UDialogHeader>
 
-      <TabsRoot :default-value="reactionKeys?.at(0)" class="flex size-full">
+      <TabsRoot :default-value="reactionKeys?.at(0)" activation-mode="automatic" class="flex size-full">
         <TabsList class="flex shrink-0 flex-col gap-1 items-center">
           <RoomEventReactionsViewerItem v-for="key in reactionKeys" :key :reaction="key" :reactors="getReactors(key)" />
         </TabsList>

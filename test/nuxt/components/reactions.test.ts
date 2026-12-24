@@ -54,7 +54,7 @@ describe('reactions', () => {
 
     const reaction = GENERAL__DEFAULT_RECENT_REACTIONS[3]
     const item = findReactionItem(reaction)
-    await item.trigger('mousedown')
+    await item.trigger('click')
     await nextTick()
 
     expect(item.attributes()).toMatchObject({ 'data-state': 'checked', reaction })
