@@ -31,3 +31,9 @@ test-results/
 .pnpm-store/
 
 *.local.md
+
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
