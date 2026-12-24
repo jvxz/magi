@@ -22,11 +22,7 @@ const motionProps: MotionProps = {
 <template>
   <div class="text-sm font-medium flex w-auto items-center justify-center relative">
     <AnimatePresence mode="popLayout" :initial="false">
-      <motion.div v-if="!status.clientState && !showInitializing" key="room" v-bind="motionProps">
-        {{ label }}
-      </motion.div>
-
-      <motion.div v-else-if="showInitializing" key="ready" class="flex gap-2 items-center" v-bind="motionProps">
+      <motion.div v-if="showInitializing" key="ready" class="flex gap-2 items-center" v-bind="motionProps">
         <USpinner class="size-4" />
         <p class="text-sm font-medium">Initializing</p>
       </motion.div>
@@ -49,6 +45,10 @@ const motionProps: MotionProps = {
       >
         <USpinner class="size-4 stroke-orange-900" />
         <p class="text-sm text-orange-400 font-medium">Reconnecting</p>
+      </motion.div>
+
+      <motion.div v-else key="room" v-bind="motionProps">
+        {{ label }}
       </motion.div>
     </AnimatePresence>
   </div>

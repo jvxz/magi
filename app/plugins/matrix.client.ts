@@ -30,12 +30,14 @@ export default defineNuxtPlugin({
 
           status.value.isAuthed = true
           status.value.isDataSynced = true
+          status.value.isServerSynced = true
 
           return
         }
 
         status.value.isStarting = true
         status.value.isDataSynced = false
+        status.value.isServerSynced = false
 
         const authPayload = await idb.get<AuthPayload>('auth')
         if (authPayload) {
@@ -54,12 +56,16 @@ export default defineNuxtPlugin({
       }
     }
 
-    // process isDataSynced status when client changes
+    // process sync status when client changes
     onSync((syncState, _prevState) => {
+      status.value.clientState = syncState
+
       if (syncState === SyncState.Prepared) {
         status.value.isDataSynced = true
         ready.value = true
       }
+
+      if (syncState === SyncState.Syncing) status.value.isServerSynced = true
     })
 
     onLogout(() => logout.executeImmediate())
