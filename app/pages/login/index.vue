@@ -35,7 +35,7 @@ watch(dataUpdatedAt, () => (contextError.value = undefined))
     <template v-for="(flow, i) in flows" :key="i">
       <div v-if="i > 0" class="my-1 flex gap-3 items-center">
         <USeparator class="shrink" />
-        <span class="text-xs text-muted-foreground shrink-0">or</span>
+        <span class="text-xs text-muted-foreground shrink-0">{{ $t('common.or') }}</span>
         <USeparator class="shrink" />
       </div>
 
@@ -49,14 +49,19 @@ watch(dataUpdatedAt, () => (contextError.value = undefined))
             cn('text-center mt-2 text-base w-fit mx-auto', registrationDisabled && 'decoration-line-through opacity-50')
           "
         >
-          Need an account?
-          <UButton :disabled="registrationDisabled" variant="link" as-child class="text-base">
-            <NuxtLink inherit :to="{ name: 'register', query: { ...urlParams } }">Register</NuxtLink>
-          </UButton>
+          <i18n-t keypath="auth.login.need_account" scope="global">
+            <template #register>
+              <UButton :disabled="registrationDisabled" variant="link" as-child class="text-base">
+                <NuxtLink inherit :to="{ name: 'register', query: { ...urlParams } }">{{
+                  $t('auth.register.link')
+                }}</NuxtLink>
+              </UButton>
+            </template>
+          </i18n-t>
         </p>
       </UTooltipTrigger>
 
-      <UTooltipContent> Registrations are disabled on this homeserver. </UTooltipContent>
+      <UTooltipContent>{{ $t('auth.registrations_disabled') }}</UTooltipContent>
     </UTooltipRoot>
   </template>
 </template>

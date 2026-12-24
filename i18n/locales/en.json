@@ -3,5 +3,36 @@
     "preview": {
       "join": "Join room"
     }
+  },
+  "common": {
+    "or": "or"
+  },
+  "auth": {
+    "username": "Username",
+    "password": "Password",
+    "continue_with_sso": "Continue with SSO",
+    "registrations_disabled": "Registrations are disabled on this homeserver.",
+    "pending": {
+      "homeserver_config": "Fetching homeserver config...",
+      "login_flows": "Fetching login flows...",
+      "registration_capability": "Fetching registration capability..."
+    },
+    "login": {
+      "link": "Login",
+      "submit": "Log in",
+      "need_account": "Need an account? {register}"
+    },
+    "register": {
+      "link": "Register",
+      "submit": "Register",
+      "have_account": "Have an account? {login}",
+      "email": "Email",
+      "confirm_password": "Confirm password",
+      "passwords_mismatch": "Passwords do not match",
+      "invalid_email": "Invalid email address",
+      "unsupported_flows": "Magi currently does not support the authentication flows available on this homeserver. Feel free to try a different one",
+      "disabled_title": "Registrations disabled",
+      "disabled_description": "Registrations are disabled on this homeserver. Login instead, or choose a different one"
+    }
   }
 }

@@ -47,7 +47,7 @@ const delegated = reactiveOmit(props, 'class', 'action', 'homeserver')
     data-slot="auth-sso-redirect-button"
     @click="handleClick"
   >
-    <span>Continue with SSO</span>
+    <span>{{ $t('auth.continue_with_sso') }}</span>
     <Icon :name="ICON__SSO" class="size-4" />
   </UButton>
 </template>
