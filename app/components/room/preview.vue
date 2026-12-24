@@ -82,7 +82,7 @@ const { join } = useRoomActions(() => props.roomId)
               @click="join.mutate({ via })"
             >
               <span v-if="isInvited">Accept invite</span>
-              <span v-else>Join room</span>
+              <span v-else>{{ $t('room.preview.join') }}</span>
             </UButton>
           </UTooltipTrigger>
 

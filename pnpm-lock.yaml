@@ -40,7 +40,7 @@ importers:
         version: 2.2.1(@nuxt/schema@5.0.0-alpha.1)(@types/node@25.9.13)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(unstorage@1.17.6(idb-keyval@6.3.0))
       '@nuxt/scripts':
         specifier: 1.4.1
-        version: 1.4.1(0e87dc2290b912a19d7a6674d394d01e)
+        version: 1.4.1(6fb500f56e6a58750c1c0c8dec21e0d7)
       '@nuxtjs/color-mode':
         specifier: 4.2.0
         version: 4.2.0(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
@@ -97,7 +97,7 @@ importers:
         version: 14.4.0(vue@3.6.0-rc.20)
       '@vueuse/nuxt':
         specifier: 14.4.0
-        version: 14.4.0(f069fd9707416beccf202d2cd16e4d45)
+        version: 14.4.0(3728c9093cd097d4acf9e6ce3965d2f1)
       dompurify:
         specifier: 3.4.7
         version: 3.4.7
@@ -136,7 +136,7 @@ importers:
         version: 3.0.26122300
       nuxt:
         specifier: 5.0.0-alpha.1
-        version: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+        version: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       nuxt-security:
         specifier: 2.7.0
         version: 2.7.0(@nuxt/schema@5.0.0-alpha.1)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(supports-color@8.1.1)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
@@ -172,7 +172,7 @@ importers:
         version: 1.6.0(typescript@7.1.2)
       virtua:
         specifier: ^0.54.2
-        version: 0.54.2(vue@3.6.0-rc.20)
+        version: 0.54.2(svelte@5.63.0(@typescript-eslint/types@8.77.0))(vue@3.6.0-rc.20)
       vitest-localstorage-mock:
         specifier: ^0.1.3
         version: 0.1.3(vitest@5.1.2)
@@ -203,7 +203,7 @@ importers:
         version: 1.2.54
       '@nuxt/devtools':
         specifier: ^4.4.0
-        version: 4.4.0(a4b0a77f674997b135ad8a93b8ed3aba)
+        version: 4.4.0(b5b4153b3fb17302bafde44e46eb50f4)
       '@nuxt/eslint':
         specifier: 1.17.0
         version: 1.17.0(@modelcontextprotocol/client@2.5.0)(@modelcontextprotocol/server@2.5.0)(@nuxt/schema@5.0.0-alpha.1)(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))(@vue/compiler-sfc@3.6.0-rc.20)(confbox@0.2.4)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(ocache@0.3.3)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.8)(supports-color@8.1.1)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
@@ -212,7 +212,7 @@ importers:
         version: 1.17.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       '@nuxt/test-utils':
         specifier: ^4.5.0
-        version: 4.5.0(c6c042fc80364ae1e6d0c75bdf09601f)
+        version: 4.5.0(787df94b454f8ac77ace314b709844f1)
       '@regle/nuxt':
         specifier: 1.31.0
         version: 1.31.0(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(valibot@1.6.0(typescript@7.1.2))(vue@3.6.0-rc.20)(zod@4.6.7)
@@ -249,6 +249,9 @@ importers:
       '@vue/test-utils':
         specifier: ^2.6.0
         version: 2.6.0(@vue/compiler-dom@3.6.0-rc.20)(vue@3.6.0-rc.20)
+      '@x18n/cli':
+        specifier: ^0.3.2
+        version: 0.3.2(@typescript-eslint/types@8.77.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(typescript@7.1.2)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -281,7 +284,7 @@ importers:
         version: 6.58.0
       oxfmt:
         specifier: ^0.78.0
-        version: 0.78.0
+        version: 0.78.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       oxlint:
         specifier: ^1.99.0
         version: 1.99.0
@@ -299,16 +302,16 @@ importers:
         version: 7.1.2
       unocss:
         specifier: ^66.15.0
-        version: 66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.0)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)
+        version: 66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.1)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)
       unocss-preset-animations:
         specifier: ^1.3.0
-        version: 1.3.0(@unocss/preset-wind3@66.15.0)(unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.0)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6))
+        version: 1.3.0(@unocss/preset-wind3@66.15.0)(unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.1)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6))
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
       vite-plugin-inspect:
         specifier: ^12.1.0
-        version: 12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+        version: 12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@25.9.13)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.14.6)(vite@8.4.6)
@@ -941,6 +944,11 @@ packages:
   '@clack/prompts@1.9.0':
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
+
+  '@devframes/agentic@1.2.5':
+    resolution: {integrity: sha512-2bVZFxGD7C+U1y0vkesUnLWHtrU3qD/Gq/Ri+aWkpXhDe/0EQ64ODA9gxCqFunUvJZ5z1rFvP1XLRLfUiSpvGg==}
+    peerDependencies:
+      devframe: 1.2.5
 
   '@devframes/agentic@1.5.0':
     resolution: {integrity: sha512-42P0AXE/8a6WtFoLPIEWIe4N2A0T+VvDX8Tb+BRI+AE3SiA/SLJMXYp4HvHPpJOeGY9ZNGWqsx/EO4U6In7ERQ==}
@@ -2176,6 +2184,12 @@ packages:
     cpu: [arm]
     os: [android]
 
+  '@oxc-parser/binding-android-arm-eabi@0.155.0':
+    resolution: {integrity: sha512-A6xv7hDtnTm+xlZ7utn6rRQpRMJHRhVr3gjRGqlx0RUX84mNk0pAsy6YN/wWhuOTkaZhRrrzaLxf0NfbH77j2w==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [android]
+
   '@oxc-parser/binding-android-arm-eabi@0.159.0':
     resolution: {integrity: sha512-9/yHxYVeyVzS3CEilO17axbtudUEmySuCL5x4nRz63nld21u4sdxXNhAOLeLCw/c8puAu9RmMb1+FWpq6jJYeQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2196,6 +2210,12 @@ packages:
 
   '@oxc-parser/binding-android-arm64@0.153.0':
     resolution: {integrity: sha512-9l5rdp2DhRqVriBHsNpu5cEf+hizZ4B58rt93HzyQEBUgZiC6qe2oFpaAAnXGCxHGnQExI1s7S2G0QhFacUZ6w==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [android]
+
+  '@oxc-parser/binding-android-arm64@0.155.0':
+    resolution: {integrity: sha512-T1wWwH9/JI5g7Z4kEQwDOwhToxdDhRyOTklH+uuNpJ16m3MZFmGl+l2rKc0NHQdbVRG2LTOBsNjpW3h1BWytPA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
@@ -2224,6 +2244,12 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@oxc-parser/binding-darwin-arm64@0.155.0':
+    resolution: {integrity: sha512-ZoRB3qJxJ8DWA41jHja+YeB0lLfjBy4T+Kr15vnN1k65X3zbJt3rPZftEwN4Ju4tmA4K/T9dWWD7Z8ewQLnrVA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [darwin]
+
   '@oxc-parser/binding-darwin-arm64@0.159.0':
     resolution: {integrity: sha512-ybQsbjJR9K/vpmUFfpp8mz7gUPVUZRgI4Oci+g0QwKZAh0m5fSzayXvGrrBIIEQwYPa+Q83kvFUluc0RlNZxTg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2244,6 +2270,12 @@ packages:
 
   '@oxc-parser/binding-darwin-x64@0.153.0':
     resolution: {integrity: sha512-hlj80HUQy07/2lYp6rmxH+3u+H2ik3rjLR52CUdPApxmZCNxASDUf/+ykTzAHS/fehftmVMATKvPaWmuLHuasg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [darwin]
+
+  '@oxc-parser/binding-darwin-x64@0.155.0':
+    resolution: {integrity: sha512-vxtL86BtM+IgrpejA86nbTk5j0HKTIMeuaJ1fQciw6p9RfavPtIPjI7gN34owap0yG9txXBaAWpGdxokNwdqIw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
@@ -2272,6 +2304,12 @@ packages:
     cpu: [x64]
     os: [freebsd]
 
+  '@oxc-parser/binding-freebsd-x64@0.155.0':
+    resolution: {integrity: sha512-tN6Ru5e0UVnWaIuiH8jEwnvxuxg7FvhWwSd3oe5oDhOD4ObsSr9/N6WfHLjilUWlPPj65ptwrSDH0Y7lzwTzmw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [freebsd]
+
   '@oxc-parser/binding-freebsd-x64@0.159.0':
     resolution: {integrity: sha512-2m2Ei566aZdgHw1lpdEsYFJyvfTfMfYqZa7FqYSdLAsatNI4uj1G7dt9TuRKzSC8sd870MvIK2j/jBqHwYRo+g==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2292,6 +2330,12 @@ packages:
 
   '@oxc-parser/binding-linux-arm-gnueabihf@0.153.0':
     resolution: {integrity: sha512-paZeUK1GXShl/bOJQET1/8AQxayFeuN4SIWAkgTRxE7ZQwv9uYSB2n0648smygP22N7jcI3zxAm0Z+ALNiIKxg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [linux]
+
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.155.0':
+    resolution: {integrity: sha512-h4ozA5n6L6lwolsz9iwunEhKWnIVbmFRots5QxEix0H6nJ5ICpuDa7PuShuhfpIDFe3+Qvyscioyiv+9g+4Syg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
@@ -2320,6 +2364,12 @@ packages:
     cpu: [arm]
     os: [linux]
 
+  '@oxc-parser/binding-linux-arm-musleabihf@0.155.0':
+    resolution: {integrity: sha512-058/+LardpfuUlsKIvBGk/CYoakEVcMgqYx8GgyUZeOxFWTojYLlCc1Gb60/y21v3esDhHidgiY/Zbq9LpBhaQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [linux]
+
   '@oxc-parser/binding-linux-arm-musleabihf@0.159.0':
     resolution: {integrity: sha512-BMJjs3iDvWef8t/FoBdhF7RpyNTk5Zm/6BveT+6JNsl2FK6jy4zG71T8rfJbYEyP9TRJ7jnm8Glb0O6VeJXIrA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2340,6 +2390,13 @@ packages:
 
   '@oxc-parser/binding-linux-arm64-gnu@0.153.0':
     resolution: {integrity: sha512-oufEhZCX7saeo27Logra8cvBR1jQ/yw2zUI2hHmWw3qA/XYqEW31FOvLQBv7DWN32NjVdlcaP11WBBZTJo4k9g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-arm64-gnu@0.155.0':
+    resolution: {integrity: sha512-nrOt2Y3xIAzu+lSPzH0864ieO+iCCXgoo9qFlGANE8Xh0cQ+RP8Wstfp+/wXN2YCyb98cAGzX0VruKYw7it/jw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -2373,6 +2430,13 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@oxc-parser/binding-linux-arm64-musl@0.155.0':
+    resolution: {integrity: sha512-KYAayyN5hQbJPtGKtRxlyc8XYmyntOplyXSQzTDrmbz7l/GCrzQbSswvyJFBTH1LGtsZrbXOAfN52i/Kz6kLKg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   '@oxc-parser/binding-linux-arm64-musl@0.159.0':
     resolution: {integrity: sha512-7rRQZZZjdr49S7Y550sM2KWTQtLyhz74+l6A8dUgHq0rxqJWt1GHJnZPIVSc5G6dwtPcx39ZUYf8CXmaxIQu3g==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2396,6 +2460,13 @@ packages:
 
   '@oxc-parser/binding-linux-ppc64-gnu@0.153.0':
     resolution: {integrity: sha512-J7+NLwLEzdkKM9cKyPHH/AjXXstWOs98KYgLrPPnO4N9MO8EZRBfPNnBcS3S67uMOBkRpUmCl2FhRnWdQ5CbBA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-ppc64-gnu@0.155.0':
+    resolution: {integrity: sha512-CSuSY5hfjtsBnHXydOj8jiNfS1qHbdPZuPz1YL1cSgK7VmNYP+QlZIbG0BBYYBgX/vYEgZwbG9mBdW4YairZ5w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
@@ -2429,6 +2500,13 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@oxc-parser/binding-linux-riscv64-gnu@0.155.0':
+    resolution: {integrity: sha512-7KCfOQm+Nz2N8trAXbQkal4TQ5756WVEmhm35y816YHvyFnEfVsICsiV5k0pEszNf/fRm4cm2i6i18SJ6/iCWg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
   '@oxc-parser/binding-linux-riscv64-gnu@0.159.0':
     resolution: {integrity: sha512-dd8F9Fv+gYN4S2O53vn+JtMrjZLyiwzdzH6u8iC2zrloDtRBLgJRXWWAZ03gCIoEtAmynoIDCl3HvSZD0sSp6Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2452,6 +2530,13 @@ packages:
 
   '@oxc-parser/binding-linux-riscv64-musl@0.153.0':
     resolution: {integrity: sha512-7L66uql2BhvSz51LwfExjOdn6et/ydTiQxl23VApdKzJhTc3TczA1Qt6VR/UcvlQrL2ZbytIJb447vh7p5wmUw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-parser/binding-linux-riscv64-musl@0.155.0':
+    resolution: {integrity: sha512-JSlhgoK+/g1TGJI5NuADx2+6syhxnQNLCWLXyO5QLFyetomcr/vIxSdiNlmyAv963YXUzCuwAwRG6npZ5xyJ1A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
@@ -2485,6 +2570,13 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@oxc-parser/binding-linux-s390x-gnu@0.155.0':
+    resolution: {integrity: sha512-WFIX+dPokWp64mi434Md3U3lJaTwNxAphvGjpltoyQjGUsdXavOIRrnp9dOS34Hd75HOAwDxAI+YwWOwqmJbtg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
   '@oxc-parser/binding-linux-s390x-gnu@0.159.0':
     resolution: {integrity: sha512-BMvYKECH7wCb70/2xHF8R94jjIX8zG4n58fLkN9wdjTI079x7FOGPd+Gp5dfQ8ouv2pZJZ5p9wA1Kbm0BYMVYw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2508,6 +2600,13 @@ packages:
 
   '@oxc-parser/binding-linux-x64-gnu@0.153.0':
     resolution: {integrity: sha512-Da8Vqs1xdtoDYtEjmozD7wGgJeLBQkMbR0WUBECOSxodyX5DXy8ySlvJWbukyO2Q0+TM9EK+4LT6tbq0jCg4hQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-x64-gnu@0.155.0':
+    resolution: {integrity: sha512-g6xSDC/JpbnVOz5uafMGyK3txBVRFMQTx8opv/yHXGxqV3ZMVl3bf7W8XrSnF68dmy3gM4dgReNryuE53+WkeQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -2541,6 +2640,13 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@oxc-parser/binding-linux-x64-musl@0.155.0':
+    resolution: {integrity: sha512-6/4xlxKlZJWrQ0uwDFPc0H9+xLu7068CKhX3vIDW3SbvP/lVgnVuT5v6dyugeWskWpuxqF/WJ4WKwhxjU3pG2w==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   '@oxc-parser/binding-linux-x64-musl@0.159.0':
     resolution: {integrity: sha512-QTuiVVnxBfelO1dokkRh5scfEkodbvpeiXfgnb7N3196/FIiCwVt44UXwnuU3RI2QjdeLQgr7CfN0SJ0UdvfGg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2564,6 +2670,12 @@ packages:
 
   '@oxc-parser/binding-openharmony-arm64@0.153.0':
     resolution: {integrity: sha512-GoHzpqP5XyPIp9DHokoEdCp+K4UPl/h1neFj1uXnUB3pJYyOQ7NOhFVOttNUgCGcj2eywAvu5cRivTOSq4S10g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [openharmony]
+
+  '@oxc-parser/binding-openharmony-arm64@0.155.0':
+    resolution: {integrity: sha512-tltklL0J0XjDxIRTBXWOBhvc2mitcmES45pIxhwDWfxRyqz7Vkeu0NekTZEIxGE4f/lXgq3vZcjjffteQOVorg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
@@ -2592,6 +2704,12 @@ packages:
     cpu: [arm64]
     os: [win32]
 
+  '@oxc-parser/binding-win32-arm64-msvc@0.155.0':
+    resolution: {integrity: sha512-alAb9TzjatUEsOeoncAziUnfdTDxfyswhalFZ9sC6plUgATIUx2NIZ0+bMn6aJ28AduS1OpG/OAisr/YISn4Ig==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [win32]
+
   '@oxc-parser/binding-win32-arm64-msvc@0.159.0':
     resolution: {integrity: sha512-8Mpnrt5JMCz4YJZsliH2L4LivJ1Go8Z9VEFbjqIHmp7yUO9XMwqqvcetl+uqcBbj9+vTXDLw8GPWhiVLv670fA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2612,6 +2730,12 @@ packages:
 
   '@oxc-parser/binding-win32-ia32-msvc@0.153.0':
     resolution: {integrity: sha512-o1ykUjWncvXX6N5a4KebgLjtD8zRui+f1llMhSGoSC9oP2KOqapRpdwmZ3NcNG0axFouwVKmhGBjd+IhA8BksA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ia32]
+    os: [win32]
+
+  '@oxc-parser/binding-win32-ia32-msvc@0.155.0':
+    resolution: {integrity: sha512-yc5cbSfcGmRv/KpxDFuyk8adEBaWd/9HilWvBbQ4bFbus1V2PUh2mGB2Cfq9rqZTqLeiMT8x0skV+LKp9hOMgQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
@@ -2640,6 +2764,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@oxc-parser/binding-win32-x64-msvc@0.155.0':
+    resolution: {integrity: sha512-8heq6jGq+rfpTDRDjoQiBHw0maQZf3IXkS99pdHQZPoTL5kyF5qyPS0RidUlSdnWDIqxXb5nux7GBD9cT+imUw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [win32]
+
   '@oxc-parser/binding-win32-x64-msvc@0.159.0':
     resolution: {integrity: sha512-cZIw4RN4DvSdFONNCbR3PR7vvfviFnlbU6pflZFXH9ll/fuaPkgcXrQq3DLISmDnZ3E3Vly9zHmIdJgjsD+W0w==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2660,6 +2790,9 @@ packages:
 
   '@oxc-project/types@0.153.0':
     resolution: {integrity: sha512-jSNrRIyvPVLL5E1z/tS5zLAprosGz/FuI1PWwEOz59j3E4TTTzSpqKb/RDGqJhhW0QHYISGXxq582wGx6T11Tw==}
+
+  '@oxc-project/types@0.155.0':
+    resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
 
   '@oxc-project/types@0.159.0':
     resolution: {integrity: sha512-QWjWhxheluOJ82kDHNyps00UvRpQCtI34B5A/SzpgQycUD/79FuvT4I0aQIfE/bdPwKmX4QPftnywFBH6FxJhQ==}
@@ -3536,6 +3669,11 @@ packages:
   '@surma/rollup-plugin-off-main-thread@2.2.3':
     resolution: {integrity: sha512-lR8q/9W7hZpMWweNiAKU7NQerBnzQQLvi8qnTDU/fxItPhtZVMbPV3lbCwjhIlNBe9Bbr5V+KHshvWmVSG9cxQ==}
 
+  '@sveltejs/acorn-typescript@1.0.13':
+    resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
+    peerDependencies:
+      acorn: ^8.9.0
+
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
 
@@ -4405,6 +4543,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@valibot/to-json-schema@1.8.1':
+    resolution: {integrity: sha512-7/3ZZ22mE29z7Y+TPg0xW5/KhvZtTEhgRDBwA4PfxUKRaJBXH+01UO5yJci7YdSlN4Pkej4sehQPaZgEnoDq+A==}
+    peerDependencies:
+      valibot: ^1.5.0
+
   '@vite-pwa/nuxt@1.1.1':
     resolution: {integrity: sha512-8RkdxNJ3NubtwmS96bPVvDclFmysH3VADKWqlaBaUu6PLsoHM3Wq7ThdYBsAT6EpqzWS+iFC2SF6lkJ4xDhKLA==}
     peerDependencies:
@@ -4717,6 +4860,25 @@ packages:
   '@webassemblyjs/wast-printer@1.14.1':
     resolution: {integrity: sha512-kPSSXE6De1XOR820C90RIo2ogvZG+c3KiHzqUoO/F34Y2shGzesfqv7o57xrxovZJH/MetF5UjroJ/R/3isoiw==}
 
+  '@x18n/builtins@0.3.2':
+    resolution: {integrity: sha512-yztvlqiJpx+rOd1BlVhNlC5Mm7EckV5R7SPHh49MiEZ36C8PZbIuff36h+Obd3oeEdXcoQb/71HOPqpXPRqq7w==}
+
+  '@x18n/cli@0.3.2':
+    resolution: {integrity: sha512-2p7qYX3C3Ix2Bq7FBcv4SBqd+VSVpLMQ+cqst+QIU5MEtG8i2/RzvKjJ8MvN+fL0MEcW38j14t0Z/YeMZbN2IQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@x18n/core@0.3.2':
+    resolution: {integrity: sha512-9gwkDQm4ueygqRLFYtIzusdtw4nziAiTWbCN2httfXxfd+OG773Ri/b/0Lh3PSyTPvb1sqP4byvmv9MIIbT3DA==}
+
+  '@x18n/node@0.3.2':
+    resolution: {integrity: sha512-0JWw5KSgYbra0vLmcA4mQ9VgREdcK1Kb1+Nrs7UicV0aHaGV8/XsqtyR+Y+FquIZ6/vZcfBzNoTSUfrvxNiUMg==}
+    engines: {node: '>=22'}
+
+  '@x18n/ui@0.3.2':
+    resolution: {integrity: sha512-Lh54Po5jUpovItjQ7jSbTi2kiHumRRH0TYortQWHSEw1ZDKTCTeBPdTHw00NtF+4FSNkmZRbuMWbceMG0k5mjg==}
+    engines: {node: '>=22'}
+
   '@xtuc/ieee754@1.2.0':
     resolution: {integrity: sha512-DX8nKgqcGwsc0eJSqYt5lwP4DH5FlHnmuWWBRy7X0NcaGR0ZtuyeESgMwTYVEtxmsNGY+qit4QYT/MIYTOTPeA==}
 
@@ -4790,6 +4952,10 @@ packages:
     resolution: {integrity: sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==}
     engines: {node: '>=10'}
 
+  aria-query@5.3.1:
+    resolution: {integrity: sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g==}
+    engines: {node: '>= 0.4'}
+
   array-buffer-byte-length@1.0.2:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
@@ -4818,6 +4984,10 @@ packages:
 
   available-typed-arrays@1.0.7:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
+    engines: {node: '>= 0.4'}
+
+  axobject-query@4.1.0:
+    resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
     engines: {node: '>= 0.4'}
 
   babel-plugin-polyfill-corejs2@0.4.17:
@@ -5553,6 +5723,9 @@ packages:
       jiti:
         optional: true
 
+  esm-env@1.2.2:
+    resolution: {integrity: sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==}
+
   espree@10.4.0:
     resolution: {integrity: sha512-j6PAQ2uUr79PZhBjP5C5fhl8e39FmRnOjsD5lGnWrFU8i2G776tBK7+nP8KuQUTTyAZUwfQqXAgrVH5MbH9CYQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -5564,6 +5737,14 @@ packages:
   esquery@1.7.0:
     resolution: {integrity: sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==}
     engines: {node: '>=0.10'}
+
+  esrap@2.4.2:
+    resolution: {integrity: sha512-WpVZsWnSheHBy+fGrO/0duwnbe6ODZH1QyBbjupreSCJGojaBWRncrq+HVeIJ8eHQjEwSJg9hC4yPJyNVOrpqg==}
+    peerDependencies:
+      '@typescript-eslint/types': ^8.2.0
+    peerDependenciesMeta:
+      '@typescript-eslint/types':
+        optional: true
 
   esrecurse@4.3.0:
     resolution: {integrity: sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==}
@@ -6190,6 +6371,9 @@ packages:
     resolution: {integrity: sha512-l4RyHgRqGN4Y3+9JHVrNqO+tN0rV5My76uW5/nuO4K1b6vw5G8d/cmFjP9tRfEsdhZNt0IFdZuK/c2Vr4Nb+Qg==}
     engines: {node: '>=0.10.0'}
 
+  is-reference@3.0.3:
+    resolution: {integrity: sha512-ixkJoqQvAP88E6wLydLGGqCJsrFUnqoH6HnaczB8XmDH1oaWU+xxdptvikTgaEhtZ53Ky6YXiBuUI2WXLMCwjw==}
+
   is-regex@1.2.1:
     resolution: {integrity: sha512-MjYsKHO5O7mCsmRGxWcLWheFqN9DJ/2TmngvjKXihe6efViPqc274+Fx/4fYj/r03+ESvBdTXK0V6tA3rgez1g==}
     engines: {node: '>= 0.4'}
@@ -6463,6 +6647,9 @@ packages:
   local-pkg@2.0.0:
     resolution: {integrity: sha512-xvTNwM27EpU+fkLSpo33Pq/nm8m5zNf0aU/hF4W4ZM9RHQjVZa5KTmmXIzEzVsdI09NOUqj0djHhTv96sUowSQ==}
     engines: {node: '>=20.19.0'}
+
+  locate-character@3.0.0:
+    resolution: {integrity: sha512-SW13ws7BjaeJ6p7Q6CO2nchbYEc3X3J6WrmTTDto7yMPqVSZTUyY5Tjbid+Ab8gLnATtygYtiDIJGQRRn2ZOiA==}
 
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
@@ -6943,6 +7130,10 @@ packages:
 
   oxc-parser@0.153.0:
     resolution: {integrity: sha512-cEnpyyV1OJRXv++SFNw0z8i+2o/cr88rVLaOYJafELDoHM5yHvCAbwGRLvxuany6SNLcbblSMUyZaGzH+quSYg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
+  oxc-parser@0.155.0:
+    resolution: {integrity: sha512-C/ReSf1JUFukK/zvk6jhcNibSssvas5+ktIzK7fbKVd3CedWe59C3QwHEOrEZj/4Rt9+xg0Jeis/Jv1F/KM1mw==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   oxc-parser@0.159.0:
@@ -7595,6 +7786,10 @@ packages:
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
+
+  svelte@5.63.0:
+    resolution: {integrity: sha512-tCXMsu5zRW6DY8VEoHUhC+FQrrq9zNWW0/TijEaP4RJVYildSl2M5MwWtYyE+NPBS45/sI571jeT6OGDH5Ts5Q==}
+    engines: {node: '>=18'}
 
   synckit@0.11.13:
     resolution: {integrity: sha512-eNRKgb3z66Yp3D2CixVujOUvXLFUTij/zVnV8KRyvFdQwpz7I5DS8UfRkTeLzb64u+dkzDSdelE24izu+zSSUg==}
@@ -8464,10 +8659,6 @@ packages:
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
 
-  webpack-sources@3.6.0:
-    resolution: {integrity: sha512-EIMmPVvNI0CYXyRPp34F2Qk7W37/BZVZIofS6LAUnrNjCVahS+hO4mxwFJDjQjODTGZDtVzLYoN2+1dYkhk9qA==}
-    engines: {node: '>=10.13.0'}
-
   webpack-sources@3.8.1:
     resolution: {integrity: sha512-OjcooOB+EABwfODAWGMN+SU8RLET9q1maeasrRq1gHprkMwRV0N6xwEOrZsHyZPuNFBaY6StBn9TZUIOgXPHig==}
     engines: {node: '>=10.13.0'}
@@ -8621,6 +8812,9 @@ packages:
 
   zigpty@0.2.1:
     resolution: {integrity: sha512-MR9JqJx2wf5f4wz8zpx050AlqrmWeIW+1h0SO5iEyhG3HFRjY5luC3szS2ux2EGuPjE5OU9ZAuiCBeMWBTrqZw==}
+
+  zimmerframe@1.1.5:
+    resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
@@ -9420,6 +9614,18 @@ snapshots:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.1
+
+  '@devframes/agentic@1.2.5(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)':
+    dependencies:
+      '@modelcontextprotocol/client': 2.5.0
+      '@modelcontextprotocol/server': 2.5.0
+      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.3)(srvx@1.0.11)
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      pathe: 2.0.3
+    transitivePeerDependencies:
+      - cac
+      - crossws
+      - ocache
 
   '@devframes/agentic@1.5.0(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)':
     dependencies:
@@ -10299,15 +10505,15 @@ snapshots:
     optionalDependencies:
       nitro: 3.0.26122300
 
-  '@nuxt/devtools-onboard@4.4.0(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))':
+  '@nuxt/devtools-onboard@4.4.0(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))':
     dependencies:
       '@devframes/hub-ui-onboard': 1.4.0
       '@nuxt/kit': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
       pkg-types: 2.4.0
     optionalDependencies:
-      '@nuxt/devtools': 4.4.0(a4b0a77f674997b135ad8a93b8ed3aba)
+      '@nuxt/devtools': 4.4.0(b5b4153b3fb17302bafde44e46eb50f4)
 
-  '@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba)':
+  '@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4)':
     dependencies:
       '@devframes/hub': 1.4.0(@devframes/agentic@1.5.0)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)
       '@devframes/plugin-assets': 1.5.0(cac@7.1.0)(devframe@1.4.0)(vite@8.4.6)
@@ -10336,11 +10542,11 @@ snapshots:
       unplugin: 3.7.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       verkit: 0.5.0
       vite: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
-      vite-plugin-vue-devtools: 9.0.0-rc.6(@vitejs/devtools@0.9.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      vite-plugin-vue-devtools: 9.0.0-rc.6(@vitejs/devtools@0.9.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
       vite-plugin-vue-tracer: 1.7.0(vite@8.4.6)(vue@3.6.0-rc.20)
     optionalDependencies:
       nitro: 3.0.26122300
-      vite-plugin-inspect: 12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      vite-plugin-inspect: 12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@devframes/hub-ui'
@@ -10890,12 +11096,12 @@ snapshots:
       - vite
       - webpack
 
-  '@nuxt/nitro-server@5.0.0-alpha.1(2644c4e6fca0a523461793bf72c0156b)':
+  '@nuxt/nitro-server@5.0.0-alpha.1(8f8fc291ddefa66746ab7a66217d5a45)':
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
       '@nuxt/kit': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
       '@nuxt/nitro-compat': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(acorn@8.18.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(mlly@1.8.2)(nitro@3.0.26122300)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
-      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
+      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       consola: 3.4.2
       defu: 6.1.7
       destr: 2.0.5
@@ -10910,7 +11116,7 @@ snapshots:
       mocked-exports: 0.1.1
       my-bad: 1.3.1(vite@8.4.6)
       nostics: 1.4.0
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       ofetch: 2.0.0-alpha.3
       ohash: 2.0.12
       pathe: 2.0.3
@@ -10965,7 +11171,7 @@ snapshots:
     dependencies:
       pkg-types: 2.4.0
 
-  '@nuxt/scripts@1.4.1(0e87dc2290b912a19d7a6674d394d01e)':
+  '@nuxt/scripts@1.4.1(6fb500f56e6a58750c1c0c8dec21e0d7)':
     dependencies:
       '@nuxt/devtools-kit': 3.4.4(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.164.0)(rolldown@1.6.0)(unplugin@3.7.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)
       '@nuxt/kit': 4.7.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.164.0)(rolldown@1.6.0)(unplugin@3.7.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
@@ -10976,7 +11182,7 @@ snapshots:
       h3: 1.15.11
       lru-cache: 11.5.3
       magic-string: 1.4.5
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       ofetch: 1.5.1
       ohash: 2.0.12
       oxc-parser: 0.164.0
@@ -10992,7 +11198,7 @@ snapshots:
       unstorage: 1.17.6(idb-keyval@6.3.0)
       valibot: 1.6.0(typescript@7.1.2)
     optionalDependencies:
-      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
+      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -11041,7 +11247,7 @@ snapshots:
       rc9: 3.1.0
       std-env: 4.3.0
 
-  '@nuxt/test-utils@4.5.0(c6c042fc80364ae1e6d0c75bdf09601f)':
+  '@nuxt/test-utils@4.5.0(787df94b454f8ac77ace314b709844f1)':
     dependencies:
       '@clack/prompts': 1.9.0
       '@nuxt/devtools-kit': 3.4.4(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.7.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)
@@ -11070,7 +11276,7 @@ snapshots:
       '@vue/test-utils': 2.6.0(@vue/compiler-dom@3.6.0-rc.20)(vue@3.6.0-rc.20)
       h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
       happy-dom: 20.14.6
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       playwright-core: 1.66.1
       vite: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@25.9.13)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.14.6)(vite@8.4.6)
@@ -11093,7 +11299,7 @@ snapshots:
       - unloader
       - webpack
 
-  '@nuxt/vite-builder@5.0.0-alpha.1(92b2eaf0ab3671249b5afad4bef7bf62)':
+  '@nuxt/vite-builder@5.0.0-alpha.1(a38b9a81be31397752a5e5361489a822)':
     dependencies:
       '@nuxt/kit': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
       '@vitejs/plugin-vue': 6.1.2(vite@8.4.6)(vue@3.6.0-rc.20)
@@ -11109,7 +11315,7 @@ snapshots:
       knitwork: 1.3.0
       mocked-exports: 0.1.1
       my-bad: 1.3.1(vite@8.4.6)
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       pathe: 2.0.3
       pkg-types: 2.4.0
       rolldown: 1.6.0
@@ -11155,14 +11361,14 @@ snapshots:
       - vue-tsc
       - yaml
 
-  '@nuxt/vite-server@5.0.0-alpha.1(837236d8afdf1650555558809f0dbad6)':
+  '@nuxt/vite-server@5.0.0-alpha.1(0676a6e3732e515bafcd15857b1f0dc1)':
     dependencies:
       '@nuxt/kit': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
       defu: 6.1.7
       exsolve: 1.3.1
       mocked-exports: 0.1.1
       my-bad: 1.3.1(vite@8.4.6)
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       pathe: 2.0.3
       rou3: 1.0.0
       srvx: 1.0.11
@@ -11262,6 +11468,9 @@ snapshots:
   '@oxc-parser/binding-android-arm-eabi@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-android-arm-eabi@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-android-arm-eabi@0.159.0':
     optional: true
 
@@ -11272,6 +11481,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-android-arm64@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-android-arm64@0.155.0':
     optional: true
 
   '@oxc-parser/binding-android-arm64@0.159.0':
@@ -11286,6 +11498,9 @@ snapshots:
   '@oxc-parser/binding-darwin-arm64@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-darwin-arm64@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-darwin-arm64@0.159.0':
     optional: true
 
@@ -11296,6 +11511,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-darwin-x64@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-darwin-x64@0.155.0':
     optional: true
 
   '@oxc-parser/binding-darwin-x64@0.159.0':
@@ -11310,6 +11528,9 @@ snapshots:
   '@oxc-parser/binding-freebsd-x64@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-freebsd-x64@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-freebsd-x64@0.159.0':
     optional: true
 
@@ -11320,6 +11541,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-linux-arm-gnueabihf@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.155.0':
     optional: true
 
   '@oxc-parser/binding-linux-arm-gnueabihf@0.159.0':
@@ -11334,6 +11558,9 @@ snapshots:
   '@oxc-parser/binding-linux-arm-musleabihf@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-linux-arm-musleabihf@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-linux-arm-musleabihf@0.159.0':
     optional: true
 
@@ -11344,6 +11571,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-linux-arm64-gnu@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm64-gnu@0.155.0':
     optional: true
 
   '@oxc-parser/binding-linux-arm64-gnu@0.159.0':
@@ -11358,6 +11588,9 @@ snapshots:
   '@oxc-parser/binding-linux-arm64-musl@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-linux-arm64-musl@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-linux-arm64-musl@0.159.0':
     optional: true
 
@@ -11368,6 +11601,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-linux-ppc64-gnu@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-ppc64-gnu@0.155.0':
     optional: true
 
   '@oxc-parser/binding-linux-ppc64-gnu@0.159.0':
@@ -11382,6 +11618,9 @@ snapshots:
   '@oxc-parser/binding-linux-riscv64-gnu@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-linux-riscv64-gnu@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-linux-riscv64-gnu@0.159.0':
     optional: true
 
@@ -11392,6 +11631,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-linux-riscv64-musl@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-riscv64-musl@0.155.0':
     optional: true
 
   '@oxc-parser/binding-linux-riscv64-musl@0.159.0':
@@ -11406,6 +11648,9 @@ snapshots:
   '@oxc-parser/binding-linux-s390x-gnu@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-linux-s390x-gnu@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-linux-s390x-gnu@0.159.0':
     optional: true
 
@@ -11416,6 +11661,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-linux-x64-gnu@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-x64-gnu@0.155.0':
     optional: true
 
   '@oxc-parser/binding-linux-x64-gnu@0.159.0':
@@ -11430,6 +11678,9 @@ snapshots:
   '@oxc-parser/binding-linux-x64-musl@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-linux-x64-musl@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-linux-x64-musl@0.159.0':
     optional: true
 
@@ -11440,6 +11691,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-openharmony-arm64@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-openharmony-arm64@0.155.0':
     optional: true
 
   '@oxc-parser/binding-openharmony-arm64@0.159.0':
@@ -11454,6 +11708,9 @@ snapshots:
   '@oxc-parser/binding-win32-arm64-msvc@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-win32-arm64-msvc@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-win32-arm64-msvc@0.159.0':
     optional: true
 
@@ -11464,6 +11721,9 @@ snapshots:
     optional: true
 
   '@oxc-parser/binding-win32-ia32-msvc@0.153.0':
+    optional: true
+
+  '@oxc-parser/binding-win32-ia32-msvc@0.155.0':
     optional: true
 
   '@oxc-parser/binding-win32-ia32-msvc@0.159.0':
@@ -11478,6 +11738,9 @@ snapshots:
   '@oxc-parser/binding-win32-x64-msvc@0.153.0':
     optional: true
 
+  '@oxc-parser/binding-win32-x64-msvc@0.155.0':
+    optional: true
+
   '@oxc-parser/binding-win32-x64-msvc@0.159.0':
     optional: true
 
@@ -11488,6 +11751,8 @@ snapshots:
     optional: true
 
   '@oxc-project/types@0.153.0': {}
+
+  '@oxc-project/types@0.155.0': {}
 
   '@oxc-project/types@0.159.0': {}
 
@@ -12042,6 +12307,10 @@ snapshots:
       json5: 2.2.3
       magic-string: 0.25.9
       string.prototype.matchall: 4.0.12
+
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.18.0)':
+    dependencies:
+      acorn: 8.18.0
 
   '@swc/helpers@0.5.23':
     dependencies:
@@ -12647,14 +12916,14 @@ snapshots:
 
   '@ungap/structured-clone@1.3.1': {}
 
-  '@unhead/bundler@3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(unhead@3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))':
+  '@unhead/bundler@3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(unhead@3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))':
     dependencies:
       magic-string: 1.5.3
       oxc-walker: 1.1.1(@oxc-project/types@0.164.0)(oxc-parser@0.159.0)(rolldown@1.6.0)
       unhead: 3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       unplugin: 3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
     optionalDependencies:
-      '@vitejs/devtools-kit': 0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      '@vitejs/devtools-kit': 0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
       lightningcss: 1.33.0
       oxc-parser: 0.159.0
       rolldown: 1.6.0
@@ -12669,9 +12938,9 @@ snapshots:
       - rollup
       - unloader
 
-  '@unhead/vue@3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))':
+  '@unhead/vue@3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))':
     dependencies:
-      '@unhead/bundler': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(unhead@3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
+      '@unhead/bundler': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(unhead@3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       unhead: 3.5.5(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       unplugin: 3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       vue: 3.6.0-rc.20
@@ -12774,6 +13043,26 @@ snapshots:
       '@unocss/preset-mini': 66.15.0
       '@unocss/rule-utils': 66.15.0
       devframe: 1.2.6(cac@7.1.0)(ocache@0.3.3)(srvx@1.0.11)
+      magic-string: 1.5.3
+      tinyglobby: 0.2.17
+      unplugin-utils: 0.3.2
+    optionalDependencies:
+      vite: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@devframes/agentic'
+      - cac
+      - ocache
+      - srvx
+
+  '@unocss/inspector@66.15.0(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)':
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@unocss/autocomplete': 66.15.0
+      '@unocss/config': 66.15.0
+      '@unocss/core': 66.15.0
+      '@unocss/preset-mini': 66.15.0
+      '@unocss/rule-utils': 66.15.0
+      devframe: 1.2.6(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)
       magic-string: 1.5.3
       tinyglobby: 0.2.17
       unplugin-utils: 0.3.2
@@ -12942,6 +13231,24 @@ snapshots:
       - ocache
       - srvx
 
+  '@unocss/vite@66.15.0(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)':
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@unocss/config': 66.15.0
+      '@unocss/core': 66.15.0
+      '@unocss/inspector': 66.15.0(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      chokidar: 5.0.0
+      magic-string: 1.5.3
+      pathe: 2.0.3
+      tinyglobby: 0.2.17
+      unplugin-utils: 0.3.2
+      vite: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@devframes/agentic'
+      - cac
+      - ocache
+      - srvx
+
   '@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
@@ -13036,6 +13343,10 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
+  '@valibot/to-json-schema@1.8.1(valibot@1.6.0(typescript@7.1.2))':
+    dependencies:
+      valibot: 1.6.0(typescript@7.1.2)
+
   '@vite-pwa/nuxt@1.1.1(magicast@0.5.5)(supports-color@8.1.1)(vite@8.4.6)(workbox-build@7.4.0(supports-color@8.1.1))(workbox-window@7.4.1)':
     dependencies:
       '@nuxt/kit': 3.21.11(magicast@0.5.5)
@@ -13049,11 +13360,11 @@ snapshots:
       - workbox-build
       - workbox-window
 
-  '@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)':
+  '@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)':
     dependencies:
       '@devframes/hub': 1.4.0(@devframes/agentic@1.5.0)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)
       '@devframes/json-render': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.5.0)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3))(cac@7.1.0)(devframe@1.4.0)
-      devframe: 1.4.0(cac@7.1.0)(ocache@0.3.3)(srvx@1.0.11)
+      devframe: 1.4.0(@devframes/agentic@1.5.0)(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)
       local-pkg: 1.2.1
       nostics: 1.4.0
       package-manager-detector: 1.9.0
@@ -13313,8 +13624,8 @@ snapshots:
 
   '@vue/content-mapper@https://github.com/jvxz/vue-language-tools/releases/download/v4.0.0-alpha.6-jvxz.2/vue-content-mapper-4.0.0-alpha.6.tgz(typescript@7.1.2)':
     dependencies:
-      '@vue/compiler-dom': 3.5.46
-      '@vue/shared': 3.5.47
+      '@vue/compiler-dom': 3.5.48
+      '@vue/shared': 3.5.48
       alien-signals: 3.2.1
       muggle-string: 1.0.6
       path-browserify: 1.0.1
@@ -13425,13 +13736,13 @@ snapshots:
 
   '@vueuse/metadata@15.1.0': {}
 
-  '@vueuse/nuxt@14.4.0(f069fd9707416beccf202d2cd16e4d45)':
+  '@vueuse/nuxt@14.4.0(3728c9093cd097d4acf9e6ce3965d2f1)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
       '@vueuse/core': 14.4.0(vue@3.6.0-rc.20)
       '@vueuse/metadata': 14.4.0
       local-pkg: 1.2.1
-      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
+      nuxt: 5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1)
       vue: 3.6.0-rc.20
     transitivePeerDependencies:
       - '@nuxt/schema'
@@ -13529,6 +13840,74 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@xtuc/long': 4.2.2
 
+  '@x18n/builtins@0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)':
+    dependencies:
+      '@vue/compiler-core': 3.5.48
+      '@x18n/core': 0.3.2(typescript@7.1.2)
+      json5: 2.2.3
+      jsonc-parser: 3.3.1
+      oxc-parser: 0.155.0
+      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - '@typescript-eslint/types'
+      - typescript
+
+  '@x18n/cli@0.3.2(@typescript-eslint/types@8.77.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(typescript@7.1.2)':
+    dependencies:
+      '@x18n/builtins': 0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)
+      '@x18n/core': 0.3.2(typescript@7.1.2)
+      '@x18n/node': 0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)
+      '@x18n/ui': 0.3.2(@typescript-eslint/types@8.77.0)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(typescript@7.1.2)
+      cac: 7.1.1
+      devframe: 1.4.0(@devframes/agentic@1.5.0)(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)
+      nostics: 1.4.0
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - '@devframes/agentic'
+      - '@typescript-eslint/types'
+      - crossws
+      - ocache
+      - srvx
+      - typescript
+
+  '@x18n/core@0.3.2(typescript@7.1.2)':
+    dependencies:
+      nostics: 1.4.0
+      valibot: 1.6.0(typescript@7.1.2)
+    transitivePeerDependencies:
+      - typescript
+
+  '@x18n/node@0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)':
+    dependencies:
+      '@x18n/builtins': 0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)
+      '@x18n/core': 0.3.2(typescript@7.1.2)
+      chokidar: 6.0.1
+      ignore: 7.0.18
+      jiti: 2.7.0
+      jsonc-parser: 3.3.1
+      tinyglobby: 0.2.17
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - '@typescript-eslint/types'
+      - typescript
+
+  '@x18n/ui@0.3.2(@typescript-eslint/types@8.77.0)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(typescript@7.1.2)':
+    dependencies:
+      '@devframes/agentic': 1.2.5(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)
+      '@valibot/to-json-schema': 1.8.1(valibot@1.6.0(typescript@7.1.2))
+      '@x18n/builtins': 0.3.2(@typescript-eslint/types@8.77.0)(typescript@7.1.2)
+      '@x18n/core': 0.3.2(typescript@7.1.2)
+      devframe: 1.4.0(@devframes/agentic@1.2.5)(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)
+      valibot: 1.6.0(typescript@7.1.2)
+    transitivePeerDependencies:
+      - '@typescript-eslint/types'
+      - cac
+      - crossws
+      - ocache
+      - srvx
+      - typescript
+
   '@xtuc/ieee754@1.2.0': {}
 
   '@xtuc/long@4.2.2': {}
@@ -13589,6 +13968,8 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
+  aria-query@5.3.1: {}
+
   array-buffer-byte-length@1.0.2:
     dependencies:
       call-bound: 1.0.4
@@ -13621,6 +14002,8 @@ snapshots:
   available-typed-arrays@1.0.7:
     dependencies:
       possible-typed-array-names: 1.1.0
+
+  axobject-query@4.1.0: {}
 
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
@@ -13948,6 +14331,31 @@ snapshots:
       pathe: 2.0.3
     optionalDependencies:
       cac: 7.1.0
+    transitivePeerDependencies:
+      - ocache
+      - srvx
+
+  devframe@1.2.6(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11):
+    dependencies:
+      crossws: 0.4.17(srvx@1.0.11)
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      nostics: 1.4.0
+      pathe: 2.0.3
+    optionalDependencies:
+      cac: 7.1.1
+    transitivePeerDependencies:
+      - ocache
+      - srvx
+
+  devframe@1.4.0(@devframes/agentic@1.2.5)(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11):
+    dependencies:
+      crossws: 0.4.17(srvx@1.0.11)
+      h3: 2.1.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)
+      nostics: 1.4.0
+      pathe: 2.0.3
+    optionalDependencies:
+      '@devframes/agentic': 1.2.5(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(devframe@1.4.0)(ocache@0.3.3)
+      cac: 7.1.1
     transitivePeerDependencies:
       - ocache
       - srvx
@@ -14502,6 +14910,8 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  esm-env@1.2.2: {}
+
   espree@10.4.0:
     dependencies:
       acorn: 8.18.0
@@ -14517,6 +14927,12 @@ snapshots:
   esquery@1.7.0:
     dependencies:
       estraverse: 5.3.0
+
+  esrap@2.4.2(@typescript-eslint/types@8.77.0):
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
+    optionalDependencies:
+      '@typescript-eslint/types': 8.77.0
 
   esrecurse@4.3.0:
     dependencies:
@@ -15092,6 +15508,10 @@ snapshots:
 
   is-obj@1.0.1: {}
 
+  is-reference@3.0.3:
+    dependencies:
+      '@types/estree': 1.0.10
+
   is-regex@1.2.1:
     dependencies:
       call-bound: 1.0.4
@@ -15334,6 +15754,8 @@ snapshots:
       mlly: 1.8.2
       pkg-types: 2.4.0
       quansync: 1.0.0
+
+  locate-character@3.0.0: {}
 
   locate-path@6.0.0:
     dependencies:
@@ -15954,19 +16376,19 @@ snapshots:
       - rolldown
       - unplugin
 
-  nuxt@5.0.0-alpha.1(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1):
+  nuxt@5.0.0-alpha.1(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@oxc-project/types@0.164.0)(@types/node@25.9.13)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(@vitejs/devtools@0.9.2)(acorn@8.18.0)(chokidar@6.0.1)(confbox@0.3.2)(dotenv@17.4.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(giget@3.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nitro@3.0.26122300)(optionator@0.9.4)(oxc-parser@0.159.0)(oxlint@1.99.0)(rolldown@1.6.0)(rollup@4.68.8)(terser@5.51.2)(typescript@7.1.2)(vite@8.4.6)(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.20)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))(yaml@2.9.1):
     dependencies:
       '@dxup/nuxt': 0.5.13(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       '@jridgewell/trace-mapping': 0.3.31
       '@nuxt/cli': 4.2.0(@nuxt/schema@5.0.0-alpha.1)(jiti@2.7.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(vite@8.4.6)
-      '@nuxt/devtools-onboard': 4.4.0(@nuxt/devtools@4.4.0(a4b0a77f674997b135ad8a93b8ed3aba))(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))
+      '@nuxt/devtools-onboard': 4.4.0(@nuxt/devtools@4.4.0(b5b4153b3fb17302bafde44e46eb50f4))(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))
       '@nuxt/kit': 5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))
-      '@nuxt/nitro-server': 5.0.0-alpha.1(2644c4e6fca0a523461793bf72c0156b)
+      '@nuxt/nitro-server': 5.0.0-alpha.1(8f8fc291ddefa66746ab7a66217d5a45)
       '@nuxt/schema': 5.0.0-alpha.1
       '@nuxt/telemetry': 2.9.2(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))
-      '@nuxt/vite-builder': 5.0.0-alpha.1(92b2eaf0ab3671249b5afad4bef7bf62)
-      '@nuxt/vite-server': 5.0.0-alpha.1(837236d8afdf1650555558809f0dbad6)
-      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
+      '@nuxt/vite-builder': 5.0.0-alpha.1(a38b9a81be31397752a5e5361489a822)
+      '@nuxt/vite-server': 5.0.0-alpha.1(0676a6e3732e515bafcd15857b1f0dc1)
+      '@unhead/vue': 3.5.5(@oxc-project/types@0.164.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6))(lightningcss@1.33.0)(oxc-parser@0.159.0)(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(vue@3.6.0-rc.20)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       '@vue/shared': 3.5.48
       clickable-path: 0.1.1
       compatx: 0.2.0
@@ -16183,6 +16605,30 @@ snapshots:
       '@oxc-parser/binding-win32-ia32-msvc': 0.153.0
       '@oxc-parser/binding-win32-x64-msvc': 0.153.0
 
+  oxc-parser@0.155.0:
+    dependencies:
+      '@oxc-project/types': 0.155.0
+    optionalDependencies:
+      '@oxc-parser/binding-android-arm-eabi': 0.155.0
+      '@oxc-parser/binding-android-arm64': 0.155.0
+      '@oxc-parser/binding-darwin-arm64': 0.155.0
+      '@oxc-parser/binding-darwin-x64': 0.155.0
+      '@oxc-parser/binding-freebsd-x64': 0.155.0
+      '@oxc-parser/binding-linux-arm-gnueabihf': 0.155.0
+      '@oxc-parser/binding-linux-arm-musleabihf': 0.155.0
+      '@oxc-parser/binding-linux-arm64-gnu': 0.155.0
+      '@oxc-parser/binding-linux-arm64-musl': 0.155.0
+      '@oxc-parser/binding-linux-ppc64-gnu': 0.155.0
+      '@oxc-parser/binding-linux-riscv64-gnu': 0.155.0
+      '@oxc-parser/binding-linux-riscv64-musl': 0.155.0
+      '@oxc-parser/binding-linux-s390x-gnu': 0.155.0
+      '@oxc-parser/binding-linux-x64-gnu': 0.155.0
+      '@oxc-parser/binding-linux-x64-musl': 0.155.0
+      '@oxc-parser/binding-openharmony-arm64': 0.155.0
+      '@oxc-parser/binding-win32-arm64-msvc': 0.155.0
+      '@oxc-parser/binding-win32-ia32-msvc': 0.155.0
+      '@oxc-parser/binding-win32-x64-msvc': 0.155.0
+
   oxc-parser@0.159.0:
     dependencies:
       '@oxc-project/types': 0.159.0
@@ -16317,7 +16763,7 @@ snapshots:
       oxc-parser: 0.164.0
       rolldown: 1.6.0
 
-  oxfmt@0.78.0:
+  oxfmt@0.78.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -16340,6 +16786,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.78.0
       '@oxfmt/binding-win32-ia32-msvc': 0.78.0
       '@oxfmt/binding-win32-x64-msvc': 0.78.0
+      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
 
   oxlint@1.99.0:
     optionalDependencies:
@@ -17052,6 +17499,25 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
+  svelte@5.63.0(@typescript-eslint/types@8.77.0):
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@jridgewell/sourcemap-codec': 1.6.0
+      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.18.0)
+      '@types/estree': 1.0.10
+      acorn: 8.18.0
+      aria-query: 5.3.1
+      axobject-query: 4.1.0
+      devalue: 6.0.4
+      esm-env: 1.2.2
+      esrap: 2.4.2(@typescript-eslint/types@8.77.0)
+      is-reference: 3.0.3
+      locate-character: 3.0.0
+      magic-string: 0.30.21
+      zimmerframe: 1.1.5
+    transitivePeerDependencies:
+      - '@typescript-eslint/types'
+
   synckit@0.11.13:
     dependencies:
       '@pkgr/core': 0.3.6
@@ -17471,13 +17937,13 @@ snapshots:
     dependencies:
       '@unlazy/core': 2.0.1
 
-  unocss-preset-animations@1.3.0(@unocss/preset-wind3@66.15.0)(unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.0)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)):
+  unocss-preset-animations@1.3.0(@unocss/preset-wind3@66.15.0)(unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.1)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)):
     dependencies:
-      unocss: 66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.0)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)
+      unocss: 66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.1)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6)
     optionalDependencies:
       '@unocss/preset-wind3': 66.15.0
 
-  unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.0)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6):
+  unocss@66.15.0(@oxc-project/types@0.164.0)(@unocss/webpack@66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35)))(cac@7.1.1)(ocache@0.3.3)(rolldown@1.6.0)(rollup@4.68.8)(srvx@1.0.11)(vite@8.4.6):
     dependencies:
       '@unocss/cli': 66.15.0
       '@unocss/core': 66.15.0
@@ -17496,7 +17962,7 @@ snapshots:
       '@unocss/transformer-compile-class': 66.15.0
       '@unocss/transformer-directives': 66.15.0
       '@unocss/transformer-variant-group': 66.15.0
-      '@unocss/vite': 66.15.0(cac@7.1.0)(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      '@unocss/vite': 66.15.0(cac@7.1.1)(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
     optionalDependencies:
       '@unocss/webpack': 66.15.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
     transitivePeerDependencies:
@@ -17654,8 +18120,9 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  virtua@0.54.2(vue@3.6.0-rc.20):
+  virtua@0.54.2(svelte@5.63.0(@typescript-eslint/types@8.77.0))(vue@3.6.0-rc.20):
     optionalDependencies:
+      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
       vue: 3.6.0-rc.20
 
   vite-plugin-checker@1.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(optionator@0.9.4)(oxlint@1.99.0)(typescript@7.1.2)(vite@8.4.6):
@@ -17672,9 +18139,9 @@ snapshots:
       oxlint: 1.99.0
       typescript: 7.1.2
 
-  vite-plugin-inspect@12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6):
+  vite-plugin-inspect@12.1.0(@nuxt/kit@5.0.0-alpha.1(@nuxt/schema@5.0.0-alpha.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.6.0)(unplugin@3.8.0(rolldown@1.6.0)(rollup@4.68.8)(vite@8.4.6)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6):
     dependencies:
-      '@vitejs/devtools-kit': 0.7.6(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      '@vitejs/devtools-kit': 0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
       ansis: 4.5.0
       error-stack-parser-es: 2.0.1
       obug: 3.0.0
@@ -17704,10 +18171,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-vue-devtools@9.0.0-rc.6(@vitejs/devtools@0.9.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6):
+  vite-plugin-vue-devtools@9.0.0-rc.6(@vitejs/devtools@0.9.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6):
     dependencies:
       '@vitejs/devtools': 0.9.2(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
-      '@vitejs/devtools-kit': 0.9.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
+      '@vitejs/devtools-kit': 0.9.2(@devframes/agentic@1.5.0)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)(vite@8.4.6)
       '@vue/devtools-agent': 9.0.0-rc.6(crossws@0.4.17(srvx@1.0.11))(ocache@0.3.3)(srvx@1.0.11)
       '@vue/devtools-kit': 9.0.0-rc.6
       vite: 8.4.6(@types/node@25.9.13)(@vitejs/devtools@0.9.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
@@ -17746,7 +18213,7 @@ snapshots:
 
   vitest-environment-nuxt@2.0.0:
     dependencies:
-      '@nuxt/test-utils': 4.5.0(c6c042fc80364ae1e6d0c75bdf09601f)
+      '@nuxt/test-utils': 4.5.0(787df94b454f8ac77ace314b709844f1)
 
   vitest-localstorage-mock@0.1.3(vitest@5.1.2):
     dependencies:
@@ -17881,8 +18348,6 @@ snapshots:
 
   web-worker@1.5.0: {}
 
-  webpack-sources@3.6.0: {}
-
   webpack-sources@3.8.1: {}
 
   webpack-virtual-modules@0.6.2: {}
@@ -17911,7 +18376,7 @@ snapshots:
       tapable: 2.3.3
       terser-webpack-plugin: 5.6.1(lightningcss@1.33.0)(postcss@8.5.35)(webpack@5.107.2(lightningcss@1.33.0)(postcss@8.5.35))
       watchpack: 2.5.1
-      webpack-sources: 3.6.0
+      webpack-sources: 3.8.1
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -18125,6 +18590,8 @@ snapshots:
   yocto-queue@1.2.2: {}
 
   zigpty@0.2.1: {}
+
+  zimmerframe@1.1.5: {}
 
   zod@4.6.7: {}
 

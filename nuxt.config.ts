@@ -80,6 +80,7 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'en',
+        file: 'en.json',
         name: 'English',
       },
     ],
