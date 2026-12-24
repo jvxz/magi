@@ -21,7 +21,7 @@ watch(room, () => list.value?.virtualizer.scrollToIndex(0, { align: 'start' }), 
 </script>
 
 <template>
-  <div class="border-l border-border shrink-0 h-full w-72">
+  <div class="size-full">
     <div v-if="membersGrouped && isLoaded" ref="scrollEl" class="px-1 size-full overflow-auto">
       <VirtualList
         ref="list"
@@ -42,8 +42,6 @@ watch(room, () => list.value?.virtualizer.scrollToIndex(0, { align: 'start' }), 
       </VirtualList>
     </div>
 
-    <div v-else class="p-2 h-full relative">
-      <USkeleton v-for="item in cachedCount" :key="item" class="mb-3 h-10 w-full" />
-    </div>
+    <RoomMembersListSkeleton v-else :count="cachedCount" />
   </div>
 </template>

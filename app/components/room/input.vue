@@ -31,10 +31,9 @@ watch(inputHighlightedSuggestionItem, idx => vlist.value?.scrollToIndex(idx, { a
 </script>
 
 <template>
-  <div
-    class="mb-3 px-3 rounded flex shrink-0 flex-col w-full cursor-text bottom-0 absolute isolate"
+  <RoomInputShell
     @mousedown="
-      e => {
+      (e: Event) => {
         const { target } = e
         if ((target as Element | undefined)?.closest('button, .ProseMirror')) return
         e.preventDefault()
@@ -42,54 +41,54 @@ watch(inputHighlightedSuggestionItem, idx => vlist.value?.scrollToIndex(idx, { a
       }
     "
   >
-    <RoomInputMembersTyping v-if="!inputSuggestionListOpen" />
+    <template #above>
+      <RoomInputMembersTyping v-if="!inputSuggestionListOpen" />
 
-    <div
-      v-if="inputSuggestionListOpen"
-      :class="cn(popoverContentBase(), 'w-full border-border-strong h-full bg-secondary mb-3.5')"
-    >
-      <VList
-        v-if="inputSuggestionItems.length"
-        ref="vlist"
-        v-slot="{ item, index }"
-        :data="inputSuggestionItems"
-        :style="{
-          minHeight: `${inputSuggestionListHeight}px`,
-        }"
+      <div
+        v-if="inputSuggestionListOpen"
+        :class="cn(popoverContentBase(), 'w-full border-border-strong h-full bg-secondary mb-3.5')"
       >
-        <UButton
-          :key="item.id"
-          variant="ghost"
-          :data-highlighted="inputHighlightedSuggestionItem === index"
-          class="gap-2 w-full justify-start data-[highlighted=false]:(text-muted-foreground bg-transparent hover:text-muted-foreground hover:bg-transparent) data-[highlighted=true]:(text-foreground bg-secondary-raised hover:bg-secondary-raised)"
-          @mouseenter="inputHighlightedSuggestionItem = index"
-          @mousedown.prevent="selectInputSuggestionItem(item)"
+        <VList
+          v-if="inputSuggestionItems.length"
+          ref="vlist"
+          v-slot="{ item, index }"
+          :data="inputSuggestionItems"
+          :style="{
+            minHeight: `${inputSuggestionListHeight}px`,
+          }"
         >
-          <MatrixRoomMemberAvatar v-if="item.user" class="h-4 w-fit" :room="room" :member="item.user" />
-          <MatrixRoomAvatar v-else-if="item.room" class="h-4 w-fit" :room="item.room.room_id" />
-          <Twemoji v-else-if="item.emoji.type === 'unicode'" :emoji="item.emoji.hexcode" />
-          <img
-            v-else
-            :src="resolveCustomEmojiUrl(item.emoji.url)"
-            :alt="item.emoji.shortcode"
-            class="size-4 object-contain"
-            decoding="async"
-            draggable="false"
-          />
+          <UButton
+            :key="item.id"
+            variant="ghost"
+            :data-highlighted="inputHighlightedSuggestionItem === index"
+            class="gap-2 w-full justify-start data-[highlighted=false]:(text-muted-foreground bg-transparent hover:text-muted-foreground hover:bg-transparent) data-[highlighted=true]:(text-foreground bg-secondary-raised hover:bg-secondary-raised)"
+            @mouseenter="inputHighlightedSuggestionItem = index"
+            @mousedown.prevent="selectInputSuggestionItem(item)"
+          >
+            <MatrixRoomMemberAvatar v-if="item.user" class="h-4 w-fit" :room="room" :member="item.user" />
+            <MatrixRoomAvatar v-else-if="item.room" class="h-4 w-fit" :room="item.room.room_id" />
+            <Twemoji v-else-if="item.emoji.type === 'unicode'" :emoji="item.emoji.hexcode" />
+            <img
+              v-else
+              :src="resolveCustomEmojiUrl(item.emoji.url)"
+              :alt="item.emoji.shortcode"
+              class="size-4 object-contain"
+              decoding="async"
+              draggable="false"
+            />
 
-          <span class="text-foreground">{{ item.label }}</span>
-          <span v-if="!item.emoji" class="text-xs font-normal">{{ item.id }}</span>
+            <span class="text-foreground">{{ item.label }}</span>
+            <span v-if="!item.emoji" class="text-xs font-normal">{{ item.id }}</span>
+          </UButton>
+        </VList>
+
+        <UButton v-else variant="ghost" disabled class="gap-2 w-full justify-start opacity-100!">
+          <span class="text-muted-foreground font-normal">No results</span>
         </UButton>
-      </VList>
+      </div>
+    </template>
 
-      <UButton v-else variant="ghost" disabled class="gap-2 w-full justify-start opacity-100!">
-        <span class="text-muted-foreground font-normal">No results</span>
-      </UButton>
-    </div>
-
-    <div
-      class="px-3.5 py-0 rounded bg-input flex gap-3.5 size-full min-h-user-card-height ring-1 ring-border ring-inset *:shrink-0 has-focus-visible:ring-border-strong"
-    >
+    <template #default>
       <!-- additional inputContent button -->
       <UButton variant="ghost" size="icon" class="mt-[calc((var(--spacing-user-card-height)-2rem)/2)]">
         <Icon :name="ICON__ADD" class="size-5" />
@@ -111,15 +110,17 @@ watch(inputHighlightedSuggestionItem, idx => vlist.value?.scrollToIndex(idx, { a
           <Icon :name="ICON__SEND" class="size-5" />
         </UButton>
       </div>
-    </div>
+    </template>
 
-    <div
-      v-if="!inputSuggestionListOpen"
-      aria-hidden="true"
-      class="h-12 w-full pointer-events-none transition-all ease absolute from-surface to-transparent from-75% bg-linear-to-t -mx-3 -z-2"
-      :class="areMembersTyping ? '-top-1' : 'bottom-0'"
-    />
-  </div>
+    <template #below>
+      <div
+        v-if="!inputSuggestionListOpen"
+        aria-hidden="true"
+        class="h-12 w-full pointer-events-none transition-all ease absolute from-surface to-transparent from-75% bg-linear-to-t -mx-3 -z-2"
+        :class="areMembersTyping ? '-top-1' : 'bottom-0'"
+      />
+    </template>
+  </RoomInputShell>
 </template>
 
 <style>
