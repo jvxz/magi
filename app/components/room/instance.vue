@@ -42,16 +42,19 @@ provideRoomInstanceContext({
     </LayoutAppPageHeader>
   </LayoutAppSlot>
 
-  <div class="flex flex-1 size-full">
-    <div class="flex flex-col size-full relative">
+  <RoomLayout>
+    <template #default>
       <KeepAlive :max="5">
         <RoomEventList :key="room.roomId" />
       </KeepAlive>
 
       <RoomInput />
-    </div>
 
-    <RoomMembersList :room />
-    <RoomEventReactionsViewer />
-  </div>
+      <RoomEventReactionsViewer />
+    </template>
+
+    <template #aside>
+      <RoomMembersList />
+    </template>
+  </RoomLayout>
 </template>
