@@ -4,7 +4,9 @@ definePageMeta({
   name: 'me-home',
 })
 
-defineAppLabel({ label: 'Home' })
+const { t } = useI18n()
+
+defineAppLabel({ label: () => t('common.home') })
 
 const matrixStatus = useMatrixStatus()
 const { sortedRecentRooms } = useRecentRooms()
@@ -32,7 +34,7 @@ const collapsiblesState = useLocalStorage<{ recents: boolean; pinned: boolean }>
     <LayoutAppPageHeader>
       <div class="flex gap-2 items-center">
         <Icon :name="ICON__HOME" />
-        <p>Home</p>
+        <p>{{ $t('common.home') }}</p>
       </div>
     </LayoutAppPageHeader>
   </LayoutAppSlot>
@@ -42,14 +44,14 @@ const collapsiblesState = useLocalStorage<{ recents: boolean; pinned: boolean }>
       <PageMeRoomList
         v-model:model-value="collapsiblesState.pinned"
         :cached-count="pinnedRoomEntriesCachedCount"
-        label="Pinned"
+        :label="$t('me.home.pinned')"
         type="pinned"
         :entries="pinnedRoomEntries"
       />
       <PageMeRoomList
         v-model:model-value="collapsiblesState.recents"
         :cached-count="sortedRecentRoomsCachedCount"
-        label="Recent"
+        :label="$t('me.home.recent')"
         type="recent"
         :entries="sortedRecentRooms"
       />

@@ -11,14 +11,19 @@ const emits = defineEmits<{
   serverSubmit: [value: string]
 }>()
 
+const { t } = useI18n()
+
 const open = shallowRef(false)
 
 const { r$ } = useRegle(
   { homeserver: '' },
   {
     homeserver: {
-      exists: withMessage(v => (v ? !props.servers.includes(v.toString()) : true), 'This homeserver is already added'),
-      required: withMessage(required, 'Value must not be empty'),
+      exists: withMessage(
+        v => (v ? !props.servers.includes(v.toString()) : true),
+        () => t('explore.add_server.already_added'),
+      ),
+      required: withMessage(required, () => t('explore.add_server.required')),
     },
   },
 )
@@ -48,13 +53,13 @@ onStartTyping(() => inputRef.value?.$el?.focus())
     <UAlertDialogTrigger as-child>
       <UAsideListButton>
         <UAsideListButtonIcon :icon="ICON__ADD" />
-        <span class="font-medium">Add server</span>
+        <span class="font-medium">{{ $t('explore.add_server.action') }}</span>
       </UAsideListButton>
     </UAlertDialogTrigger>
 
     <UAlertDialogContent>
       <VisuallyHidden>
-        <UAlertDialogTitle> Enter a homeserver URL </UAlertDialogTitle>
+        <UAlertDialogTitle>{{ $t('explore.add_server.title') }}</UAlertDialogTitle>
       </VisuallyHidden>
 
       <form class="contents" @submit.prevent="handleSubmit">
@@ -69,10 +74,10 @@ onStartTyping(() => inputRef.value?.$el?.focus())
         </Transition>
 
         <div class="flex gap-2 items-center">
-          <UAlertDialogCancel> Cancel </UAlertDialogCancel>
+          <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
 
           <UAlertDialogAction :disabled="!r$.$dirty || r$.$error" @click="handleSubmit">
-            Add server
+            {{ $t('explore.add_server.action') }}
           </UAlertDialogAction>
         </div>
       </UAlertDialogFooter>

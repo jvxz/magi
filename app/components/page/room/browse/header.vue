@@ -44,7 +44,7 @@ const founder = useRoomFounder(() => props.space)
         >
           <Icon :name="ICON__MEMBERS" />
 
-          <p v-if="isDefined(joinedMemberCount)">{{ joinedMemberCount }} members</p>
+          <p v-if="isDefined(joinedMemberCount)">{{ $t('common.member_count', joinedMemberCount) }}</p>
           <USkeleton v-else class="h-1em w-4" />
         </NuxtLink>
       </UShowcaseDetailsItem>
@@ -55,10 +55,12 @@ const founder = useRoomFounder(() => props.space)
         <UTooltipTrigger as-child>
           <span>
             <Icon :name="ICON__DATE" />
-            <span>Founded</span>
-
-            <NuxtTime v-if="isDefined(creationTs)" :datetime="creationTs" />
-            <USkeleton v-else class="h-1em w-16" />
+            <i18n-t keypath="space.browse.founded" scope="global" tag="span" class="flex gap-1 items-center">
+              <template #date>
+                <NuxtTime v-if="isDefined(creationTs)" :datetime="creationTs" />
+                <USkeleton v-else class="h-1em w-16" />
+              </template>
+            </i18n-t>
           </span>
         </UTooltipTrigger>
 

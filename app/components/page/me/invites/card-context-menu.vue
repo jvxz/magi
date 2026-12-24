@@ -9,6 +9,6 @@ const disabled = computed(() => isAccepting.value || isDeclining.value)
 </script>
 
 <template>
-  <UContextMenuItem :disabled @select="accept.mutate()"> Accept </UContextMenuItem>
-  <UContextMenuItem :disabled @select="decline.mutate()"> Decline </UContextMenuItem>
+  <UContextMenuItem :disabled @select="accept.mutate()">{{ $t('me.invites.accept') }}</UContextMenuItem>
+  <UContextMenuItem :disabled @select="decline.mutate()">{{ $t('me.invites.decline') }}</UContextMenuItem>
 </template>

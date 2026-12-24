@@ -35,11 +35,11 @@ const { openDialog } = useGlobalDialog()
           <URoomShowcaseCardTitle class="flex gap-2 max-h-1em items-center">
             <span class="truncate">{{ room.name ?? room.room_id }}</span>
 
-            <UBadge v-if="suggested" size="sm" class="shrink-0"> Suggested </UBadge>
+            <UBadge v-if="suggested" size="sm" class="shrink-0">{{ $t('space.browse.suggested') }}</UBadge>
           </URoomShowcaseCardTitle>
 
           <URoomShowcaseCardDescription class="flex gap-1 items-center">
-            <span class="shrink-0"> {{ room.num_joined_members }} members </span>
+            <span class="shrink-0">{{ $t('common.member_count', room.num_joined_members) }}</span>
 
             <template v-if="room.topic">
               <UInlineSeparatorRoot class="shrink-0" />
@@ -47,7 +47,7 @@ const { openDialog } = useGlobalDialog()
               <UButton
                 variant="ghost-inline"
                 class="text-xs rounded-none shrink w-full"
-                @click="openDialog('text', { title: 'Topic', text: room.topic })"
+                @click="openDialog('text', { title: $t('common.topic'), text: room.topic })"
               >
                 <span class="truncate">{{ room.topic }}</span>
               </UButton>
@@ -58,11 +58,11 @@ const { openDialog } = useGlobalDialog()
         <div class="flex shrink-0 gap-1 items-center justify-center">
           <!-- join btn -->
           <UButton v-if="!joined" :is-loading="isJoining" variant="ghost-raised" @click="join({ via })">
-            <span>Join</span>
+            <span>{{ $t('space.browse.join') }}</span>
           </UButton>
 
           <UTooltipRegionRoot name="lobbyRoomCard">
-            <UTooltipRegionTrigger v-if="joined" as-child region="lobbyRoomCard" value="Go to room">
+            <UTooltipRegionTrigger v-if="joined" as-child region="lobbyRoomCard" :value="$t('common.go_to_room')">
               <UButton as-child size="icon" variant="ghost-raised">
                 <NuxtLink :to="{ name: 'space-room', params: { spaceId, roomId: room.room_id } }">
                   <Icon :name="ICON__GO" />
@@ -71,7 +71,7 @@ const { openDialog } = useGlobalDialog()
             </UTooltipRegionTrigger>
 
             <UDropdownMenuRoot>
-              <UTooltipRegionTrigger as-child region="lobbyRoomCard" value="More options">
+              <UTooltipRegionTrigger as-child region="lobbyRoomCard" :value="$t('common.more_options')">
                 <UDropdownMenuTrigger as-child>
                   <UButton size="icon" variant="ghost-raised">
                     <Icon :name="ICON__MORE" />

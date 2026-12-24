@@ -60,9 +60,9 @@ const to = computed<RouteLocationRaw | undefined>(() =>
 
             <URoomShowcaseCardDescription>
               <span v-if="isDefined(memberCount)">
-                {{ memberCount }} {{ handlePlural(memberCount, 'members', 'member') }}
+                {{ $t('common.member_count', memberCount) }}
               </span>
-              <span v-else-if="isSynced" class="italic">Not joined</span>
+              <span v-else-if="isSynced" class="italic">{{ $t('me.home.not_joined') }}</span>
               <USkeleton v-else class="rounded-sm h-1lh w-16" />
 
               <template v-if="topic">

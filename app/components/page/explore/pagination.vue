@@ -26,13 +26,13 @@ function handlePaginate(dir: 'f' | 'b') {
     <div class="mr-auto flex gap-2 items-center justify-center">
       <UButton :disabled="!canPaginateBackward" @click="handlePaginate('b')">
         <Icon :name="ICON__PREVIOUS" />
-        <span>Previous</span>
+        <span>{{ $t('explore.pagination.previous') }}</span>
       </UButton>
     </div>
 
     <div class="text-sm font-medium mx-auto">
       <template v-if="!error">
-        <p v-if="!isFetchingInitial">Page {{ page }}</p>
+        <p v-if="!isFetchingInitial">{{ $t('explore.pagination.page', { page }) }}</p>
         <USkeleton v-else class="h-1lh w-16" />
       </template>
     </div>
@@ -40,7 +40,7 @@ function handlePaginate(dir: 'f' | 'b') {
     <div class="ml-auto flex gap-2 items-center justify-center">
       <UButton :disabled="!canPaginateForward" @click="handlePaginate('f')">
         <Icon :name="ICON__NEXT" />
-        <span>Next</span>
+        <span>{{ $t('explore.pagination.next') }}</span>
       </UButton>
     </div>
   </div>

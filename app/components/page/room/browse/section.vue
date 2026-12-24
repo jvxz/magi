@@ -15,7 +15,7 @@ if (props.defaultOpen) openModel.value = props.defaultOpen
 
 <template>
   <UCollapsibleRoot v-model:open="openModel" :default-open>
-    <UCollapsibleTrigger :class="title !== 'Rooms' && 'h-12'" variant="room">
+    <UCollapsibleTrigger :class="avatarPlaceholder && 'h-12'" variant="room">
       <UCollapsibleTriggerIcon />
 
       <MatrixAvatar
@@ -35,11 +35,11 @@ if (props.defaultOpen) openModel.value = props.defaultOpen
           v-if="isDefined(roomCount) || isDefined(memberCount) || description"
           class="text-xs text-muted-foreground font-normal flex gap-1 w-full items-center *:text-clip"
         >
-          <span v-if="isDefined(roomCount)" class="shrink-0"> {{ roomCount }} rooms </span>
+          <span v-if="isDefined(roomCount)" class="shrink-0">{{ $t('common.room_count', roomCount) }}</span>
 
           <template v-if="isDefined(memberCount)">
             <UInlineSeparatorRoot />
-            <span class="shrink-0"> {{ memberCount }} members </span>
+            <span class="shrink-0">{{ $t('common.member_count', memberCount) }}</span>
           </template>
 
           <template v-if="description">

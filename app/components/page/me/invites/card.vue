@@ -64,8 +64,11 @@ async function handleJoin() {
           </URoomShowcaseCardTitle>
 
           <URoomShowcaseCardDescription>
-            Invited by
-            <span class="font-medium">{{ inviter?.displayname }} ({{ inviterId }})</span>
+            <i18n-t keypath="me.invites.invited_by" scope="global">
+              <template #user>
+                <span class="font-medium">{{ inviter?.displayname }} ({{ inviterId }})</span>
+              </template>
+            </i18n-t>
           </URoomShowcaseCardDescription>
         </URoomShowcaseCardHeader>
 
@@ -78,7 +81,7 @@ async function handleJoin() {
               variant="soft"
               @click="handleDecline()"
             >
-              <span>Decline</span>
+              <span>{{ $t('me.invites.decline') }}</span>
             </UButton>
             <UButton
               :is-loading="isAccepting"
@@ -87,7 +90,7 @@ async function handleJoin() {
               variant="default"
               @click="handleJoin()"
             >
-              <span>Accept</span>
+              <span>{{ $t('me.invites.accept') }}</span>
             </UButton>
           </div>
         </div>

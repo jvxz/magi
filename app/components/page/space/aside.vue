@@ -16,7 +16,7 @@ const joinedRooms = useSpaceJoinedRooms(spaceId)
         }"
       >
         <UAsideListButtonIcon :icon="ICON__BROWSE" />
-        <span>Browse Rooms</span>
+        <span>{{ $t('space.browse.link') }}</span>
       </NuxtLink>
     </UAsideListButton>
 
@@ -28,7 +28,7 @@ const joinedRooms = useSpaceJoinedRooms(spaceId)
         }"
       >
         <UAsideListButtonIcon :icon="ICON__MEMBERS" />
-        <span>Members</span>
+        <span>{{ $t('common.members') }}</span>
       </NuxtLink>
     </UAsideListButton>
 

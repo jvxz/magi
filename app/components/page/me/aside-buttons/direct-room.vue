@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 const props = defineProps<{ roomId: string }>()
 
+const { t } = useI18n()
+
 const roomName = useRoomComputed(
   () => props.roomId,
-  room => (room ? resolveRoomName(room) : 'Unknown Room'),
+  room => (room ? resolveRoomName(room) : t('me.unknown_room')),
 )
 </script>
 

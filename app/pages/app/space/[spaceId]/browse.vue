@@ -33,7 +33,7 @@ const scrollEl = useTemplateRef<HTMLDivElement>('scrollEl')
   <LayoutAppSlot name="page-header">
     <LayoutAppPageHeader class="flex gap-2 items-center">
       <Icon :name="ICON__HOME" />
-      <span>Home</span>
+      <span>{{ $t('common.home') }}</span>
     </LayoutAppPageHeader>
   </LayoutAppSlot>
 
@@ -46,7 +46,7 @@ const scrollEl = useTemplateRef<HTMLDivElement>('scrollEl')
       <UContextMenuRegionRoot modal name="browseRoom">
         <UShowcaseContent>
           <!-- conversations -->
-          <PageRoomBrowseSection title="Rooms" :default-open="true" class="h-fit">
+          <PageRoomBrowseSection :title="$t('space.browse.rooms')" :default-open="true" class="h-fit">
             <VirtualList
               v-if="!isLoading"
               v-slot="{ item: room, index }"

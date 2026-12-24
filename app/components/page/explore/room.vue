@@ -46,15 +46,18 @@ const isError = useState(`exploreRoomAvatarError:${props.room?.room_id}`, () => 
       </h3>
 
       <RenderMd
-        :content="room ? (room?.topic ? room.topic : '(no description)') : ''"
+        :content="room ? (room?.topic ? room.topic : $t('explore.room.no_description')) : ''"
         class="text-sm tracking-normal h-5lh w-full text-pretty line-clamp-5"
       />
 
       <div class="text-xs text-muted-foreground pt-4 flex gap-2 items-center">
         <Icon v-if="room" :name="ICON__MEMBER_COUNT" class="size-1lh" />
         <p class="h-1lh">
-          <span v-if="room" class="font-medium tabular-nums">{{ room.num_joined_members }}</span>
-          {{ room ? 'members' : '' }}
+          <i18n-t v-if="room" keypath="common.member_count" :plural="room.num_joined_members" scope="global">
+            <template #count>
+              <span class="font-medium tabular-nums">{{ room.num_joined_members }}</span>
+            </template>
+          </i18n-t>
         </p>
       </div>
     </UCardRoot>

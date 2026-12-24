@@ -55,13 +55,13 @@ const inputEl = useTemplateRef('inputEl')
           </button>
         </UTooltipTrigger>
       </UDialogTrigger>
-      <UTooltipContent> Create chat </UTooltipContent>
+      <UTooltipContent>{{ $t('me.create_chat.title') }}</UTooltipContent>
     </UTooltipRoot>
 
     <UDialogContent @open-auto-focus.prevent="inputEl?.$el.focus()">
       <UDialogHeader :close-disabled="isCreating">
-        <UDialogTitle> Create chat </UDialogTitle>
-        <UDialogDescription> Enter a user's ID to create a chat with them </UDialogDescription>
+        <UDialogTitle>{{ $t('me.create_chat.title') }}</UDialogTitle>
+        <UDialogDescription>{{ $t('me.create_chat.description') }}</UDialogDescription>
       </UDialogHeader>
 
       <form class="flex flex-col gap-2" @submit.prevent="handleCreate">
@@ -69,7 +69,7 @@ const inputEl = useTemplateRef('inputEl')
           ref="inputEl"
           v-model="r$.userId.$value"
           :disabled="isCreating"
-          label="User ID"
+          :label="$t('me.create_chat.user_id')"
           placeholder="@alice:matrix.org"
           :error="r$.userId.$errors"
           disable-pw
@@ -79,10 +79,13 @@ const inputEl = useTemplateRef('inputEl')
         <UCheckboxCardRoot v-model:model-value="r$.encrypt.$value" :disabled="isCreating" class="w-full">
           <UCheckboxCardIcon :name="ICON__ENCRYPTED" />
           <UCheckboxCardContent>
-            <UCheckboxCardTitle> Encrypt room </UCheckboxCardTitle>
+            <UCheckboxCardTitle>{{ $t('me.create_chat.encrypt') }}</UCheckboxCardTitle>
             <UCheckboxCardDescription>
-              Enable end-to-end encryption for this room.
-              <span class="font-medium underline">Once the room is created, this cannot be changed.</span>
+              <i18n-t keypath="me.create_chat.encrypt_description" scope="global">
+                <template #warning>
+                  <span class="font-medium underline">{{ $t('me.create_chat.encrypt_warning') }}</span>
+                </template>
+              </i18n-t>
             </UCheckboxCardDescription>
           </UCheckboxCardContent>
 
@@ -91,9 +94,9 @@ const inputEl = useTemplateRef('inputEl')
       </form>
 
       <UDialogFooter>
-        <UDialogClose :disabled="isCreating" variant="ghost"> Cancel </UDialogClose>
+        <UDialogClose :disabled="isCreating" variant="ghost">{{ $t('common.cancel') }}</UDialogClose>
         <UButton :disabled="r$.$invalid" :is-loading="isCreating" @click="handleCreate">
-          <span>Create</span>
+          <span>{{ $t('me.create_chat.submit') }}</span>
         </UButton>
       </UDialogFooter>
     </UDialogContent>
