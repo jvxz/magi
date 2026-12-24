@@ -21,7 +21,6 @@ const spaceName = useRoomComputed(spaceId, space => (space ? resolveRoomName(spa
 defineAppLabel({ label: spaceName })
 
 const currentRoomId = useCurrentRoomId()
-const room = useRoom(currentRoomId)
 
 const isPaginating = shallowRef(false)
 
@@ -43,8 +42,7 @@ provideSpacePageContext({
     <PageSpaceAside />
   </LayoutAppSlot>
 
-  <RoomInstance v-if="room" :room />
-  <RoomPreview v-else-if="currentRoomId" :room-id="currentRoomId" />
+  <RoomView v-if="currentRoomId" :room-id="currentRoomId" />
 
   <NuxtPage :is-paginating />
 </template>
