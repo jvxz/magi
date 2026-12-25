@@ -2,8 +2,9 @@
 import { injectEventListItemContext } from './generic.vue'
 
 const { event } = injectEventListItemContext()
+const { t } = useI18n()
 
-const body = computed(() => resolveSystemMessage(event.value))
+const body = computed(() => resolveSystemMessage(event.value, t))
 </script>
 
 <template>

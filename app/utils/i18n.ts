@@ -6,3 +6,5 @@ export const t = (key: string, params: Record<string, unknown> = {}, plural?: nu
   if (!i18n) return key
   return plural === undefined ? i18n.t(key, params) : i18n.t(key, params, plural)
 }
+
+export type Translate = typeof t

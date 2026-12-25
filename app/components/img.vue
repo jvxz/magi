@@ -45,7 +45,7 @@ watch(
     :blurhash
     :placeholder-src="GENERAL__IMG_PLACEHOLDER_URL"
     :loading
-    :alt="alt ?? fallbackAlt ?? 'Unknown image'"
+    :alt="alt ?? fallbackAlt ?? $t('common.unknown_image')"
     :width="size ?? width"
     :height="size ?? height"
     :style="(size ?? width) && (size ?? height) ? { aspectRatio: `${size ?? width} / ${size ?? height}` } : undefined"

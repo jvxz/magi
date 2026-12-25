@@ -79,7 +79,12 @@
     "learn_more": "Learn more",
     "no_results": "No results",
     "search_placeholder": "Search...",
-    "room": "Room"
+    "room": "Room",
+    "unknown_user": "Unknown user",
+    "unknown_homeserver": "Unknown homeserver",
+    "unknown_name": "Unknown name",
+    "unknown_image": "Unknown image",
+    "user": "User"
   },
   "auth": {
     "username": "Username",
@@ -618,5 +623,39 @@
     "no_spaces": "No spaces allowed",
     "invalid_characters": "Invalid characters",
     "max_length": "Maximum length exceeded"
+  },
+  "system": {
+    "banned": "{user} was banned by {by}",
+    "unbanned": "{user} was unbanned by {by}",
+    "kicked": "{user} was kicked by {by}",
+    "display_name_changed": "{user} changed their display name",
+    "display_name_removed": "{user} removed their display name",
+    "avatar_changed": "{user} changed their avatar",
+    "avatar_removed": "{user} removed their avatar",
+    "left": "{user} left the room",
+    "joined": "{user} joined the room",
+    "knocked": "{user} knocked on the room",
+    "invited": "{user} was invited to the room by {by}",
+    "unknown_membership": "Unknown membership event",
+    "alt_aliases_updated": "Room alternative addresses were updated",
+    "alias_changed": "Room primary alias was changed to {alias}",
+    "alias_removed": "Room primary alias was removed",
+    "name_changed": "Room name was changed to {name}",
+    "name_removed": "Room name was removed",
+    "guests_allowed": "Room guest access policy now allows guests",
+    "guests_forbidden": "Room guest access policy now forbids guests",
+    "join_rule_set": "Room join policy is now {rule}",
+    "join_rule_changed": "Room join policy was changed",
+    "topic_updated": "Room topic was updated",
+    "topic_removed": "Room topic was removed",
+    "room_avatar_changed": "Room avatar was changed",
+    "room_avatar_removed": "Room avatar was removed",
+    "encryption_enabled": "Room encryption was enabled",
+    "image_pack_deleted": "Image pack was deleted",
+    "image_pack_deleted_named": "Image pack {name} was deleted",
+    "image_pack_updated": "Image pack was updated",
+    "image_pack_updated_named": "Image pack {name} was updated",
+    "image_pack_created": "Image pack was created",
+    "image_pack_created_named": "Image pack {name} was created"
   }
 }
