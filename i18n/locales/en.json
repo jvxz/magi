@@ -68,7 +68,10 @@
     "upload": "Upload",
     "close": "Close",
     "leave": "Leave",
-    "continue": "Continue"
+    "continue": "Continue",
+    "create": "Create",
+    "proceed": "Proceed",
+    "image_count": "{count} image | {count} images"
   },
   "auth": {
     "username": "Username",
@@ -147,8 +150,7 @@
       "description": "Enter a user's ID to create a chat with them",
       "encrypt": "Encrypt room",
       "encrypt_description": "Enable end-to-end encryption for this room. {warning}",
-      "encrypt_warning": "Once the room is created, this cannot be changed.",
-      "submit": "Create"
+      "encrypt_warning": "Once the room is created, this cannot be changed."
     }
   },
   "space": {
@@ -220,6 +222,149 @@
       "recaptcha": {
         "title": "Verification required",
         "description": "Solve the reCAPTCHA to verify that you are not a robot"
+      }
+    },
+    "room_settings": {
+      "tabs": {
+        "general": "General",
+        "permissions": "Permissions",
+        "emoji": "Emojis & stickers"
+      },
+      "encryption": {
+        "title": "Room encryption",
+        "description": "Protect messages in this room with end-to-end encryption",
+        "tooltip": "Once enabled, encryption cannot be disabled",
+        "confirm": "You are attempting to enable encryption for this room. Once you enable it, you cannot disable it. Would you like to proceed?"
+      },
+      "profile": {
+        "avatar_alt": "Avatar of {room}",
+        "topic_placeholder": {
+          "room": "What's this room about?",
+          "space": "What's this space about?"
+        }
+      },
+      "access": {
+        "title": "Access & discovery",
+        "join_label": {
+          "room": "Room access",
+          "space": "Space access"
+        },
+        "join_description": {
+          "room": "Change how users are able to join this room",
+          "space": "Change how users are able to join this space"
+        },
+        "directory_label": "Display in directory",
+        "directory_description": {
+          "room": "Allow users to discover your room from your homeserver's public directory",
+          "space": "Allow users to discover your space from your homeserver's public directory"
+        },
+        "history_label": "History visibility",
+        "history_description": "Allow users to read messages sent before they joined"
+      },
+      "addresses": {
+        "title": "Addresses",
+        "description": {
+          "room": "Users can join the room using any of these addresses. Published addresses are shown on the room for everyone to see",
+          "space": "Users can join the space using any of these addresses. Published addresses are shown on the space for everyone to see"
+        },
+        "empty": "No addresses added",
+        "main": "Main",
+        "published": "Published",
+        "set_main": "Set main",
+        "unset_main": "Unset main",
+        "publish": "Publish",
+        "unpublish": "Unpublish",
+        "add": "Add address"
+      },
+      "permissions": {
+        "default_label": "Default power level",
+        "default_description": "Power level for users who were not specifically assigned one",
+        "group": {
+          "users": "Users",
+          "messaging": "Messaging",
+          "moderation": "Moderation",
+          "profile": {
+            "room": "Room profile",
+            "space": "Space profile"
+          },
+          "settings": {
+            "room": "Room settings",
+            "space": "Space settings"
+          }
+        },
+        "manage_space_children": "Manage space children",
+        "send_messages": "Send messages",
+        "delete_own_messages": "Delete own messages",
+        "notify_everyone": "Notify everyone",
+        "invite_users": "Invite users",
+        "kick_users": "Kick users",
+        "ban_users": "Ban users",
+        "delete_messages": "Delete messages",
+        "edit_avatar": "Edit avatar",
+        "change_name": "Change name",
+        "edit_topic": "Edit topic",
+        "change_member_access": "Change member access",
+        "change_history_visibility": "Change history visibility",
+        "edit_alias": {
+          "room": "Edit room alias",
+          "space": "Edit space alias"
+        },
+        "change_power_levels": "Change power levels",
+        "change_other_settings": "Change other settings",
+        "upgrade_room": "Upgrade room"
+      }
+    },
+    "image_pack": {
+      "create_label": "Create pack",
+      "create_description": {
+        "room": "Create an image pack for this room to use",
+        "space": "Create an image pack for all descendant rooms to use"
+      },
+      "name_placeholder": "Pack name",
+      "packs": "Packs",
+      "enable_title": "Enable \"{name}\"",
+      "enable_description": "Enabling this image pack will allow you to use it in select foreign rooms, adding it to your account data. Would you like to proceed?",
+      "enable": "Enable pack",
+      "enter_name": "Enter name...",
+      "usage": {
+        "emoticon": "Emoji",
+        "sticker": "Sticker",
+        "both": "Emoji & sticker"
+      },
+      "add_images": "Add images",
+      "search_images": "Search images",
+      "name_error": {
+        "too_long": "Maximum length exceeded (100)",
+        "empty": "Name cannot be empty",
+        "invalid": "Invalid characters",
+        "taken": "\"{name}\" is already taken"
+      }
+    }
+  },
+  "matrix": {
+    "join_rule": {
+      "invite": "Invite only",
+      "knock": "Knock or invite",
+      "private": "Private",
+      "public": "Public",
+      "restricted": "Restricted"
+    },
+    "history_visibility": {
+      "world_readable": {
+        "label": "Anyone",
+        "description": "Readable without joining"
+      },
+      "shared": {
+        "label": "Members",
+        "description": "All history, including before they joined"
+      },
+      "invited": {
+        "label": "Since invite",
+        "description": "History from when they were invited"
+      },
+      "joined": {
+        "label": "Since joining",
+        "description": "History from when they joined"
       }
     }
   }

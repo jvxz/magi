@@ -3,7 +3,7 @@ import { required } from '@regle/rules'
 
 import { injectRoomSettingsDialogContext } from '../../room-settings.vue'
 
-const { unsavedChanges, isEdited, permissions, room, roomNoun } = injectRoomSettingsDialogContext()
+const { unsavedChanges, isEdited, permissions, room, isSpace } = injectRoomSettingsDialogContext()
 
 const { isSuccess: hasLoadedAliases } = useRoomLocalAliases(room)
 const canEdit = computed(() => permissions.canEditCanonicalAlias.value && hasLoadedAliases.value)
@@ -75,14 +75,18 @@ const deleteAlias = (alias: string) => {
 <template>
   <USettingGroupRoot>
     <USettingGroupHeader>
-      <USettingGroupTitle> Addresses </USettingGroupTitle>
+      <USettingGroupTitle>{{ $t('dialog.room_settings.addresses.title') }}</USettingGroupTitle>
     </USettingGroupHeader>
 
     <USettingGroupContent>
       <USettingGroupItem variant="raised" class="pb-0">
         <USettingComposite
           class="flex-col items-start"
-          :description="`Users can join the ${roomNoun} using any of these addresses. Published addresses are shown on the ${roomNoun} for everyone to see`"
+          :description="
+            isSpace
+              ? $t('dialog.room_settings.addresses.description.space')
+              : $t('dialog.room_settings.addresses.description.room')
+          "
         >
           <UChip
             :show="isEdited(s => s.localAliases) || isEdited(s => s['m.room.canonical_alias'])"
@@ -92,7 +96,7 @@ const deleteAlias = (alias: string) => {
               <UTableBody>
                 <UTableRow v-if="!allAliases.length">
                   <UTableRowCell>
-                    <span class="text-muted-foreground italic"> No addresses added </span>
+                    <span class="text-muted-foreground italic">{{ $t('dialog.room_settings.addresses.empty') }}</span>
                   </UTableRowCell>
                 </UTableRow>
 
@@ -104,8 +108,12 @@ const deleteAlias = (alias: string) => {
                           <span class="font-medium">
                             {{ alias }}
                           </span>
-                          <UBadge v-if="isMain(alias)" size="sm"> Main </UBadge>
-                          <UBadge v-else-if="isPublished(alias)" size="sm" variant="soft"> Published </UBadge>
+                          <UBadge v-if="isMain(alias)" size="sm">{{
+                            $t('dialog.room_settings.addresses.main')
+                          }}</UBadge>
+                          <UBadge v-else-if="isPublished(alias)" size="sm" variant="soft">{{
+                            $t('dialog.room_settings.addresses.published')
+                          }}</UBadge>
                         </div>
 
                         <UDropdownMenuTrigger :disabled="!canEdit" as-child>
@@ -117,15 +125,23 @@ const deleteAlias = (alias: string) => {
                     </UTableRow>
 
                     <UDropdownMenuContent align="end">
-                      <UDropdownMenuItem v-if="!isMain(alias)" @select="setMain(alias)"> Set main </UDropdownMenuItem>
-                      <UDropdownMenuItem v-else @select="unsetMain()"> Unset main </UDropdownMenuItem>
+                      <UDropdownMenuItem v-if="!isMain(alias)" @select="setMain(alias)">{{
+                        $t('dialog.room_settings.addresses.set_main')
+                      }}</UDropdownMenuItem>
+                      <UDropdownMenuItem v-else @select="unsetMain()">{{
+                        $t('dialog.room_settings.addresses.unset_main')
+                      }}</UDropdownMenuItem>
 
                       <UDropdownMenuItem v-if="!isPublished(alias)" @select="setPublished(alias)">
-                        Publish
+                        {{ $t('dialog.room_settings.addresses.publish') }}
                       </UDropdownMenuItem>
-                      <UDropdownMenuItem v-else @select="setUnpublished(alias)"> Unpublish </UDropdownMenuItem>
+                      <UDropdownMenuItem v-else @select="setUnpublished(alias)">{{
+                        $t('dialog.room_settings.addresses.unpublish')
+                      }}</UDropdownMenuItem>
 
-                      <UDropdownMenuItem variant="danger" @select="deleteAlias(alias)"> Delete </UDropdownMenuItem>
+                      <UDropdownMenuItem variant="danger" @select="deleteAlias(alias)">{{
+                        $t('common.delete')
+                      }}</UDropdownMenuItem>
                     </UDropdownMenuContent>
                   </UDropdownMenuRoot>
                 </template>
@@ -136,7 +152,11 @@ const deleteAlias = (alias: string) => {
       </USettingGroupItem>
 
       <USettingGroupItem variant="raised">
-        <FormPrimitive v-slot="{ id }" :error="r$.aliasInput.$value && r$.aliasInput.$errors" label="Add address">
+        <FormPrimitive
+          v-slot="{ id }"
+          :error="r$.aliasInput.$value && r$.aliasInput.$errors"
+          :label="$t('dialog.room_settings.addresses.add')"
+        >
           <div class="flex gap-2 items-center">
             <UInputGroupRoot :disabled="!canEdit" class="shrink w-full" variant="top">
               <UInputGroupAddon>
@@ -147,7 +167,9 @@ const deleteAlias = (alias: string) => {
 
               <UInputGroupAddon> :{{ domain }} </UInputGroupAddon>
             </UInputGroupRoot>
-            <UButton :disabled="r$.aliasInput.$error || !r$.aliasInput.$dirty" @click="addAlias"> Add address </UButton>
+            <UButton :disabled="r$.aliasInput.$error || !r$.aliasInput.$dirty" @click="addAlias">{{
+              $t('dialog.room_settings.addresses.add')
+            }}</UButton>
           </div>
         </FormPrimitive>
       </USettingGroupItem>

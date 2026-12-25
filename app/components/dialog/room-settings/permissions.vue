@@ -10,8 +10,8 @@ const { unsavedChanges, isEdited, permissions } = injectRoomSettingsDialogContex
       <USettingGroupContent>
         <USettingGroupItem variant="raised">
           <USettingComposite
-            label="Default power level"
-            description="Power level for users who were not specifically assigned one"
+            :label="$t('dialog.room_settings.permissions.default_label')"
+            :description="$t('dialog.room_settings.permissions.default_description')"
           >
             <UChip :show="isEdited(s => s['m.room.power_levels'].users_default)">
               <UNumberField

@@ -116,18 +116,56 @@ export const MATRIX__DEFAULT_POWER_LEVELS = {
 } as const
 
 export const MATRIX__HISTORY_VISIBILITY_OPTIONS = {
-  [HistoryVisibility.WorldReadable]: { description: 'Readable without joining', label: 'Anyone' },
-  [HistoryVisibility.Shared]: { description: 'All history, including before they joined', label: 'Members' },
-  [HistoryVisibility.Invited]: { description: 'History from when they were invited', label: 'Since invite' },
-  [HistoryVisibility.Joined]: { description: 'History from when they joined', label: 'Since joining' },
+  [HistoryVisibility.WorldReadable]: {
+    get description() {
+      return t('matrix.history_visibility.world_readable.description')
+    },
+    get label() {
+      return t('matrix.history_visibility.world_readable.label')
+    },
+  },
+  [HistoryVisibility.Shared]: {
+    get description() {
+      return t('matrix.history_visibility.shared.description')
+    },
+    get label() {
+      return t('matrix.history_visibility.shared.label')
+    },
+  },
+  [HistoryVisibility.Invited]: {
+    get description() {
+      return t('matrix.history_visibility.invited.description')
+    },
+    get label() {
+      return t('matrix.history_visibility.invited.label')
+    },
+  },
+  [HistoryVisibility.Joined]: {
+    get description() {
+      return t('matrix.history_visibility.joined.description')
+    },
+    get label() {
+      return t('matrix.history_visibility.joined.label')
+    },
+  },
 } as const satisfies Record<HistoryVisibility, { label: string; description: string }>
 
 export const MATRIX__JOIN_RULE_NAME_MAP: Record<JoinRule, string> = {
-  invite: 'Invite only',
-  knock: 'Knock or invite',
-  private: 'Private',
-  public: 'Public',
-  restricted: 'Restricted',
+  get invite() {
+    return t('matrix.join_rule.invite')
+  },
+  get knock() {
+    return t('matrix.join_rule.knock')
+  },
+  get private() {
+    return t('matrix.join_rule.private')
+  },
+  get public() {
+    return t('matrix.join_rule.public')
+  },
+  get restricted() {
+    return t('matrix.join_rule.restricted')
+  },
 }
 
 export const MATRIX__JOIN_RULE_SETTABLE_RULES: JoinRule[] = [JoinRule.Public, JoinRule.Invite, JoinRule.Knock]

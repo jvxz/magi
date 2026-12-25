@@ -12,17 +12,23 @@ const roomSettingsTabs = [
   {
     icon: ICON__SETTINGS,
     key: 'general',
-    title: 'General',
+    get title() {
+      return t('dialog.room_settings.tabs.general')
+    },
   },
   {
     icon: ICON__PERMISSION,
     key: 'permissions',
-    title: 'Permissions',
+    get title() {
+      return t('dialog.room_settings.tabs.permissions')
+    },
   },
   {
     icon: ICON__EMOJI,
     key: 'emoji',
-    title: 'Emojis & stickers',
+    get title() {
+      return t('dialog.room_settings.tabs.emoji')
+    },
   },
 ] as const satisfies SidebarLayoutGroupItem[]
 
@@ -30,7 +36,6 @@ export interface RoomSettingsDialogContext extends ReturnType<typeof useUnsavedC
   room: Ref<Room>
   permissions: ReturnType<typeof useRoomMemberPermissions>
   isSpace: ComputedRef<boolean>
-  roomNoun: ComputedRef<'room' | 'space'>
 }
 
 export const [injectRoomSettingsDialogContext, provideRoomSettingsDialogContext] =
@@ -90,7 +95,6 @@ provideRoomSettingsDialogContext({
   isSpace: isRoomSpace,
   permissions,
   room,
-  roomNoun: computed(() => (isRoomSpace.value ? 'space' : 'room')),
 })
 
 const roomName = useRoomComputed(room, resolveRoomName)
@@ -144,15 +148,14 @@ const unsavedChangesCard = useTemplateRef('unsavedChanges')
     <UAlertDialogRoot v-slot="{ close }" v-model:open="roomEncryptionAlertOpen">
       <UAlertDialogContent>
         <UAlertDialogHeader>
-          <UAlertDialogTitle> Room encryption </UAlertDialogTitle>
+          <UAlertDialogTitle>{{ $t('dialog.room_settings.encryption.title') }}</UAlertDialogTitle>
           <UAlertDialogDescription>
-            You are attempting to enable encryption for this room. Once you enable it, you cannot disable it. Would you
-            like to proceed?
+            {{ $t('dialog.room_settings.encryption.confirm') }}
           </UAlertDialogDescription>
         </UAlertDialogHeader>
 
         <UAlertDialogFooter>
-          <UAlertDialogCancel> Cancel </UAlertDialogCancel>
+          <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
 
           <UButton
             variant="danger"
@@ -163,7 +166,7 @@ const unsavedChangesCard = useTemplateRef('unsavedChanges')
               }
             "
           >
-            Proceed
+            {{ $t('common.proceed') }}
           </UButton>
         </UAlertDialogFooter>
       </UAlertDialogContent>

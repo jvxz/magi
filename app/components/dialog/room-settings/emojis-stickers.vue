@@ -4,8 +4,9 @@ import { injectRoomSettingsDialogContext } from '../room-settings.vue'
 const { isSpace, room, unsavedChanges, permissions } = injectRoomSettingsDialogContext()
 const roomImagePacks = useRoomImagePacks(room)
 
+const { t } = useI18n()
 const description = computed(() =>
-  isSpace.value ? 'Create an image pack for all descendant rooms to use' : 'Create an image pack for this room to use',
+  isSpace.value ? t('dialog.image_pack.create_description.space') : t('dialog.image_pack.create_description.room'),
 )
 
 const name = ref('')
@@ -50,14 +51,14 @@ const handleAdd = async () => {
     <USettingGroupRoot>
       <USettingGroupContent>
         <USettingGroupItem variant="raised">
-          <USettingComposite label="Create pack" :description>
+          <USettingComposite :label="$t('dialog.image_pack.create_label')" :description>
             <div class="flex gap-2 items-center">
               <UInput
                 v-model:model-value="name"
                 :disabled="!permissions.canEditImagePacks.value"
                 maxlength="100"
                 variant="top"
-                placeholder="Pack name"
+                :placeholder="$t('dialog.image_pack.name_placeholder')"
                 @keydown.enter="handleAdd"
               />
               <UButton
@@ -66,7 +67,7 @@ const handleAdd = async () => {
                 variant="default"
                 @click="handleAdd"
               >
-                <span>Create</span>
+                <span>{{ $t('common.create') }}</span>
               </UButton>
             </div>
           </USettingComposite>
@@ -76,7 +77,7 @@ const handleAdd = async () => {
 
     <USettingGroupRoot>
       <USettingGroupHeader>
-        <USettingGroupTitle> Packs </USettingGroupTitle>
+        <USettingGroupTitle>{{ $t('dialog.image_pack.packs') }}</USettingGroupTitle>
       </USettingGroupHeader>
 
       <USettingGroupContent>

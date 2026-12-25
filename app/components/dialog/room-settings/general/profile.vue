@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { injectRoomSettingsDialogContext } from '../../room-settings.vue'
 
-const { room, unsavedChanges, permissions, isEdited, roomNoun } = injectRoomSettingsDialogContext()
+const { room, unsavedChanges, permissions, isEdited, isSpace } = injectRoomSettingsDialogContext()
 
 const topic = computed({
   get: () => unsavedChanges.value['m.room.topic'].topic ?? '',
@@ -42,7 +42,7 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
     >
       <Img
         :src="avatarUrl"
-        :alt="`Avatar of ${resolveRoomName(room)}`"
+        :alt="$t('dialog.room_settings.profile.avatar_alt', { room: resolveRoomName(room) })"
         image-size="medium"
         class="rounded-sm shrink-0 size-20"
         square
@@ -80,15 +80,19 @@ const avatarUrl = useResolveImageUrl(() => unsavedChanges.value['m.room.avatar']
   </div>
 
   <!-- topic -->
-  <FormPrimitive label="Topic">
+  <FormPrimitive :label="$t('common.topic')">
     <UChip :ui="{ root: 'w-full' }" :show="isEdited(s => s['m.room.topic'])">
       <UTextarea
         v-model:model-value="topic"
         class="bg-surface-raised max-h-36 min-h-10"
         :disabled="!permissions.canEditRoomTopic.value"
-        :placeholder="`What's this ${roomNoun} about?`"
+        :placeholder="
+          isSpace
+            ? $t('dialog.room_settings.profile.topic_placeholder.space')
+            : $t('dialog.room_settings.profile.topic_placeholder.room')
+        "
         resizable="y"
-        label="Topic"
+        :label="$t('common.topic')"
       />
     </UChip>
   </FormPrimitive>

@@ -22,20 +22,21 @@ const enable = () => {
   <UAlertDialogRoot v-model:open="open" :prevent-close="editAccountData.isPending.value">
     <UAlertDialogContent>
       <UAlertDialogHeader>
-        <UAlertDialogTitle>Enable "{{ props.pack.display_name ?? props.pack.id }}"</UAlertDialogTitle>
+        <UAlertDialogTitle>{{
+          $t('dialog.image_pack.enable_title', { name: props.pack.display_name ?? props.pack.id })
+        }}</UAlertDialogTitle>
         <UAlertDialogDescription>
-          Enabling this image pack will allow you to use it in select foreign rooms, adding it to your account data.
-          Would you like to proceed?
+          {{ $t('dialog.image_pack.enable_description') }}
         </UAlertDialogDescription>
       </UAlertDialogHeader>
 
       <UAlertDialogFooter>
         <UAlertDialogCancel :disabled="editAccountData.isPending.value" variant="ghost" @click="open = false">
-          Cancel
+          {{ $t('common.cancel') }}
         </UAlertDialogCancel>
 
         <UButton variant="default" :is-loading="editAccountData.isPending.value" @click="enable">
-          <span>Enable pack</span>
+          <span>{{ $t('dialog.image_pack.enable') }}</span>
         </UButton>
       </UAlertDialogFooter>
     </UAlertDialogContent>

@@ -96,7 +96,7 @@ const inputEl = useTemplateRef('inputEl')
       <UDialogFooter>
         <UDialogClose :disabled="isCreating" variant="ghost">{{ $t('common.cancel') }}</UDialogClose>
         <UButton :disabled="r$.$invalid" :is-loading="isCreating" @click="handleCreate">
-          <span>{{ $t('me.create_chat.submit') }}</span>
+          <span>{{ $t('common.create') }}</span>
         </UButton>
       </UDialogFooter>
     </UDialogContent>

@@ -12,6 +12,8 @@ const images = defineModel<Record<string, EditablePackImage>>('images', { requir
 
 const scrollEl = useTemplateRef('scrollEl')
 
+const { t } = useI18n()
+
 const { contains } = useFilter({ sensitivity: 'base' })
 const visibleImages = computed(() => {
   const query = searchQuery.trim()
@@ -25,11 +27,11 @@ const draft = ref<{ shortcode: string; name: string }>()
 const getNameError = (shortcode: string, value: string) => {
   const name = value.trim()
 
-  if (name.length > 100) return 'Maximum length exceeded (100)'
-  if (!name.length) return 'Name cannot be empty'
-  if (!REGEX__IMAGE_PACK_SHORTCODE.test(name)) return 'Invalid characters'
+  if (name.length > 100) return t('dialog.image_pack.name_error.too_long')
+  if (!name.length) return t('dialog.image_pack.name_error.empty')
+  if (!REGEX__IMAGE_PACK_SHORTCODE.test(name)) return t('dialog.image_pack.name_error.invalid')
   if (objectEntries(images.value).some(([key, image]) => key !== shortcode && image.name === name))
-    return `"${name}" is already taken`
+    return t('dialog.image_pack.name_error.taken', { name })
 }
 
 const handleRemove = (shortcode: string, image: EditablePackImage) => {
