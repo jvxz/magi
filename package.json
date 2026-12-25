@@ -70,7 +70,7 @@
     "nuxt": "5.0.0-alpha.1",
     "nuxt-security": "2.7.0",
     "nuxt-twemoji": "4.0.6",
-    "quick-lru": "^7.3.0",
+    "quick-lru": "^8.0.0",
     "reka-ui": "3.0.0-alpha.1",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^3.3.1",
