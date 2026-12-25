@@ -4,14 +4,13 @@ const status = useMatrixStatus()
 
 const { t } = useI18n()
 const presenceLabel = computed(() => {
-  const presence = self.value?.presence
+  const presence = self.value?.presence || 'offline'
   switch (presence) {
     case 'online':
       return t('user_card.presence.online')
     case 'unavailable':
       return t('user_card.presence.unavailable')
     case 'offline':
-    case undefined:
       return t('user_card.presence.offline')
     default:
       return upperFirst(presence)
