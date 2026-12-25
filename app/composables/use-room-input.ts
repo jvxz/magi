@@ -40,6 +40,8 @@ export function useRoomInput(roomInput: MaybeRefOrGetter<Room>, spaceInput?: May
 
   const { onType } = useRoomMembersTyping(room)
 
+  const { t } = useI18n()
+
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const { client } = useMatrixClient()
@@ -163,7 +165,7 @@ export function useRoomInput(roomInput: MaybeRefOrGetter<Room>, spaceInput?: May
 
       // placeholder
       Placeholder.configure({
-        placeholder: () => `Message ${room.value.name}`,
+        placeholder: () => t('room.input.placeholder', { room: resolveRoomName(room.value) }),
       }),
 
       // keyboard interactions

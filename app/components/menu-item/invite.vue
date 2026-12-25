@@ -16,6 +16,6 @@ const canInvite = useRoomComputed(
 <template>
   <UMenuItem :disabled="!canInvite" @select="($emit('select', $event), payload && openDialog('invite', payload))">
     <Icon :name="ICON__INVITE" />
-    <span>Invite</span>
+    <span>{{ $t('common.invite') }}</span>
   </UMenuItem>
 </template>

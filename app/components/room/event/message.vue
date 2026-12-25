@@ -4,6 +4,7 @@ import { MsgType, EventType } from 'matrix-js-sdk'
 import { injectRoomInstanceContext } from '../instance.vue'
 import { injectEventListItemContext } from './generic.vue'
 
+const { t } = useI18n()
 const { room } = injectRoomInstanceContext()
 const { event, grouped, eventMember, eventUserId, eventProfile, ...ctx } = injectEventListItemContext()
 
@@ -16,7 +17,9 @@ const messageType = computed(() => eventContent.value?.msgtype)
 
 const { content: replyEventContent, isRedacted: isReplyEventRedacted } = useEventContent(() => replyEvent.value)
 const replyEventBody = computed(() =>
-  isReplyEventRedacted.value ? 'Original message was deleted' : formatReplyPreviewBody(replyEventContent.value?.body),
+  isReplyEventRedacted.value
+    ? t('room.message.original_deleted')
+    : formatReplyPreviewBody(replyEventContent.value?.body),
 )
 const replySenderId = computed(() => replyEvent.value?.getSender())
 const replyEventProfile = useUserProfile(replySenderId)

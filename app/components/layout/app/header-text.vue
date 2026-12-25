@@ -24,7 +24,7 @@ const motionProps: MotionProps = {
     <AnimatePresence mode="popLayout" :initial="false">
       <motion.div v-if="showInitializing" key="ready" class="flex gap-2 items-center" v-bind="motionProps">
         <USpinner class="size-4" />
-        <p class="text-sm font-medium">Initializing</p>
+        <p class="text-sm font-medium">{{ $t('app.header.initializing') }}</p>
       </motion.div>
 
       <motion.div
@@ -34,7 +34,7 @@ const motionProps: MotionProps = {
         v-bind="motionProps"
       >
         <Icon :name="ICON__OFFLINE" class="text-danger animate-pulse-alt" />
-        <p class="text-danger">Disconnected</p>
+        <p class="text-danger">{{ $t('app.header.disconnected') }}</p>
       </motion.div>
 
       <motion.div
@@ -44,7 +44,7 @@ const motionProps: MotionProps = {
         v-bind="motionProps"
       >
         <USpinner class="size-4 stroke-orange-900" />
-        <p class="text-sm text-orange-400 font-medium">Reconnecting</p>
+        <p class="text-sm text-orange-400 font-medium">{{ $t('app.header.reconnecting') }}</p>
       </motion.div>
 
       <motion.div v-else key="room" v-bind="motionProps">

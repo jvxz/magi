@@ -13,6 +13,7 @@ const { error, event, getReactors, isReactingTo, reactTo } = injectEventListItem
 const { room } = injectRoomInstanceContext()
 const { openDialog } = useGlobalDialog()
 
+const { t } = useI18n()
 const tooltipOpen = shallowRef(false)
 
 const selfReactionEvent = computed(() => isReactingTo(props.reaction))
@@ -46,7 +47,8 @@ const reactorsString = computed(() => {
 
     const firstThree = [...reactors.value].slice(0, 3)
 
-    return `${firstThree.map(reactor => getRoomMemberDisplayName(r, reactor)).join(', ')}, and ${diff} ${handlePlural(diff, 'others', 'other')}`
+    const names = firstThree.map(reactor => getRoomMemberDisplayName(r, reactor)).join(', ')
+    return t('room.reactions.names_and_others', { count: diff, names }, diff)
   }
 
   return Array.from(reactors.value, reactor => getRoomMemberDisplayName(r, reactor)).join(', ')
@@ -77,11 +79,21 @@ function handleReactionViewer() {
       </UTooltipTrigger>
 
       <UTooltipContent class="font-normal py-3 bg-popover flex gap-2 max-w-64 min-w-48 items-center">
-        <p role="button" class="font-normal cursor-pointer hover:underline" @click="handleReactionViewer">
-          <span class="font-medium">{{ reactorsString }}</span>
-          <span class="text-muted-foreground"> reacted with </span>
-          <span class="font-medium">{{ shortcode ? `:${shortcode}:` : reaction }}</span>
-        </p>
+        <i18n-t
+          keypath="room.reactions.reacted_with"
+          scope="global"
+          tag="p"
+          role="button"
+          class="text-muted-foreground font-normal cursor-pointer hover:underline"
+          @click="handleReactionViewer"
+        >
+          <template #users>
+            <span class="text-foreground font-medium">{{ reactorsString }}</span>
+          </template>
+          <template #reaction>
+            <span class="text-foreground font-medium">{{ shortcode ? `:${shortcode}:` : reaction }}</span>
+          </template>
+        </i18n-t>
       </UTooltipContent>
     </UTooltipRoot>
   </div>

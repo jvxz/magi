@@ -16,6 +16,24 @@ const canAttemptJoin = computed(
 )
 
 const { join } = useRoomActions(() => props.roomId)
+
+const { t } = useI18n()
+const joinRuleDescription = computed(() => {
+  switch (summary.value?.join_rule as JoinRule | undefined) {
+    case JoinRule.Public:
+      return t('room.preview.join_rule.public')
+    case JoinRule.Private:
+      return t('room.preview.join_rule.private')
+    case JoinRule.Restricted:
+      return t('room.preview.join_rule.restricted')
+    case JoinRule.Knock:
+      return t('room.preview.join_rule.knock')
+    case JoinRule.Invite:
+      return t('room.preview.join_rule.invite')
+    default:
+      return undefined
+  }
+})
 </script>
 
 <template>
@@ -46,7 +64,7 @@ const { join } = useRoomActions(() => props.roomId)
               <Icon :name="summary.join_rule === JoinRule.Public ? ICON__PUBLIC : ICON__PRIVATE" />
             </UTooltipTrigger>
 
-            <UTooltipContent> This room is {{ resolveJoinRuleLabel(summary.join_rule) }} </UTooltipContent>
+            <UTooltipContent> {{ joinRuleDescription }} </UTooltipContent>
           </UTooltipRoot>
         </div>
 
@@ -63,10 +81,15 @@ const { join } = useRoomActions(() => props.roomId)
       <div v-if="summary" class="flex flex-col gap-1">
         <p class="text-sm flex gap-1 items-center">
           <Icon :name="ICON__MEMBERS" />
-          <span class="tabular-nums">
-            {{ $n(summary.num_joined_members) }}
-            {{ handlePlural(summary.num_joined_members, 'members', 'member') }}
-          </span>
+          <i18n-t
+            keypath="common.member_count"
+            :plural="summary.num_joined_members"
+            scope="global"
+            tag="span"
+            class="tabular-nums"
+          >
+            <template #count>{{ $n(summary.num_joined_members) }}</template>
+          </i18n-t>
         </p>
       </div>
 
@@ -81,15 +104,17 @@ const { join } = useRoomActions(() => props.roomId)
               :disabled="isSummaryLoading || !canAttemptJoin"
               @click="join.mutate({ via })"
             >
-              <span v-if="isInvited">Accept invite</span>
+              <span v-if="isInvited">{{ $t('room.preview.accept_invite') }}</span>
               <span v-else>{{ $t('room.preview.join') }}</span>
             </UButton>
           </UTooltipTrigger>
 
-          <UTooltipContent> This room is not public </UTooltipContent>
+          <UTooltipContent>{{ $t('room.preview.not_public') }}</UTooltipContent>
         </UTooltipRoot>
 
-        <UButton v-if="summary" :disabled="!summary.world_readable" variant="outline"> Peek in room </UButton>
+        <UButton v-if="summary" :disabled="!summary.world_readable" variant="outline">{{
+          $t('room.preview.peek')
+        }}</UButton>
       </div>
     </div>
   </div>

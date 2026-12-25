@@ -20,6 +20,6 @@ const handleOpen = () => {
 <template>
   <UMenuItem @select="($emit('select', $event), handleOpen())">
     <Icon :name="ICON__SETTINGS" />
-    <span>{{ isRoomSpace ? 'Space' : 'Room' }} settings</span>
+    <span>{{ isRoomSpace ? $t('menu.space_settings') : $t('menu.room_settings') }}</span>
   </UMenuItem>
 </template>

@@ -28,7 +28,7 @@ const creator = useRoomComputed(spaceId, r => r?.getCreator())
             <UTooltipTrigger as-child>
               <Icon v-if="member.userId === creator" class="text-primary" :name="ICON__CREATOR" />
             </UTooltipTrigger>
-            <UTooltipContent>{{ $t('space.members.owner') }}</UTooltipContent>
+            <UTooltipContent>{{ $t('common.owner') }}</UTooltipContent>
           </UTooltipRoot>
         </UCardGroupItemTitle>
 

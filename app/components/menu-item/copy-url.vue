@@ -25,6 +25,6 @@ const handleCopy = async () => {
 <template>
   <UMenuItem :disabled="!isSupported || !id" @select="($emit('select', $event), handleCopy())">
     <Icon :name="ICON__COPY_URL" />
-    <span>Copy URL</span>
+    <span>{{ $t('common.copy_url') }}</span>
   </UMenuItem>
 </template>

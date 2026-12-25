@@ -1,7 +1,52 @@
 {
   "room": {
     "preview": {
-      "join": "Join room"
+      "join": "Join room",
+      "accept_invite": "Accept invite",
+      "not_public": "This room is not public",
+      "peek": "Peek in room",
+      "join_rule": {
+        "public": "This room is public",
+        "private": "This room is private",
+        "restricted": "This room is restricted",
+        "knock": "This room is knock-only",
+        "invite": "This room is invite-only"
+      }
+    },
+    "input": {
+      "placeholder": "Message {room}",
+      "no_results": "No results"
+    },
+    "message": {
+      "original_deleted": "Original message was deleted",
+      "decrypting": "Decrypting event...",
+      "decryption_failed": "Failed to decrypt event",
+      "reply_render_failed": "Could not render reply content"
+    },
+    "context_menu": {
+      "add_reaction": "Add reaction",
+      "view_reactions": "View reactions",
+      "delete_message": "Delete message",
+      "view_source": "View source",
+      "view_node_structure": "View node structure"
+    },
+    "members": {
+      "group": {
+        "admin": "Admin",
+        "moderator": "Moderator",
+        "member": "Member",
+        "unknown": "Unknown"
+      }
+    },
+    "typing": {
+      "one": "{first} is typing",
+      "two": "{first} and {second} are typing",
+      "three": "{first}, {second}, and {third} are typing",
+      "many": "{first}, {second}, {third}, and {count} other are typing | {first}, {second}, {third}, and {count} others are typing"
+    },
+    "reactions": {
+      "reacted_with": "{users} reacted with {reaction}",
+      "names_and_others": "{names}, and {count} other | {names}, and {count} others"
     }
   },
   "common": {
@@ -14,7 +59,11 @@
     "go_to_room": "Go to room",
     "more_options": "More options",
     "member_count": "{count} member | {count} members",
-    "room_count": "{count} room | {count} rooms"
+    "room_count": "{count} room | {count} rooms",
+    "owner": "Owner",
+    "invite": "Invite",
+    "copy_id": "Copy ID",
+    "copy_url": "Copy URL"
   },
   "auth": {
     "username": "Username",
@@ -112,10 +161,25 @@
       "search": "Search...",
       "empty_title": "No members found",
       "empty_description": "Try adjusting your search query",
-      "owner": "Owner",
       "joined": "{count} joined",
       "invited": "{count} invited",
       "filtered": "(filtered)"
+    }
+  },
+  "menu": {
+    "room_settings": "Room settings",
+    "space_settings": "Space settings",
+    "mention": "Mention {name}",
+    "message": "Message {name}",
+    "leave_room": "Leave room",
+    "leave_space": "Leave space",
+    "view_avatar": "View avatar"
+  },
+  "app": {
+    "header": {
+      "initializing": "Initializing",
+      "disconnected": "Disconnected",
+      "reconnecting": "Reconnecting"
     }
   }
 }

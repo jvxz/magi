@@ -83,7 +83,7 @@ watch(inputHighlightedSuggestionItem, idx => vlist.value?.scrollToIndex(idx, { a
         </VList>
 
         <UButton v-else variant="ghost" disabled class="gap-2 w-full justify-start opacity-100!">
-          <span class="text-muted-foreground font-normal">No results</span>
+          <span class="text-muted-foreground font-normal">{{ $t('room.input.no_results') }}</span>
         </UButton>
       </div>
     </template>

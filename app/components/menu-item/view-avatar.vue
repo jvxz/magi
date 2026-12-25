@@ -10,6 +10,6 @@ const { openDialog } = useGlobalDialog()
 <template>
   <UMenuItem :disabled="!payload" @select="($emit('select', $event), payload && openDialog('image', payload))">
     <Icon :name="ICON__VIEW_AVATAR" />
-    <span>View avatar</span>
+    <span>{{ $t('menu.view_avatar') }}</span>
   </UMenuItem>
 </template>

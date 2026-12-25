@@ -17,6 +17,6 @@ const type = computed(() => props.event.getType())
       {{ getStickerName(event) }}
     </span>
 
-    <span v-else class="text-muted-foreground italic"> Could not render reply content </span>
+    <span v-else class="text-muted-foreground italic">{{ $t('room.message.reply_render_failed') }}</span>
   </template>
 </template>
