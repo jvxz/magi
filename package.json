@@ -63,7 +63,7 @@
     "h3": "^2.1.2",
     "idb-keyval": "^6.3.0",
     "marked": "^18.4.4",
-    "matrix-js-sdk": "^41.9.0",
+    "matrix-js-sdk": "^45.4.0",
     "microlighter": "^2.2.0",
     "motion-v": "^2.15.0",
     "nitro": "3.0.26122300",
