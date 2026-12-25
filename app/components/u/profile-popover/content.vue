@@ -25,6 +25,15 @@ const parsedUserId = computed(() => parseUserId(roomMember.value?.userId))
 const membership = useRoomMembership(room, userId)
 const { powerLevelName } = useRoomMemberPowerLevel(room, userId)
 
+const { t } = useI18n()
+const powerLevelLabels = computed<Record<PowerLevelName, string>>(() => ({
+  admin: t('room.members.group.admin'),
+  member: t('room.members.group.member'),
+  moderator: t('room.members.group.moderator'),
+  owner: t('common.owner'),
+  unknown: t('room.members.group.unknown'),
+}))
+
 const isSelf = computed(() => self.value?.userId === user.value?.userId)
 
 const { copy } = useClipboard()
@@ -117,10 +126,12 @@ function viewAvatar() {
                       }"
                       @click="open = false"
                     >
-                      Explore rooms
+                      {{ $t('ui.profile.explore_rooms') }}
                     </NuxtLink>
                   </UDropdownMenuItem>
-                  <UDropdownMenuItem @click="copy(parsedUserId.homeserver)"> Copy URL </UDropdownMenuItem>
+                  <UDropdownMenuItem @click="copy(parsedUserId.homeserver)">{{
+                    $t('common.copy_url')
+                  }}</UDropdownMenuItem>
                 </UDropdownMenuContent>
               </UDropdownMenuRoot>
             </div>
@@ -133,11 +144,15 @@ function viewAvatar() {
             class="flex flex-wrap gap-1 *:text-xs *:font-normal *:rounded-full *:max-w-28 *:block *:truncate"
           >
             <UBadge variant="outline">
-              {{ upperFirst(powerLevelName) }}
+              {{ powerLevelLabels[powerLevelName] }}
             </UBadge>
           </div>
 
-          <UInput v-if="!isSelf" :placeholder="`Message ${displayName}`" :ui="{ input: 'text-xs bg-transparent' }" />
+          <UInput
+            v-if="!isSelf"
+            :placeholder="$t('ui.profile.message_placeholder', { name: displayName })"
+            :ui="{ input: 'text-xs bg-transparent' }"
+          />
         </div>
       </UCardRoot>
     </PopoverContent>

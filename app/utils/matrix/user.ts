@@ -11,7 +11,7 @@ import { mxcToHttps } from './general'
 // adapted from https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/matrix.ts#L26
 
 export function getDisplayNameFallback(maybeUserOrId: MaybeUserOrId | undefined) {
-  if (!maybeUserOrId) return 'Unknown user'
+  if (!maybeUserOrId) return t('common.unknown_user')
 
   const userId = resolveUserId(maybeUserOrId)
 
@@ -69,8 +69,8 @@ export function resolveUserName(user: User | RoomMember | string | undefined) {
 export function parseUserId(userId: string | undefined) {
   if (!userId) {
     return {
-      homeserver: 'Unknown homeserver',
-      name: 'Unknown name',
+      homeserver: t('common.unknown_homeserver'),
+      name: t('common.unknown_name'),
     }
   }
 

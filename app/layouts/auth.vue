@@ -24,6 +24,8 @@ export const [injectAuthLayoutContext, provideAuthLayoutContext] = createContext
 </script>
 
 <script lang="ts" setup>
+const { t } = useI18n()
+
 const urlParams = useUrlSearchParams('history', {
   initialValue: {
     homeserver: 'matrix.org',
@@ -35,7 +37,7 @@ const error = shallowRef<AppError>()
 const formError = shallowRef<AppError>()
 const isLoggingIn = ref(false)
 const isLoadingLocal = ref(false)
-const pendingText = ref('Fetching homeserver config...')
+const pendingText = ref(t('auth.pending.homeserver_config'))
 const isSSONavigating = ref(false)
 const rateLimitRetryAfterMs = ref(-1)
 
@@ -67,9 +69,9 @@ const isLoading = computed(
 syncRef(isLoading, isLoadingLocal, { direction: 'ltr' })
 
 watchEffect(() => {
-  if (isFetchingHomeserverConfig.value) return (pendingText.value = 'Fetching homeserver config...')
-  if (isPendingLoginFlows.value) return (pendingText.value = 'Fetching login flows...')
-  if (isPendingRegistrationCapability.value) return (pendingText.value = 'Fetching registration capability...')
+  if (isFetchingHomeserverConfig.value) return (pendingText.value = t('auth.pending.homeserver_config'))
+  if (isPendingLoginFlows.value) return (pendingText.value = t('auth.pending.login_flows'))
+  if (isPendingRegistrationCapability.value) return (pendingText.value = t('auth.pending.registration_capability'))
 })
 
 const router = useRouter()

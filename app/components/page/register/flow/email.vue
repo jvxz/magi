@@ -3,6 +3,7 @@ import { email, required, sameAs, withMessage } from '@regle/rules'
 
 import { injectAuthLayoutContext } from '~/layouts/auth.vue'
 
+const { t } = useI18n()
 const { clearFormError, matrixClient, setFormError } = injectAuthLayoutContext()
 
 const form = ref({
@@ -17,11 +18,11 @@ const { r$ } = useRegle(form, {
     required,
     sameAs: withMessage(
       sameAs(() => form.value.password),
-      'Passwords do not match',
+      () => t('auth.register.passwords_mismatch'),
     ),
   },
   email: {
-    email: withMessage(email, 'Invalid email address'),
+    email: withMessage(email, () => t('auth.register.invalid_email')),
     required,
   },
   password: { required },
@@ -63,20 +64,30 @@ async function handleSubmit() {
 
 <template>
   <form class="contents" @submit.prevent="handleSubmit">
-    <FormInput v-model:model-value="r$.username.$value" required label="Username" :error="r$.username.$errors" />
-    <FormInput v-model:model-value="r$.email.$value" required label="Email" :error="r$.email.$errors" />
+    <FormInput
+      v-model:model-value="r$.username.$value"
+      required
+      :label="$t('auth.username')"
+      :error="r$.username.$errors"
+    />
+    <FormInput
+      v-model:model-value="r$.email.$value"
+      required
+      :label="$t('auth.register.email')"
+      :error="r$.email.$errors"
+    />
     <FormInput
       v-model:model-value="r$.password.$value"
       type="password"
       required
-      label="Password"
+      :label="$t('auth.password')"
       :error="r$.password.$errors"
     />
     <FormInput
       v-model:model-value="r$.confirmPassword.$value"
       type="password"
       required
-      label="Confirm password"
+      :label="$t('auth.register.confirm_password')"
       :error="r$.confirmPassword.$errors"
     />
 
@@ -88,7 +99,7 @@ async function handleSubmit() {
       class="w-full"
       @click="handleSubmit"
     >
-      <span>Register</span>
+      <span>{{ $t('auth.register.submit') }}</span>
     </UButton>
   </form>
 </template>

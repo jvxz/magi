@@ -11,8 +11,10 @@ const props = defineProps<
 >()
 const emits = defineEmits<DialogRootEmits>()
 
+const { t } = useI18n()
+
 const room = useRoom(() => props.room)
-const roomName = useRoomComputed(room, r => (r ? resolveRoomName(r) : 'room'))
+const roomName = useRoomComputed(room, r => (r ? resolveRoomName(r) : t('dialog.invite.fallback_room')))
 
 const { self } = useSelf()
 const { r$ } = useRegle(
@@ -21,10 +23,13 @@ const { r$ } = useRegle(
     userId: '',
   },
   {
-    reason: { string: withMessage(string, 'The reason must be a string') },
+    reason: { string: withMessage(string, () => t('dialog.invite.reason_not_string')) },
     userId: {
       ...regleUserIdDefs,
-      disallowSelf: withMessage(e => isString(e) && e !== self.value?.userId, 'You cannot invite yourself'),
+      disallowSelf: withMessage(
+        e => isString(e) && e !== self.value?.userId,
+        () => t('dialog.invite.cannot_invite_self'),
+      ),
     },
   },
 )
@@ -62,7 +67,7 @@ const handleInvite = async () => {
   <UDialogRoot v-bind="forwarded" :open :prevent-close="isInviting">
     <UDialogContent v-if="room" @open-auto-focus.prevent="inputEl?.$el.focus">
       <UDialogHeader :close-disabled="isInviting">
-        <UDialogTitle class="truncate"> Invite to "{{ roomName }}" </UDialogTitle>
+        <UDialogTitle class="truncate">{{ $t('dialog.invite.title', { room: roomName }) }}</UDialogTitle>
       </UDialogHeader>
 
       <form class="flex flex-col gap-2" @submit.prevent="handleInvite">
@@ -71,7 +76,7 @@ const handleInvite = async () => {
           v-model:model-value="r$.userId.$value"
           :disabled="isInviting"
           disable-pw
-          label="User ID"
+          :label="$t('common.user_id')"
           :error="r$.userId.$errors"
           placeholder="@alice:matrix.org"
           required
@@ -81,15 +86,17 @@ const handleInvite = async () => {
           v-model:model-value="r$.reason.$value"
           :disabled="isInviting"
           disable-pw
-          label="Reason"
+          :label="$t('dialog.invite.reason')"
           :error="r$.reason.$errors"
           textarea
         />
       </form>
 
       <UDialogFooter>
-        <UDialogClose :disabled="isInviting" variant="ghost"> Close </UDialogClose>
-        <UButton :is-loading="isInviting" :disabled="r$.$invalid" @click="handleInvite"> <span>Invite</span> </UButton>
+        <UDialogClose :disabled="isInviting" variant="ghost">{{ $t('common.close') }}</UDialogClose>
+        <UButton :is-loading="isInviting" :disabled="r$.$invalid" @click="handleInvite">
+          <span>{{ $t('common.invite') }}</span>
+        </UButton>
       </UDialogFooter>
     </UDialogContent>
   </UDialogRoot>

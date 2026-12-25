@@ -1,0 +1,661 @@
+{
+  "room": {
+    "preview": {
+      "join": "Join room",
+      "accept_invite": "Accept invite",
+      "not_public": "This room is not public",
+      "peek": "Peek in room",
+      "join_rule": {
+        "public": "This room is public",
+        "private": "This room is private",
+        "restricted": "This room is restricted",
+        "knock": "This room is knock-only",
+        "invite": "This room is invite-only"
+      }
+    },
+    "input": {
+      "placeholder": "Message {room}"
+    },
+    "message": {
+      "original_deleted": "Original message was deleted",
+      "decrypting": "Decrypting event...",
+      "decryption_failed": "Failed to decrypt event",
+      "reply_render_failed": "Could not render reply content"
+    },
+    "context_menu": {
+      "add_reaction": "Add reaction",
+      "view_reactions": "View reactions",
+      "view_source": "View source",
+      "view_node_structure": "View node structure"
+    },
+    "members": {
+      "group": {
+        "admin": "Admin",
+        "moderator": "Moderator",
+        "member": "Member",
+        "unknown": "Unknown"
+      }
+    },
+    "typing": {
+      "one": "{first} is typing",
+      "two": "{first} and {second} are typing",
+      "three": "{first}, {second}, and {third} are typing",
+      "many": "{first}, {second}, {third}, and {count} other are typing | {first}, {second}, {third}, and {count} others are typing"
+    },
+    "reactions": {
+      "reacted_with": "{users} reacted with {reaction}",
+      "names_and_others": "{names}, and {count} other | {names}, and {count} others"
+    }
+  },
+  "common": {
+    "or": "or",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "home": "Home",
+    "members": "Members",
+    "topic": "Topic",
+    "go_to_room": "Go to room",
+    "more_options": "More options",
+    "member_count": "{count} member | {count} members",
+    "room_count": "{count} room | {count} rooms",
+    "owner": "Owner",
+    "invite": "Invite",
+    "copy_id": "Copy ID",
+    "copy_url": "Copy URL",
+    "delete_message": "Delete message",
+    "user_id": "User ID",
+    "upload": "Upload",
+    "close": "Close",
+    "leave": "Leave",
+    "continue": "Continue",
+    "create": "Create",
+    "proceed": "Proceed",
+    "image_count": "{count} image | {count} images",
+    "search": "Search",
+    "general": "General",
+    "messaging": "Messaging",
+    "emojis_stickers": "Emojis & stickers",
+    "dismiss": "Dismiss",
+    "learn_more": "Learn more",
+    "no_results": "No results",
+    "search_placeholder": "Search...",
+    "room": "Room",
+    "unknown_user": "Unknown user",
+    "unknown_homeserver": "Unknown homeserver",
+    "unknown_name": "Unknown name",
+    "unknown_image": "Unknown image",
+    "user": "User"
+  },
+  "auth": {
+    "username": "Username",
+    "password": "Password",
+    "continue_with_sso": "Continue with SSO",
+    "registrations_disabled": "Registrations are disabled on this homeserver.",
+    "pending": {
+      "homeserver_config": "Fetching homeserver config...",
+      "login_flows": "Fetching login flows...",
+      "registration_capability": "Fetching registration capability..."
+    },
+    "login": {
+      "link": "Login",
+      "submit": "Log in",
+      "need_account": "Need an account? {register}"
+    },
+    "register": {
+      "link": "Register",
+      "submit": "Register",
+      "have_account": "Have an account? {login}",
+      "email": "Email",
+      "confirm_password": "Confirm password",
+      "passwords_mismatch": "Passwords do not match",
+      "invalid_email": "Invalid email address",
+      "unsupported_flows": "Magi currently does not support the authentication flows available on this homeserver. Feel free to try a different one",
+      "disabled_title": "Registrations disabled",
+      "disabled_description": "Registrations are disabled on this homeserver. Login instead, or choose a different one"
+    }
+  },
+  "explore": {
+    "title": "Explore",
+    "error_title": "An error occurred",
+    "error_description": "The desired homeserver's public rooms could not be loaded. Make sure you have inputted the correct URL",
+    "empty_title": "No rooms found",
+    "empty_description": "The desired homeserver does not appear to have any public rooms",
+    "empty_search_description": "The search query yielded no results. Try another one",
+    "add_server": {
+      "action": "Add server",
+      "title": "Enter a homeserver URL",
+      "already_added": "This homeserver is already added",
+      "required": "Value must not be empty"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}"
+    },
+    "room": {
+      "no_description": "(no description)"
+    }
+  },
+  "me": {
+    "find_conversation": "Find or start a conversation",
+    "unknown_room": "Unknown Room",
+    "home": {
+      "pinned": "Pinned",
+      "recent": "Recent",
+      "pinned_empty": "You have no pinned rooms",
+      "recent_empty": "You have no recent rooms",
+      "not_joined": "Not joined",
+      "pin_room": "Pin room",
+      "unpin_room": "Unpin room",
+      "remove_from_recents": "Remove from recents",
+      "never_show_in_recents": "Never show in recents"
+    },
+    "invites": {
+      "title": "Invites",
+      "empty": "No pending invites",
+      "invited_by": "Invited by {user}",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "create_chat": {
+      "title": "Create chat",
+      "description": "Enter a user's ID to create a chat with them",
+      "encrypt": "Encrypt room",
+      "encrypt_description": "Enable end-to-end encryption for this room. {warning}",
+      "encrypt_warning": "Once the room is created, this cannot be changed."
+    }
+  },
+  "space": {
+    "browse": {
+      "link": "Browse Rooms",
+      "rooms": "Rooms",
+      "suggested": "Suggested",
+      "join": "Join",
+      "founded": "Founded {date}",
+      "empty": "No rooms available",
+      "error": "Unable to get rooms. Please try again later"
+    },
+    "members": {
+      "empty_title": "No members found",
+      "empty_description": "Try adjusting your search query",
+      "joined": "{count} joined",
+      "invited": "{count} invited",
+      "filtered": "(filtered)"
+    }
+  },
+  "menu": {
+    "room_settings": "Room settings",
+    "space_settings": "Space settings",
+    "mention": "Mention {name}",
+    "message": "Message {name}",
+    "leave_room": "Leave room",
+    "leave_space": "Leave space",
+    "view_avatar": "View avatar"
+  },
+  "app": {
+    "header": {
+      "initializing": "Initializing",
+      "disconnected": "Disconnected",
+      "reconnecting": "Reconnecting"
+    }
+  },
+  "dialog": {
+    "delete_message": {
+      "reason_label": "Reason (optional)",
+      "shift_hint": "Shift + click to skip this dialog"
+    },
+    "edit_image": {
+      "title": "Upload image"
+    },
+    "invite": {
+      "title": "Invite to \"{room}\"",
+      "fallback_room": "room",
+      "reason": "Reason",
+      "reason_not_string": "The reason must be a string",
+      "cannot_invite_self": "You cannot invite yourself"
+    },
+    "leave": {
+      "title": "Are you sure?",
+      "only_member": "You are the only remaining member of this room. Nobody will be able to access this room again.",
+      "need_invite": "You will need an invite to join this room again."
+    },
+    "reactions_viewer": {
+      "title": "Reactions",
+      "description": "Reactions for the selected event"
+    },
+    "uia": {
+      "default_title": "Additional info required",
+      "default_description": "Fill out the form below to proceed",
+      "email": {
+        "title": "Email verification pending",
+        "description": "Check your inbox to verify your account. If you don't see the email, check your spam folder"
+      },
+      "recaptcha": {
+        "title": "Verification required",
+        "description": "Solve the reCAPTCHA to verify that you are not a robot"
+      }
+    },
+    "room_settings": {
+      "tabs": {
+        "permissions": "Permissions"
+      },
+      "encryption": {
+        "title": "Room encryption",
+        "description": "Protect messages in this room with end-to-end encryption",
+        "tooltip": "Once enabled, encryption cannot be disabled",
+        "confirm": "You are attempting to enable encryption for this room. Once you enable it, you cannot disable it. Would you like to proceed?"
+      },
+      "profile": {
+        "avatar_alt": "Avatar of {room}",
+        "topic_placeholder": {
+          "room": "What's this room about?",
+          "space": "What's this space about?"
+        }
+      },
+      "access": {
+        "title": "Access & discovery",
+        "join_label": {
+          "room": "Room access",
+          "space": "Space access"
+        },
+        "join_description": {
+          "room": "Change how users are able to join this room",
+          "space": "Change how users are able to join this space"
+        },
+        "directory_label": "Display in directory",
+        "directory_description": {
+          "room": "Allow users to discover your room from your homeserver's public directory",
+          "space": "Allow users to discover your space from your homeserver's public directory"
+        },
+        "history_label": "History visibility",
+        "history_description": "Allow users to read messages sent before they joined"
+      },
+      "addresses": {
+        "title": "Addresses",
+        "description": {
+          "room": "Users can join the room using any of these addresses. Published addresses are shown on the room for everyone to see",
+          "space": "Users can join the space using any of these addresses. Published addresses are shown on the space for everyone to see"
+        },
+        "empty": "No addresses added",
+        "main": "Main",
+        "published": "Published",
+        "set_main": "Set main",
+        "unset_main": "Unset main",
+        "publish": "Publish",
+        "unpublish": "Unpublish",
+        "add": "Add address"
+      },
+      "permissions": {
+        "default_label": "Default power level",
+        "default_description": "Power level for users who were not specifically assigned one",
+        "group": {
+          "users": "Users",
+          "moderation": "Moderation",
+          "profile": {
+            "room": "Room profile",
+            "space": "Space profile"
+          },
+          "settings": {
+            "room": "Room settings",
+            "space": "Space settings"
+          }
+        },
+        "manage_space_children": "Manage space children",
+        "send_messages": "Send messages",
+        "delete_own_messages": "Delete own messages",
+        "notify_everyone": "Notify everyone",
+        "invite_users": "Invite users",
+        "kick_users": "Kick users",
+        "ban_users": "Ban users",
+        "delete_messages": "Delete messages",
+        "edit_avatar": "Edit avatar",
+        "change_name": "Change name",
+        "edit_topic": "Edit topic",
+        "change_member_access": "Change member access",
+        "change_history_visibility": "Change history visibility",
+        "edit_alias": {
+          "room": "Edit room alias",
+          "space": "Edit space alias"
+        },
+        "change_power_levels": "Change power levels",
+        "change_other_settings": "Change other settings",
+        "upgrade_room": "Upgrade room"
+      }
+    },
+    "image_pack": {
+      "create_label": "Create pack",
+      "create_description": {
+        "room": "Create an image pack for this room to use",
+        "space": "Create an image pack for all descendant rooms to use"
+      },
+      "name_placeholder": "Pack name",
+      "packs": "Packs",
+      "enable_title": "Enable \"{name}\"",
+      "enable_description": "Enabling this image pack will allow you to use it in select foreign rooms, adding it to your account data. Would you like to proceed?",
+      "enable": "Enable pack",
+      "enter_name": "Enter name...",
+      "usage": {
+        "emoticon": "Emoji",
+        "sticker": "Sticker",
+        "both": "Emoji & sticker"
+      },
+      "add_images": "Add images",
+      "search_images": "Search images",
+      "name_error": {
+        "too_long": "Maximum length exceeded (100)",
+        "empty": "Name cannot be empty",
+        "invalid": "Invalid characters",
+        "taken": "\"{name}\" is already taken"
+      }
+    }
+  },
+  "matrix": {
+    "join_rule": {
+      "invite": "Invite only",
+      "knock": "Knock or invite",
+      "private": "Private",
+      "public": "Public",
+      "restricted": "Restricted"
+    },
+    "history_visibility": {
+      "world_readable": {
+        "label": "Anyone",
+        "description": "Readable without joining"
+      },
+      "shared": {
+        "label": "Members",
+        "description": "All history, including before they joined"
+      },
+      "invited": {
+        "label": "Since invite",
+        "description": "History from when they were invited"
+      },
+      "joined": {
+        "label": "Since joining",
+        "description": "History from when they joined"
+      }
+    }
+  },
+  "settings": {
+    "category": {
+      "accessibility": "Accessibility",
+      "advanced": "Advanced",
+      "appearance": "Appearance",
+      "devices": "Devices"
+    },
+    "item": {
+      "ui_animations": {
+        "title": "UI animations",
+        "description": "Whether to enable animations in the app"
+      },
+      "developer_mode": {
+        "title": "Developer mode",
+        "description": "Enable developer mode"
+      },
+      "resync": {
+        "title": "Re-sync Magi",
+        "description": "Delete all cached data in Magi and fetch fresh data from the homeserver. This may fix some issues if you are having issues with state in the app."
+      },
+      "palette": {
+        "title": "Color palette",
+        "description": "Color palette of the app"
+      },
+      "system_font": {
+        "title": "System font",
+        "description": "Use system's default font instead of Magi's custom font"
+      },
+      "typing_events": {
+        "title": "Emit typing status",
+        "description": "Share your typing status with the current room"
+      },
+      "visible_event_types": {
+        "title": "Visible system event types",
+        "description": "Choose which system events show up in the event list"
+      }
+    },
+    "resync": {
+      "confirm": "Re-syncing Magi does not log you out or invalidate your recovery key. Continuing will refresh the page when finished."
+    },
+    "visible_events": {
+      "group": {
+        "room_settings": "Room settings",
+        "room_profile": "Room profile"
+      },
+      "joins_leaves": "Joins & leaves",
+      "invites_knocks": "Invites & knocks",
+      "kicks_bans": "Kicks & bans",
+      "profile_changes": "Profile changes",
+      "join_rules": "Join rules",
+      "guest_access": "Guest access",
+      "primary_alias": "Primary alias",
+      "name": "Name",
+      "avatar": "Avatar",
+      "encryption": "Encryption",
+      "emoji_stickers": "Emoji & stickers"
+    },
+    "devices": {
+      "list": "Device list",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "current": "Current device",
+      "more_details": "More details",
+      "last_active": "Last active {time}",
+      "last_active_unknown": "Last active (unknown)",
+      "unknown": "(unknown)",
+      "field": {
+        "device_id": "Device ID",
+        "display_name": "Display name",
+        "ip_address": "IP address",
+        "last_active": "Last active",
+        "user_agent": "User agent"
+      },
+      "rename": "Rename",
+      "rename_title": "Rename \"{name}\"",
+      "name_label": "Device name"
+    },
+    "image_packs": {
+      "room": "Room packs",
+      "user": "User pack",
+      "set_up": "Set up",
+      "user_description": "A user pack is an image pack scoped to your account. Only you can manage it and use the images in it."
+    },
+    "general_placeholder": "General settings",
+    "sidebar": {
+      "edit_profile": "Edit Profile"
+    },
+    "logout": {
+      "action": "Log out",
+      "confirm": "Are you sure you want to log out?"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "copy_error": "Copy error",
+    "dismiss_all": "Dismiss all",
+    "none_to_dismiss": "No notifications to dismiss",
+    "caught_up": "You're all caught up",
+    "invite": {
+      "title": "Invited to {room}",
+      "description": "You were invited to {room}",
+      "description_by": "You were invited to {room} by {user}",
+      "go": "Go to invite"
+    },
+    "device_removed": {
+      "title": "Removed device",
+      "description": "Device ID {id}'s authentication was removed"
+    }
+  },
+  "ui": {
+    "copy": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "copied_text": "Copied text",
+      "click_to_copy": "Click to copy"
+    },
+    "codeblock": {
+      "view_in_dialog": "View in dialog"
+    },
+    "drop_files": "Drop files here",
+    "unsaved_changes": {
+      "title": "There are unsaved changes",
+      "override_warning": "Confirming will override changes that were made while you were editing",
+      "reset": "Reset",
+      "confirm": "Confirm"
+    },
+    "media_picker": {
+      "emojis": "Emojis",
+      "stickers": "Stickers",
+      "emoji": "Emoji",
+      "sticker": "Sticker",
+      "recents": "Recents",
+      "personal": "Personal",
+      "search_emoji": "Search emoji",
+      "result_count": "{count} result | {count} results"
+    },
+    "profile": {
+      "explore_rooms": "Explore rooms",
+      "message_placeholder": "Message {name}",
+      "unknown_mutual_rooms": "Unknown mutual rooms",
+      "mutual_room_count": "{count} mutual room | {count} mutual rooms"
+    },
+    "sort": {
+      "name": "Name",
+      "date_modified": "Date modified",
+      "date_created": "Date created",
+      "last_active": "Last active",
+      "verified": "Verified",
+      "enabled": "Enabled",
+      "ascending": "Sort ascending",
+      "descending": "Sort descending"
+    },
+    "display_mode": {
+      "all": "All rooms",
+      "direct": "Direct rooms",
+      "loose": "Loose rooms",
+      "orphan": "Orphan rooms"
+    },
+    "tooltip_icon": {
+      "direct": "Direct room",
+      "encrypted": "Encrypted",
+      "image_pack_emoji": "Usable as emojis",
+      "image_pack_sticker": "Usable as stickers"
+    }
+  },
+  "user_card": {
+    "mute": "Mute",
+    "deafen": "Deafen",
+    "input_settings": "Input Settings",
+    "output_settings": "Output Settings",
+    "user_settings": "User Settings",
+    "presence": {
+      "online": "Online",
+      "offline": "Offline",
+      "unavailable": "Unavailable"
+    }
+  },
+  "errors": {
+    "auth": {
+      "email_rate_limited": "Email requests are rate limited",
+      "email_rate_limited_for": "Email requests are rate limited for {seconds}s",
+      "email_in_use": "This email is already in use",
+      "email_rate_limited_fix": "Wait, then try again",
+      "homeserver_error_fix": "Try again shortly, or try a different homeserver",
+      "homeserver_error": "The homeserver returned an error",
+      "homeserver_resolve_failed": "Failed to resolve homeserver",
+      "homeserver_unreachable_fix": "Check the URL for typos",
+      "homeserver_unreachable": "Couldn't reach the homeserver",
+      "invalid_homeserver_fix": "Check the URL for typos",
+      "invalid_homeserver": "Invalid homeserver",
+      "login_failed": "Failed to log in",
+      "popup_blocked_fix": "Allow popups for this site to continue with SSO",
+      "popup_blocked": "Popup blocked",
+      "registration_disabled": "Registration disabled",
+      "registration_disabled_why": "This homeserver has disabled users from creating new accounts",
+      "registration_failed": "Failed to register",
+      "unsupported_registration_steps": "Registration unsupported",
+      "unsupported_registration_steps_why": "This homeserver needs registration steps Magi doesn't support yet",
+      "no_login_token": "No login token found",
+      "no_base_url": "No base URL found"
+    },
+    "upload": {
+      "files_not_image": "{count} file is not an image | {count} files are not images",
+      "files_too_large": "{count} file is larger than {size} | {count} files are larger than {size}",
+      "file_too_large": "File is too large",
+      "file_larger_than": "File is larger than {size}",
+      "files_invalid_fix": "Copy the error to see which ones",
+      "files_too_large_fix": "Copy the error to see which ones",
+      "file_too_large_fix": "Pick a smaller file or compress it first",
+      "file_too_large_why": "Your homeserver denies files larger than a certain size",
+      "upload_failed": "Failed to upload file"
+    },
+    "room": {
+      "join_failed": "Failed to join {room}",
+      "leave_failed": "Failed to leave {room}",
+      "missing_permission": "Missing permission to change {key}",
+      "save_settings_failed": "Failed to save {room} settings",
+      "react_failed_with": "Failed to react with {reaction}",
+      "react_failed": "Failed to react",
+      "unreact_failed_with": "Failed to remove {reaction} reaction",
+      "unreact_failed": "Failed to remove reaction",
+      "fallback_name": "room",
+      "create_failed": "Failed to create chat",
+      "event_send_failed": "Event failed to send",
+      "redact_failed": "Failed to delete message"
+    },
+    "image_pack": {
+      "deleted_title": "\"{name}\" deleted",
+      "creation_failed": "Failed to create image pack",
+      "deleted_while_viewing_why": "The image pack was deleted while you were viewing it",
+      "edit_failed": "Failed to edit image pack"
+    },
+    "network_unreachable": "Couldn't reach the server. Check your connection",
+    "client": {
+      "account_data_creation_failed": "Failed to mutate account data",
+      "resync_failed": "Failed to re-sync Magi"
+    },
+    "device": {
+      "rename_failed": "Failed to rename device"
+    }
+  },
+  "validation": {
+    "user_id_required": "User ID is required",
+    "invalid_user_id": "Invalid user ID",
+    "no_spaces": "No spaces allowed",
+    "invalid_characters": "Invalid characters",
+    "max_length": "Maximum length exceeded"
+  },
+  "system": {
+    "banned": "{user} was banned by {by}",
+    "unbanned": "{user} was unbanned by {by}",
+    "kicked": "{user} was kicked by {by}",
+    "display_name_changed": "{user} changed their display name",
+    "display_name_removed": "{user} removed their display name",
+    "avatar_changed": "{user} changed their avatar",
+    "avatar_removed": "{user} removed their avatar",
+    "left": "{user} left the room",
+    "joined": "{user} joined the room",
+    "knocked": "{user} knocked on the room",
+    "invited": "{user} was invited to the room by {by}",
+    "unknown_membership": "Unknown membership event",
+    "alt_aliases_updated": "Room alternative addresses were updated",
+    "alias_changed": "Room primary alias was changed to {alias}",
+    "alias_removed": "Room primary alias was removed",
+    "name_changed": "Room name was changed to {name}",
+    "name_removed": "Room name was removed",
+    "guests_allowed": "Room guest access policy now allows guests",
+    "guests_forbidden": "Room guest access policy now forbids guests",
+    "join_rule_set": "Room join policy is now {rule}",
+    "join_rule_changed": "Room join policy was changed",
+    "topic_updated": "Room topic was updated",
+    "topic_removed": "Room topic was removed",
+    "room_avatar_changed": "Room avatar was changed",
+    "room_avatar_removed": "Room avatar was removed",
+    "encryption_enabled": "Room encryption was enabled",
+    "image_pack_deleted": "Image pack was deleted",
+    "image_pack_deleted_named": "Image pack {name} was deleted",
+    "image_pack_updated": "Image pack was updated",
+    "image_pack_updated_named": "Image pack {name} was updated",
+    "image_pack_created": "Image pack was created",
+    "image_pack_created_named": "Image pack {name} was created"
+  }
+}

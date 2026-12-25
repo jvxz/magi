@@ -28,6 +28,8 @@ const props = withDefaults(defineProps<UClickToCopyProps>(), {
 
 const emits = defineEmits<UClickToCopyEmits>()
 
+const { t } = useI18n()
+
 const { polite } = useAnnouncer()
 
 const el = useTemplateRef('el')
@@ -39,7 +41,7 @@ async function onCopy() {
 
   await copy(text)
   emits('copy', text)
-  polite('Copied text')
+  polite(t('ui.copy.copied_text'))
 }
 
 defineExpose({ copied, copy: onCopy })
@@ -56,7 +58,7 @@ defineExpose({ copied, copy: onCopy })
         data-slot="click-to-copy"
         :data-copied="copied ? '' : undefined"
         class="underline-dotted cursor-pointer hover:underline"
-        :title="withTitle ? 'Click to copy' : undefined"
+        :title="withTitle ? $t('ui.copy.click_to_copy') : undefined"
         @click="onCopy"
       >
         <slot :copied :copy="onCopy" />

@@ -24,7 +24,7 @@ const delegated = reactiveOmit(props, ['title', 'text', 'open'])
       </div>
 
       <UDialogFooter>
-        <UDialogClose> Close </UDialogClose>
+        <UDialogClose>{{ $t('common.close') }}</UDialogClose>
       </UDialogFooter>
     </UDialogContent>
   </UDialogRoot>

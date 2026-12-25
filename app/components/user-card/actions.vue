@@ -4,8 +4,16 @@ const { open } = useSettingsDialog()
 
 <template>
   <div class="flex shrink-0 gap-2 items-center">
-    <UserCardActionButton :button-icon="ICON__MUTE" button-label="Mute" arrow-label="Input Settings" />
-    <UserCardActionButton :button-icon="ICON__DEAFEN" button-label="Deafen" arrow-label="Output Settings" />
+    <UserCardActionButton
+      :button-icon="ICON__MUTE"
+      :button-label="$t('user_card.mute')"
+      :arrow-label="$t('user_card.input_settings')"
+    />
+    <UserCardActionButton
+      :button-icon="ICON__DEAFEN"
+      :button-label="$t('user_card.deafen')"
+      :arrow-label="$t('user_card.output_settings')"
+    />
     <UTooltipRoot>
       <UTooltipTrigger as-child>
         <UButton variant="ghost" size="icon" class="group/btn" @click="open = true">
@@ -15,7 +23,7 @@ const { open } = useSettingsDialog()
           />
         </UButton>
       </UTooltipTrigger>
-      <UTooltipContent> User Settings </UTooltipContent>
+      <UTooltipContent>{{ $t('user_card.user_settings') }}</UTooltipContent>
     </UTooltipRoot>
   </div>
 </template>

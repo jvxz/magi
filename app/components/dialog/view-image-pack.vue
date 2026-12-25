@@ -5,6 +5,7 @@ import type { UnwrapNestedRefs } from 'vue'
 const props = defineProps<GlobalDialogMap['viewImagePack']>()
 const open = defineModel<boolean>('open')
 const searchQuery = ref('')
+const { t } = useI18n()
 
 const { self } = useSelf()
 const roomPerms = useRoomMemberPermissions(
@@ -156,10 +157,10 @@ const handlePickImages = async () => {
 
 const usableAsString = computed(() => {
   if (isPackUsableAs(unsavedChanges.value, 'emoticon') && isPackUsableAs(unsavedChanges.value, 'sticker'))
-    return 'Emoji & sticker'
+    return t('dialog.image_pack.usage.both')
   else if (isPackUsableAs(unsavedChanges.value, 'emoticon') && !isPackUsableAs(unsavedChanges.value, 'sticker'))
-    return 'Emoji'
-  else return 'Sticker'
+    return t('dialog.image_pack.usage.emoticon')
+  else return t('dialog.image_pack.usage.sticker')
 })
 
 const usableAs = computed({
@@ -229,7 +230,10 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
               >
                 <UEditableArea>
                   <UEditablePreview class="text-lg w-full" />
-                  <UEditableInput class="text-lg font-normal w-full truncate" placeholder="Enter name..." />
+                  <UEditableInput
+                    class="text-lg font-normal w-full truncate"
+                    :placeholder="$t('dialog.image_pack.enter_name')"
+                  />
                 </UEditableArea>
               </UEditableRoot>
               <p v-else class="text-lg truncate">{{ packName }}</p>
@@ -242,13 +246,13 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
 
                   <USelectContent>
                     <USelectItem value="emoticon">
-                      <USelectItemText>Emoji</USelectItemText>
+                      <USelectItemText>{{ $t('dialog.image_pack.usage.emoticon') }}</USelectItemText>
                     </USelectItem>
                     <USelectItem value="sticker">
-                      <USelectItemText>Sticker</USelectItemText>
+                      <USelectItemText>{{ $t('dialog.image_pack.usage.sticker') }}</USelectItemText>
                     </USelectItem>
                     <USelectItem :value="null">
-                      <USelectItemText>Emoji & sticker</USelectItemText>
+                      <USelectItemText>{{ $t('dialog.image_pack.usage.both') }}</USelectItemText>
                     </USelectItem>
                   </USelectContent>
                 </USelectRoot>
@@ -257,8 +261,7 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
 
             <div class="pe-9 flex shrink-0 gap-4 max-h-1lh items-center">
               <UDialogDescription class="tabular-nums">
-                {{ resolveImagePackLength(pack) }}
-                {{ handlePlural(resolveImagePackLength(pack), 'images', 'image') }}
+                {{ $t('common.image_count', resolveImagePackLength(pack)) }}
               </UDialogDescription>
 
               <UButton
@@ -269,7 +272,7 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
               >
                 <div class="flex gap-2 items-center">
                   <Icon :name="ICON__ADD_IMAGE" />
-                  <span>Add images</span>
+                  <span>{{ $t('dialog.image_pack.add_images') }}</span>
                 </div>
               </UButton>
             </div>
@@ -282,7 +285,10 @@ const dropzoneEl = useTemplateRef<UnwrapNestedRefs<UseDropZoneReturn>>('dropzone
                 <Icon :name="ICON__SEARCH" />
               </UInputGroupAddon>
 
-              <UInputGroupField v-model:model-value="searchQuery" placeholder="Search images" />
+              <UInputGroupField
+                v-model:model-value="searchQuery"
+                :placeholder="$t('dialog.image_pack.search_images')"
+              />
             </UInputGroupRoot>
           </div>
 

@@ -67,7 +67,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
       </ContextMenuItem>
     </div>
     <UContextMenuSub>
-      <UContextMenuSubTrigger> Add reaction </UContextMenuSubTrigger>
+      <UContextMenuSubTrigger>{{ $t('room.context_menu.add_reaction') }}</UContextMenuSubTrigger>
 
       <ContextMenuSubContent as-child>
         <UMediaPickerRoot :room @pick="item => item.type === 'emoji' && onEmojiPick(item.emoji)">
@@ -82,24 +82,26 @@ const { messageNodes } = useMessageBodyNodes(props.event)
       :disabled="!reactions || !reactions.size"
       @select="openDialog('reactionsViewer', { event, room })"
     >
-      View reactions
+      {{ $t('room.context_menu.view_reactions') }}
     </UContextMenuItem>
   </template>
 
-  <UContextMenuItem v-if="canRedact" variant="danger" @select="handleDeleteMessage"> Delete message </UContextMenuItem>
+  <UContextMenuItem v-if="canRedact" variant="danger" @select="handleDeleteMessage">{{
+    $t('common.delete_message')
+  }}</UContextMenuItem>
 
   <template v-if="$settings.value.advanced.developerMode">
     <UContextMenuSeparator v-if="canRedact || MATRIX__REACTABLE_EVENT_TYPES.includes(event.getType())" />
 
     <UContextMenuItem @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(props.event, null, 2) })">
-      View source
+      {{ $t('room.context_menu.view_source') }}
     </UContextMenuItem>
 
     <UContextMenuItem
       v-if="[EventType.RoomMessage, EventType.RoomMessageEncrypted].includes(event.getType() as EventType)"
       @select="openDialog('codeViewer', { lang: 'json', code: JSON.stringify(messageNodes, null, 2) })"
     >
-      View node structure
+      {{ $t('room.context_menu.view_node_structure') }}
     </UContextMenuItem>
   </template>
 </template>

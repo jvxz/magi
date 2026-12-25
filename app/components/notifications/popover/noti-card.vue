@@ -39,7 +39,7 @@ const isToast = inject(INJECTION_KEY__IS_TOAST)
 
     <slot name="footer" :handle-dismiss :is-toast :remove-toast>
       <UAlertFooter>
-        <UButton v-if="!isToast" size="sm" @click="handleDismiss"> Dismiss </UButton>
+        <UButton v-if="!isToast" size="sm" @click="handleDismiss">{{ $t('common.dismiss') }}</UButton>
       </UAlertFooter>
     </slot>
   </UAlertContent>

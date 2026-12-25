@@ -5,7 +5,7 @@ import { EventType, JoinRule, Visibility } from 'matrix-js-sdk'
 
 import { injectRoomSettingsDialogContext } from '../../room-settings.vue'
 
-const { room, unsavedChanges, permissions, isEdited, roomNoun, isSpace } = injectRoomSettingsDialogContext()
+const { room, unsavedChanges, permissions, isEdited, isSpace } = injectRoomSettingsDialogContext()
 
 const supportsKnock = useRoomSupporting(room, 'knock')
 const validJoinRules = computed(() =>
@@ -33,15 +33,23 @@ const isRoomEncryptedDraft = computed({
 <template>
   <USettingGroupRoot variant="top">
     <USettingGroupHeader>
-      <USettingGroupTitle> Access & discovery </USettingGroupTitle>
+      <USettingGroupTitle>{{ $t('dialog.room_settings.access.title') }}</USettingGroupTitle>
     </USettingGroupHeader>
 
     <USettingGroupContent>
       <!-- space access -->
       <USettingGroupItem variant="raised">
         <USettingComposite
-          :label="`${capitalize(roomNoun)} access`"
-          :description="`Change how users are able to join this ${roomNoun}`"
+          :label="
+            isSpace
+              ? $t('dialog.room_settings.access.join_label.space')
+              : $t('dialog.room_settings.access.join_label.room')
+          "
+          :description="
+            isSpace
+              ? $t('dialog.room_settings.access.join_description.space')
+              : $t('dialog.room_settings.access.join_description.room')
+          "
         >
           <USelectRoot
             v-model:model-value="unsavedChanges['m.room.join_rules'].join_rule"
@@ -70,8 +78,12 @@ const isRoomEncryptedDraft = computed({
       <USettingGroupItem variant="raised">
         <USettingComposite
           v-slot="{ id }"
-          label="Display in directory"
-          :description="`Allow users to discover your ${roomNoun} from your homeserver's public directory`"
+          :label="$t('dialog.room_settings.access.directory_label')"
+          :description="
+            isSpace
+              ? $t('dialog.room_settings.access.directory_description.space')
+              : $t('dialog.room_settings.access.directory_description.room')
+          "
           :is-loading="isPendingDiscoveryVisibility"
         >
           <UChip :show="isEdited(s => s.directoryVisibility)" :ui="{ base: '-top-0.75 -right-0.75' }">
@@ -91,8 +103,8 @@ const isRoomEncryptedDraft = computed({
       <!-- history visibility -->
       <USettingGroupItem variant="raised">
         <USettingComposite
-          label="History visibility"
-          description="Allow users to read messages sent before they joined"
+          :label="$t('dialog.room_settings.access.history_label')"
+          :description="$t('dialog.room_settings.access.history_description')"
         >
           <USelectRoot
             v-model:model-value="unsavedChanges['m.room.history_visibility'].history_visibility"
@@ -127,8 +139,8 @@ const isRoomEncryptedDraft = computed({
       <!-- room encryption -->
       <USettingGroupItem v-if="!isSpace" variant="raised">
         <USettingComposite
-          label="Room encryption"
-          description="Protect messages in this room with end-to-end encryption"
+          :label="$t('dialog.room_settings.encryption.title')"
+          :description="$t('dialog.room_settings.encryption.description')"
         >
           <UTooltipRoot :disabled="!isRoomEncrypted">
             <UChip :show="isEdited(s => s['m.room.encryption'])">
@@ -143,7 +155,7 @@ const isRoomEncryptedDraft = computed({
               </UTooltipTrigger>
             </UChip>
 
-            <UTooltipContent> Once enabled, encryption cannot be disabled </UTooltipContent>
+            <UTooltipContent>{{ $t('dialog.room_settings.encryption.tooltip') }}</UTooltipContent>
           </UTooltipRoot>
         </USettingComposite>
       </USettingGroupItem>

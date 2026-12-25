@@ -51,7 +51,7 @@ whenever(
       <template v-for="(flow, i) in renderableFlows" :key="i">
         <div v-if="i > 0" class="my-1 flex gap-3 items-center">
           <USeparator class="shrink" />
-          <span class="text-xs text-muted-foreground shrink-0">or</span>
+          <span class="text-xs text-muted-foreground shrink-0">{{ $t('common.or') }}</span>
           <USeparator class="shrink" />
         </div>
 
@@ -59,30 +59,30 @@ whenever(
       </template>
     </template>
     <p v-else class="text-base text-muted-foreground italic">
-      Magi currently does not support the authentication flows available on this homeserver. Feel free to try a
-      different one
+      {{ $t('auth.register.unsupported_flows') }}
     </p>
 
-    <p class="text-base mt-2 text-center">
-      Have an account?
-      <UButton variant="link" as-child class="text-base">
-        <NuxtLink :to="{ name: 'login', query: { ...urlParams } }">Login</NuxtLink>
-      </UButton>
-    </p>
+    <i18n-t keypath="auth.register.have_account" scope="global" tag="p" class="text-base mt-2 text-center">
+      <template #login>
+        <UButton variant="link" as-child class="text-base">
+          <NuxtLink :to="{ name: 'login', query: { ...urlParams } }">{{ $t('auth.login.link') }}</NuxtLink>
+        </UButton>
+      </template>
+    </i18n-t>
   </template>
 
   <UAlertRoot v-else variant="danger">
     <UAlertIcon :name="ICON__ERROR" class="shrink-0" />
 
     <UAlertContent>
-      <UAlertTitle>Registrations disabled</UAlertTitle>
+      <UAlertTitle>{{ $t('auth.register.disabled_title') }}</UAlertTitle>
       <UAlertDescription>
-        Registrations are disabled on this homeserver. Login instead, or choose a different one
+        {{ $t('auth.register.disabled_description') }}
       </UAlertDescription>
 
       <UAlertFooter>
         <UButton variant="danger" as-child>
-          <NuxtLink :to="{ name: 'login', query: { ...urlParams } }"> Login </NuxtLink>
+          <NuxtLink :to="{ name: 'login', query: { ...urlParams } }">{{ $t('auth.login.link') }}</NuxtLink>
         </UButton>
       </UAlertFooter>
     </UAlertContent>

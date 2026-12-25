@@ -15,6 +15,6 @@ const room = useRoom(() => props.id)
     @select="($emit('select', $event), room && openDialog('leave', { room }))"
   >
     <Icon :name="ICON__LEAVE" />
-    <span>Leave {{ type }}</span>
+    <span>{{ type === 'space' ? $t('menu.leave_space') : $t('menu.leave_room') }}</span>
   </UMenuItem>
 </template>

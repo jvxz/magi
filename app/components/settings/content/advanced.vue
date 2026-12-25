@@ -35,16 +35,15 @@ const { executeImmediate: resync, isLoading: isResyncing } = useAsyncState(
           <UAlertDialogHeader>
             <UAlertDialogTitle> {{ SETTINGS__ITEM_METADATA.advanced.resync.title }} </UAlertDialogTitle>
             <UAlertDescription>
-              Re-syncing Magi does not log you out or invalidate your recovery key. Continuing will refresh the page
-              when finished.
+              {{ $t('settings.resync.confirm') }}
             </UAlertDescription>
           </UAlertDialogHeader>
 
           <UAlertDialogFooter>
-            <UAlertDialogCancel> Cancel </UAlertDialogCancel>
+            <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
 
             <UButton variant="danger" :is-loading="isResyncing" @click="resync">
-              <span>Continue</span>
+              <span>{{ $t('common.continue') }}</span>
             </UButton>
           </UAlertDialogFooter>
         </UAlertDialogContent>

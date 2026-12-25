@@ -42,7 +42,7 @@ const filteredCategories = computed(() =>
       <div class="flex flex-col h-full w-full justify-evenly *:w-fit">
         <span class="font-medium">{{ self?.displayName }}</span>
         <span class="text-muted-foreground group-hover:text-foreground">
-          Edit Profile
+          {{ $t('settings.sidebar.edit_profile') }}
           <Icon :name="ICON__EDIT_PROFILE" class="h-0.6lh" />
         </span>
       </div>
@@ -52,7 +52,7 @@ const filteredCategories = computed(() =>
       <UInput
         ref="input"
         v-model:model-value="searchQuery"
-        placeholder="Search"
+        :placeholder="$t('common.search')"
         class="w-full"
         :leading-icon="ICON__SEARCH"
       />

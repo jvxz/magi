@@ -55,14 +55,14 @@ async function handleLogin() {
   <form class="contents" @submit.prevent>
     <FormInput
       v-model:model-value="r$.username.$value"
-      label="Username"
+      :label="$t('auth.username')"
       :error="r$.username.$errors"
       required
       @keydown.enter="handleLogin"
     />
     <FormInput
       v-model:model-value="r$.password.$value"
-      label="Password"
+      :label="$t('auth.password')"
       required
       type="password"
       :error="r$.password.$errors"
@@ -77,7 +77,7 @@ async function handleLogin() {
       class="mt-1 w-full"
       @click="handleLogin"
     >
-      <span>Log in</span>
+      <span>{{ $t('auth.login.submit') }}</span>
     </UButton>
   </form>
 </template>

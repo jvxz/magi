@@ -35,7 +35,7 @@ const state = computed(() => {
 
         <div v-else-if="state === 'empty'" class="text-sm text-muted-foreground p-3 flex gap-1 items-center">
           <Icon :name="ICON__EMPTY" />
-          <span>{{ type === 'pinned' ? 'You have no pinned rooms' : 'You have no recent rooms' }}</span>
+          <span>{{ type === 'pinned' ? $t('me.home.pinned_empty') : $t('me.home.recent_empty') }}</span>
         </div>
 
         <template v-else>

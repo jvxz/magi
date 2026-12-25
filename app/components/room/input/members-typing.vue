@@ -7,6 +7,8 @@ const { areMembersTyping, typingMembers } = useRoomMembersTyping(room)
 
 const first3TypingMembers = computed(() => [...typingMembers.value].slice(0, 3))
 const typingMembersDiff = computed(() => Math.max(0, typingMembers.value.size - 3))
+
+const NAME_SLOTS = ['first', 'second', 'third'] as const
 </script>
 
 <template>
@@ -16,39 +18,32 @@ const typingMembersDiff = computed(() => Math.max(0, typingMembers.value.size - 
         <div v-for="i in 3" :key="i" class="dot-pulse-animation rounded-full bg-muted-foreground size-2" />
       </div>
 
-      <div class="natural-list inline">
-        <UseRoomMember v-for="member in first3TypingMembers" v-slot="{ roomMember }" :key="member" :user="member" :room>
-          <p class="font-medium inline">
-            {{ resolveUserName(roomMember) }}
-          </p>
-        </UseRoomMember>
-
-        <p v-if="typingMembersDiff" class="inline">
-          {{ typingMembersDiff }} {{ handlePlural(typingMembersDiff, 'others', 'other') }}
-        </p>
-      </div>
-
-      <p>{{ handlePlural(typingMembers, 'are', 'is') }} typing</p>
+      <i18n-t
+        :keypath="
+          typingMembersDiff
+            ? 'room.typing.many'
+            : first3TypingMembers.length === 3
+              ? 'room.typing.three'
+              : first3TypingMembers.length === 2
+                ? 'room.typing.two'
+                : 'room.typing.one'
+        "
+        :plural="typingMembersDiff"
+        scope="global"
+        tag="p"
+      >
+        <template v-for="(member, i) in first3TypingMembers" :key="member" #[NAME_SLOTS[i]!]>
+          <UseRoomMember v-slot="{ roomMember }" :user="member" :room>
+            <span class="font-medium">{{ resolveUserName(roomMember) }}</span>
+          </UseRoomMember>
+        </template>
+        <template #count>{{ typingMembersDiff }}</template>
+      </i18n-t>
     </template>
   </div>
 </template>
 
 <style scoped>
-.natural-list p + p::before {
-  content: ', ';
-  font-weight: normal;
-}
-
-.natural-list p:first-child:nth-last-child(2) + p::before {
-  content: ' and ';
-  font-weight: normal;
-}
-
-.natural-list p:not(:first-child):last-child::before {
-  content: ', and ';
-  font-weight: normal;
-}
-
 .dot-pulse-animation {
   --duration: 1.25s;
   animation: var(--duration) ease-out infinite backwards dot-pulse;

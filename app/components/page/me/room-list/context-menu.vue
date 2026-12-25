@@ -35,23 +35,23 @@ const to = computed<RouteLocationRaw | undefined>(() =>
     <UContextMenuItem as-child>
       <NuxtLink :to>
         <Icon :name="ICON__OPEN_ROOM" />
-        <span>Go to room</span>
+        <span>{{ $t('common.go_to_room') }}</span>
       </NuxtLink>
     </UContextMenuItem>
     <UContextMenuItem @select="handlePin">
       <Icon :name="isPinned ? ICON__UNPIN : ICON__PIN" />
-      <span>{{ isPinned ? 'Unpin' : 'Pin' }} room</span>
+      <span>{{ isPinned ? $t('me.home.unpin_room') : $t('me.home.pin_room') }}</span>
     </UContextMenuItem>
 
     <template v-if="payload.type === 'recent'">
       <UContextMenuSeparator />
       <UContextMenuItem @select="removeRecentRoom(payload.room.roomId)">
         <Icon :name="ICON__DELETE" />
-        <span>Remove from recents</span>
+        <span>{{ $t('me.home.remove_from_recents') }}</span>
       </UContextMenuItem>
       <UContextMenuItem @select="blacklistRoom(payload.room.roomId)">
         <Icon :name="ICON__BLOCK" />
-        <span>Never show in recents</span>
+        <span>{{ $t('me.home.never_show_in_recents') }}</span>
       </UContextMenuItem>
     </template>
   </UContextMenuRegionContent>

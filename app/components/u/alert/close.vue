@@ -17,7 +17,7 @@ const forwarded = useForwardProps(delegated)
   <UButton
     v-bind="forwarded"
     size="icon"
-    aria-label="Close"
+    :aria-label="$t('common.close')"
     variant="ghost"
     class="rounded-sm size-6 right-4 top-4 absolute"
   >

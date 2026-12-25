@@ -35,13 +35,13 @@ const rooms = useRooms((room, axes) => {
       <UToggleGroupItem value="home" class="flex w-full items-center" as-child>
         <NuxtLink to="/app/me/home">
           <LazyIcon :name="ICON__HOME" class="size-1lh!" />
-          <span class="font-medium">Home</span>
+          <span class="font-medium">{{ $t('common.home') }}</span>
         </NuxtLink>
       </UToggleGroupItem>
       <UToggleGroupItem value="invites" class="flex w-full items-center" as-child>
         <NuxtLink to="/app/me/invites">
           <LazyIcon :name="ICON__INBOX" class="size-1lh!" />
-          <span class="font-medium">Invites</span>
+          <span class="font-medium">{{ $t('me.invites.title') }}</span>
         </NuxtLink>
       </UToggleGroupItem>
 

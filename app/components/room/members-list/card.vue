@@ -50,7 +50,7 @@ onMounted(() => {
         <UTooltipTrigger as-child>
           <Icon v-if="userId === creator" :name="ICON__CREATOR" class="text-primary" />
         </UTooltipTrigger>
-        <UTooltipContent> Owner </UTooltipContent>
+        <UTooltipContent>{{ $t('common.owner') }}</UTooltipContent>
       </UTooltipRoot>
     </UButton>
   </UProfilePopoverTrigger>

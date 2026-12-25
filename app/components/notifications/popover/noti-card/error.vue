@@ -14,16 +14,16 @@ const { copy } = useClipboard()
     <template #footer="{ handleDismiss, isToast }">
       <UAlertFooter v-if="isDefined(notification.payload.raw) || isDefined(notification.payload.link) || !isToast">
         <UButton v-if="isDefined(notification.payload.link)" size="sm" variant="ghost" as-child>
-          <NuxtLink :to="notification.payload.link" external target="_blank">Learn more</NuxtLink>
+          <NuxtLink :to="notification.payload.link" external target="_blank">{{ $t('common.learn_more') }}</NuxtLink>
         </UButton>
-        <UButton v-if="!isToast" size="sm" @click="handleDismiss"> Dismiss </UButton>
+        <UButton v-if="!isToast" size="sm" @click="handleDismiss">{{ $t('common.dismiss') }}</UButton>
         <UButton
           v-if="isDefined(notification.payload.raw)"
           variant="danger"
           size="sm"
           @click="copy(notification.payload.raw)"
         >
-          Copy error
+          {{ $t('notifications.copy_error') }}
         </UButton>
       </UAlertFooter>
     </template>

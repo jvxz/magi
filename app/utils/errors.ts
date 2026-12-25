@@ -5,51 +5,89 @@ export type AppError = Omit<CatalogError, 'definition'>
 
 export const authErrors = defineErrorCatalog('auth', {
   EMAIL_IN_USE: {
-    message: 'This email is already in use',
+    get message() {
+      return t('errors.auth.email_in_use')
+    },
   },
   EMAIL_RATE_LIMITED: {
-    fix: 'Wait, then try again',
+    get fix() {
+      return t('errors.auth.email_rate_limited_fix')
+    },
     message: ({ retryInMs }: { retryInMs?: number }) =>
-      `Email requests are rate limited${isUndefined(retryInMs) ? '' : ` for ${Math.ceil(retryInMs / 1000)}s`}`,
+      isUndefined(retryInMs)
+        ? t('errors.auth.email_rate_limited')
+        : t('errors.auth.email_rate_limited_for', { seconds: Math.ceil(retryInMs / 1000) }),
   },
   HOMESERVER_ERROR: {
-    fix: 'Try again shortly, or try a different homeserver',
-    message: 'The homeserver returned an error',
+    get fix() {
+      return t('errors.auth.homeserver_error_fix')
+    },
+    get message() {
+      return t('errors.auth.homeserver_error')
+    },
   },
   HOMESERVER_RESOLVE_FAILED: {
-    message: 'Failed to resolve homeserver',
+    get message() {
+      return t('errors.auth.homeserver_resolve_failed')
+    },
   },
   HOMESERVER_UNREACHABLE: {
-    fix: 'Check the URL for typos',
-    message: "Couldn't reach the homeserver",
+    get fix() {
+      return t('errors.auth.homeserver_unreachable_fix')
+    },
+    get message() {
+      return t('errors.auth.homeserver_unreachable')
+    },
   },
   INVALID_HOMESERVER: {
-    fix: 'Check the URL for typos',
-    message: 'Invalid homeserver',
+    get fix() {
+      return t('errors.auth.invalid_homeserver_fix')
+    },
+    get message() {
+      return t('errors.auth.invalid_homeserver')
+    },
   },
   LOGIN_FAILED: {
-    message: 'Failed to log in',
+    get message() {
+      return t('errors.auth.login_failed')
+    },
   },
   POPUP_BLOCKED: {
-    fix: 'Allow popups for this site to continue with SSO',
-    message: 'Popup blocked',
+    get fix() {
+      return t('errors.auth.popup_blocked_fix')
+    },
+    get message() {
+      return t('errors.auth.popup_blocked')
+    },
   },
   REGISTRATION_DISABLED: {
-    message: 'Registration disabled',
-    why: 'This homeserver has disabled users from creating new accounts',
+    get message() {
+      return t('errors.auth.registration_disabled')
+    },
+    get why() {
+      return t('errors.auth.registration_disabled_why')
+    },
   },
   REGISTRATION_FAILED: {
-    message: 'Failed to register',
+    get message() {
+      return t('errors.auth.registration_failed')
+    },
   },
   UNSUPPORTED_REGISTRATION_STEPS: {
-    message: 'Registration unsupported',
-    why: "This homeserver needs registration steps Magi doesn't support yet",
+    get message() {
+      return t('errors.auth.unsupported_registration_steps')
+    },
+    get why() {
+      return t('errors.auth.unsupported_registration_steps_why')
+    },
   },
 })
 
 export const uploadErrors = defineErrorCatalog('upload', {
   FILES_INVALID: {
-    fix: 'Copy the error to see which ones',
+    get fix() {
+      return t('errors.upload.files_invalid_fix')
+    },
     message: ({
       count,
       acceptableType,
@@ -58,11 +96,12 @@ export const uploadErrors = defineErrorCatalog('upload', {
       count: number
       acceptableType: ValidatableFiles
       why: string /* purely for forced type, unused */
-    }) =>
-      `${count} ${handlePlural(count, 'files are', 'file is')} not a ${acceptableType} ${handlePlural(count, 'files', 'file')}`,
+    }) => ({ image: () => t('errors.upload.files_not_image', {}, count) })[acceptableType](),
   },
   FILES_TOO_LARGE: {
-    fix: 'Copy the error to see which ones',
+    get fix() {
+      return t('errors.upload.files_too_large_fix')
+    },
     message: ({
       count,
       maxSize,
@@ -71,82 +110,107 @@ export const uploadErrors = defineErrorCatalog('upload', {
       count: number
       maxSize: number
       why: string /* purely for forced type, unused */
-    }) => `${count} ${handlePlural(count, 'files are', 'file is')} larger than ${formatBytes(maxSize)}`,
+    }) => t('errors.upload.files_too_large', { size: formatBytes(maxSize) }, count),
   },
   FILE_TOO_LARGE: {
-    fix: 'Pick a smaller file or compress it first',
+    get fix() {
+      return t('errors.upload.file_too_large_fix')
+    },
     message: ({ maxSize }: { maxSize?: number }) =>
-      isUndefined(maxSize) ? 'File is too large' : `File is larger than ${formatBytes(maxSize)}`,
-    why: 'Your homeserver denies files larger than a certain size',
+      isUndefined(maxSize)
+        ? t('errors.upload.file_too_large')
+        : t('errors.upload.file_larger_than', { size: formatBytes(maxSize) }),
+    get why() {
+      return t('errors.upload.file_too_large_why')
+    },
   },
   UPLOAD_FAILED: {
-    message: 'Failed to upload file',
+    get message() {
+      return t('errors.upload.upload_failed')
+    },
   },
 })
 
 export const roomErrors = defineErrorCatalog('room', {
   CREATE_FAILED: {
-    message: 'Failed to create chat',
+    get message() {
+      return t('errors.room.create_failed')
+    },
   },
   EVENT_SEND_FAILED: {
-    message: 'Event failed to send',
+    get message() {
+      return t('errors.room.event_send_failed')
+    },
   },
   JOIN_FAILED: {
-    message: ({ room }: { room: string }) => `Failed to join ${room}`,
+    message: ({ room }: { room: string }) => t('errors.room.join_failed', { room }),
   },
   LEAVE_FAILED: {
-    message: ({ room }: { room: string }) => `Failed to leave ${room}`,
+    message: ({ room }: { room: string }) => t('errors.room.leave_failed', { room }),
   },
   MISSING_PERMISSION: {
-    message: ({ key }: { key: string }) => `Missing permission to change ${key}`,
+    message: ({ key }: { key: string }) => t('errors.room.missing_permission', { key }),
   },
   REACT_FAILED: {
     message: ({ reaction }: { reaction?: string }) =>
-      reaction ? `Failed to react with ${reaction}` : 'Failed to react',
+      reaction ? t('errors.room.react_failed_with', { reaction }) : t('errors.room.react_failed'),
   },
   REDACT_FAILED: {
-    message: 'Failed to delete message',
+    get message() {
+      return t('errors.room.redact_failed')
+    },
   },
   SAVE_SETTINGS_FAILED: {
-    message: ({ room }: { room: string }) => `Failed to save ${room} settings`,
+    message: ({ room }: { room: string }) => t('errors.room.save_settings_failed', { room }),
   },
   UNREACT_FAILED: {
     message: ({ reaction }: { reaction?: string }) =>
-      reaction ? `Failed to remove ${reaction} reaction` : 'Failed to remove reaction',
+      reaction ? t('errors.room.unreact_failed_with', { reaction }) : t('errors.room.unreact_failed'),
   },
 })
 
 export const imagePackErrors = defineErrorCatalog('imagePack', {
   CREATION_FAILED: {
-    message: 'Failed to create image pack',
+    get message() {
+      return t('errors.image_pack.creation_failed')
+    },
   },
   DELETED_WHILE_VIEWING: {
-    message: ({ packName }: { packName: string }) => `"${packName}" deleted`,
-    why: 'The image pack was deleted while you were viewing it',
+    message: ({ packName }: { packName: string }) => t('errors.image_pack.deleted_title', { name: packName }),
+    get why() {
+      return t('errors.image_pack.deleted_while_viewing_why')
+    },
   },
   EDIT_FAILED: {
-    message: 'Failed to edit image pack',
+    get message() {
+      return t('errors.image_pack.edit_failed')
+    },
   },
 })
 
 export const clientErrors = defineErrorCatalog('client', {
   ACCOUNT_DATA_CREATION_FAILED: {
-    message: 'Failed to mutate account data',
+    get message() {
+      return t('errors.client.account_data_creation_failed')
+    },
   },
   RESYNC_FAILED: {
-    message: 'Failed to re-sync Magi',
+    get message() {
+      return t('errors.client.resync_failed')
+    },
   },
 })
 
 export const deviceErrors = defineErrorCatalog('device', {
   RENAME_FAILED: {
-    message: 'Failed to rename device',
+    get message() {
+      return t('errors.device.rename_failed')
+    },
   },
 })
 
 export function resolveErrorReason(error: unknown) {
-  if (error instanceof ConnectionError /* matrix-js-sdk network error */)
-    return "Couldn't reach the server. Check your connection"
+  if (error instanceof ConnectionError /* matrix-js-sdk network error */) return t('errors.network_unreachable')
   if (error instanceof MatrixError) return error.data.error ?? error.message
   if (isError(error)) return error.message
 }

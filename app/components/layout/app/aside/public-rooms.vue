@@ -1,5 +1,5 @@
 <template>
-  <LayoutAppAsideButton as-child tooltip="Explore">
+  <LayoutAppAsideButton as-child :tooltip="$t('explore.title')">
     <NuxtLink
       :to="{
         name: 'explore',

@@ -3,5 +3,5 @@
 </script>
 
 <template>
-  <SettingsContentLayout> General settings </SettingsContentLayout>
+  <SettingsContentLayout>{{ $t('settings.general_placeholder') }}</SettingsContentLayout>
 </template>

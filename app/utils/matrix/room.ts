@@ -6,7 +6,7 @@ import type {
   RoomPowerLevelsEventContent,
 } from 'matrix-js-sdk/lib/types'
 
-import { Direction, JoinRule } from 'matrix-js-sdk'
+import { Direction } from 'matrix-js-sdk'
 import { EventTimeline, EventType, KnownMembership, Room } from 'matrix-js-sdk'
 
 import type { MaybeRoomOrId, MaybeUserOrId } from './types'
@@ -502,23 +502,6 @@ export function resolveRoomId(maybeRoomOrId: MaybeRoomOrId | HierarchyRoom) {
 export function resolveRoomName(room: Room | HierarchyRoom): string {
   if ('room_id' in room) return room.name ?? room.room_id
   else return room.name ?? room.roomId
-}
-
-export function resolveJoinRuleLabel(joinRule: JoinRule) {
-  switch (joinRule) {
-    case JoinRule.Public:
-    case JoinRule.Private:
-    case JoinRule.Restricted: {
-      return joinRule
-    }
-
-    case JoinRule.Knock: {
-      return 'knock-only'
-    }
-    case JoinRule.Invite: {
-      return 'invite-only'
-    }
-  }
 }
 
 export function parseRoomId(roomId: string) {

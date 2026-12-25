@@ -2,6 +2,7 @@ import type { AccountDataEvents, ICreateRoomOpts, MatrixError, WritableAccountDa
 
 export const useClientActions = () => {
   const { client } = useMatrixClient()
+  const { t } = useI18n()
   const { notifyError, notify } = useNotifications()
   const { authMetadata } = useAuthMetadata()
   const { attemptAction } = useInteractiveAuth()
@@ -37,8 +38,8 @@ export const useClientActions = () => {
 
       notify('generic', {
         payload: {
-          description: `Device ID ${deviceId}'s authentication was removed`,
-          title: 'Removed device',
+          description: t('notifications.device_removed.description', { id: deviceId }),
+          title: t('notifications.device_removed.title'),
         },
       })
     },

@@ -24,7 +24,7 @@ definePageMeta({
   <LayoutAppSlot name="aside-header">
     <LayoutAppAsideHeaderTitle class="px-2">
       <UButton variant="soft" class="w-full">
-        <p class="text-xs">Find or start a conversation</p>
+        <p class="text-xs">{{ $t('me.find_conversation') }}</p>
       </UButton>
     </LayoutAppAsideHeaderTitle>
   </LayoutAppSlot>

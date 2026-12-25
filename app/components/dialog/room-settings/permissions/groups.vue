@@ -3,7 +3,9 @@ import { EventType } from 'matrix-js-sdk'
 
 import { injectRoomSettingsDialogContext } from '../../room-settings.vue'
 
-const { unsavedChanges, isEdited, isSpace, permissions, roomNoun } = injectRoomSettingsDialogContext()
+const { unsavedChanges, isEdited, isSpace, permissions } = injectRoomSettingsDialogContext()
+
+const { t } = useI18n()
 
 type PlKey = keyof Omit<RoomSettings['m.room.power_levels'], 'events' | 'notifications' | 'users'>
 type Scope = 'space' | 'room'
@@ -80,55 +82,113 @@ const groupMap: {
 }[] = [
   {
     items: [
-      plEventItem(EventType.SpaceChild, 'Manage space children', MATRIX__DEFAULT_POWER_LEVELS.state_default, 'space'),
+      plEventItem(
+        EventType.SpaceChild,
+        () => t('dialog.room_settings.permissions.manage_space_children'),
+        MATRIX__DEFAULT_POWER_LEVELS.state_default,
+        'space',
+      ),
     ],
     key: 'users',
-    label: 'Users',
+    label: () => t('dialog.room_settings.permissions.group.users'),
     specificTo: 'space',
   },
   {
     items: [
-      plItem('events_default', 'Send messages', MATRIX__DEFAULT_POWER_LEVELS.events_default),
+      plItem(
+        'events_default',
+        () => t('dialog.room_settings.permissions.send_messages'),
+        MATRIX__DEFAULT_POWER_LEVELS.events_default,
+      ),
       plEventItem(
         EventType.RoomRedaction,
-        'Delete own messages',
+        () => t('dialog.room_settings.permissions.delete_own_messages'),
         () => unsavedChanges.value['m.room.power_levels'].events_default ?? MATRIX__DEFAULT_POWER_LEVELS.events_default,
       ),
-      plNotificationItem('room', 'Notify everyone', MATRIX__DEFAULT_POWER_LEVELS.notifications.room),
+      plNotificationItem(
+        'room',
+        () => t('dialog.room_settings.permissions.notify_everyone'),
+        MATRIX__DEFAULT_POWER_LEVELS.notifications.room,
+      ),
     ],
     key: 'messaging',
-    label: 'Messaging',
+    label: () => t('common.messaging'),
   },
   {
     items: [
-      plItem('invite', 'Invite users', PowerLevelByName.Member),
-      plItem('kick', 'Kick users', PowerLevelByName.Moderator),
-      plItem('ban', 'Ban users', PowerLevelByName.Moderator),
-      plItem('redact', 'Delete messages', PowerLevelByName.Moderator),
+      plItem('invite', () => t('dialog.room_settings.permissions.invite_users'), PowerLevelByName.Member),
+      plItem('kick', () => t('dialog.room_settings.permissions.kick_users'), PowerLevelByName.Moderator),
+      plItem('ban', () => t('dialog.room_settings.permissions.ban_users'), PowerLevelByName.Moderator),
+      plItem('redact', () => t('dialog.room_settings.permissions.delete_messages'), PowerLevelByName.Moderator),
     ],
     key: 'moderation',
-    label: 'Moderation',
+    label: () => t('dialog.room_settings.permissions.group.moderation'),
   },
   {
     items: [
-      plEventItem(EventType.RoomAvatar, 'Edit avatar', PowerLevelByName.Moderator),
-      plEventItem(EventType.RoomName, 'Change name', PowerLevelByName.Moderator),
-      plEventItem(EventType.RoomTopic, 'Edit topic', PowerLevelByName.Moderator),
+      plEventItem(
+        EventType.RoomAvatar,
+        () => t('dialog.room_settings.permissions.edit_avatar'),
+        PowerLevelByName.Moderator,
+      ),
+      plEventItem(
+        EventType.RoomName,
+        () => t('dialog.room_settings.permissions.change_name'),
+        PowerLevelByName.Moderator,
+      ),
+      plEventItem(
+        EventType.RoomTopic,
+        () => t('dialog.room_settings.permissions.edit_topic'),
+        PowerLevelByName.Moderator,
+      ),
     ],
     key: 'profile',
-    label: () => `${capitalize(roomNoun.value)} profile`,
+    label: () =>
+      isSpace.value
+        ? t('dialog.room_settings.permissions.group.profile.space')
+        : t('dialog.room_settings.permissions.group.profile.room'),
   },
   {
     items: [
-      plEventItem(EventType.RoomJoinRules, 'Change member access', PowerLevelByName.Moderator),
-      plEventItem(EventType.RoomHistoryVisibility, 'Change history visibility', PowerLevelByName.Moderator),
-      plEventItem(EventType.RoomCanonicalAlias, () => `Edit ${roomNoun.value} alias`, PowerLevelByName.Moderator),
-      plEventItem(EventType.RoomPowerLevels, 'Change power levels', PowerLevelByName.Admin),
-      plItem('state_default', 'Change other settings', MATRIX__DEFAULT_POWER_LEVELS.state_default),
-      plEventItem(EventType.RoomTombstone, 'Upgrade room', PowerLevelByName.Admin),
+      plEventItem(
+        EventType.RoomJoinRules,
+        () => t('dialog.room_settings.permissions.change_member_access'),
+        PowerLevelByName.Moderator,
+      ),
+      plEventItem(
+        EventType.RoomHistoryVisibility,
+        () => t('dialog.room_settings.permissions.change_history_visibility'),
+        PowerLevelByName.Moderator,
+      ),
+      plEventItem(
+        EventType.RoomCanonicalAlias,
+        () =>
+          isSpace.value
+            ? t('dialog.room_settings.permissions.edit_alias.space')
+            : t('dialog.room_settings.permissions.edit_alias.room'),
+        PowerLevelByName.Moderator,
+      ),
+      plEventItem(
+        EventType.RoomPowerLevels,
+        () => t('dialog.room_settings.permissions.change_power_levels'),
+        PowerLevelByName.Admin,
+      ),
+      plItem(
+        'state_default',
+        () => t('dialog.room_settings.permissions.change_other_settings'),
+        MATRIX__DEFAULT_POWER_LEVELS.state_default,
+      ),
+      plEventItem(
+        EventType.RoomTombstone,
+        () => t('dialog.room_settings.permissions.upgrade_room'),
+        PowerLevelByName.Admin,
+      ),
     ],
     key: 'settings',
-    label: () => `${capitalize(roomNoun.value)} settings`,
+    label: () =>
+      isSpace.value
+        ? t('dialog.room_settings.permissions.group.settings.space')
+        : t('dialog.room_settings.permissions.group.settings.room'),
   },
 ] as const
 </script>

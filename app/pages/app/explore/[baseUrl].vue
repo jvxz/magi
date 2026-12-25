@@ -7,8 +7,10 @@ definePageMeta({
   name: 'explore',
 })
 
+const { t } = useI18n()
+
 defineAppLabel({
-  label: 'Explore',
+  label: () => t('explore.title'),
 })
 
 const route = useRoute()
@@ -103,7 +105,7 @@ function handlePaginate(dir: 'f' | 'b') {
         <UContextMenuContent v-if="contextMenuServer">
           <UContextMenuItem :disabled="contextMenuServer === 'matrix.org'" @select="handleServerRemove()">
             <Icon :name="ICON__DELETE" />
-            Delete
+            {{ $t('common.delete') }}
           </UContextMenuItem>
         </UContextMenuContent>
       </UContextMenuRoot>
@@ -130,7 +132,7 @@ function handlePaginate(dir: 'f' | 'b') {
           v-model="query"
           variant="raised"
           class="w-64 justify-self-end"
-          placeholder="Search"
+          :placeholder="$t('common.search')"
           :leading-icon="ICON__SEARCH"
         />
       </div>
@@ -138,7 +140,7 @@ function handlePaginate(dir: 'f' | 'b') {
   </LayoutAppSlot>
 
   <LayoutAppSlot name="aside-header">
-    <LayoutAppAsideHeaderTitle> Explore </LayoutAppAsideHeaderTitle>
+    <LayoutAppAsideHeaderTitle>{{ $t('explore.title') }}</LayoutAppAsideHeaderTitle>
   </LayoutAppSlot>
 
   <div class="py-page-y-padding h-full relative overflow-y-scroll scrollbar-gutter-stable">
@@ -173,22 +175,24 @@ function handlePaginate(dir: 'f' | 'b') {
       >
         <UCardTitle class="flex gap-2 items-center">
           <Icon :name="ICON__ERROR" />
-          <span>An error occurred</span>
+          <span>{{ $t('explore.error_title') }}</span>
         </UCardTitle>
 
         <p class="text-pretty">
-          The desired homeserver's public rooms could not be loaded. Make sure you have inputted the correct URL
+          {{ $t('explore.error_description') }}
         </p>
       </UCardRoot>
       <UCardRoot
         v-else-if="!currentPage?.chunk.length && !isFetching"
         class="max-w-md left-1/2 top-1/2 absolute -translate-x-1/2 -translate-y-1/2"
       >
-        <UCardTitle class="flex gap-2 items-center"> <Icon :name="ICON__UNKNOWN" /> No rooms found </UCardTitle>
+        <UCardTitle class="flex gap-2 items-center">
+          <Icon :name="ICON__UNKNOWN" /> {{ $t('explore.empty_title') }}
+        </UCardTitle>
 
         <p class="text-pretty">
-          <template v-if="!query"> The desired homeserver does not appear to have any public rooms </template>
-          <template v-else> The search query yielded no results. Try another one </template>
+          <template v-if="!query">{{ $t('explore.empty_description') }}</template>
+          <template v-else>{{ $t('explore.empty_search_description') }}</template>
         </p>
       </UCardRoot>
     </Transition>

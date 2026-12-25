@@ -28,7 +28,7 @@ const delegated = reactiveOmit(props, ['closeDisabled', 'withClose', 'class', 'u
         :disabled="closeDisabled"
       >
         <Icon :name="ICON__CLOSE" class="size-5" />
-        <VisuallyHidden>Close</VisuallyHidden>
+        <VisuallyHidden>{{ $t('common.close') }}</VisuallyHidden>
       </UButton>
     </DialogClose>
   </Primitive>

@@ -7,30 +7,108 @@ const settingGroups: {
 }[] = [
   {
     settings: [
-      { icon: ICON__JOIN, key: 'joinsLeaves', title: 'Joins & leaves' },
-      { icon: ICON__INVITE, key: 'invitesKnocks', title: 'Invites & knocks' },
-      { icon: ICON__BAN, key: 'moderation', title: 'Kicks & bans' },
-      { icon: ICON__DISPLAY_NAME, key: 'profile', title: 'Profile changes' },
+      {
+        icon: ICON__JOIN,
+        key: 'joinsLeaves',
+        get title() {
+          return t('settings.visible_events.joins_leaves')
+        },
+      },
+      {
+        icon: ICON__INVITE,
+        key: 'invitesKnocks',
+        get title() {
+          return t('settings.visible_events.invites_knocks')
+        },
+      },
+      {
+        icon: ICON__BAN,
+        key: 'moderation',
+        get title() {
+          return t('settings.visible_events.kicks_bans')
+        },
+      },
+      {
+        icon: ICON__DISPLAY_NAME,
+        key: 'profile',
+        get title() {
+          return t('settings.visible_events.profile_changes')
+        },
+      },
     ],
-    title: 'Members',
+    get title() {
+      return t('common.members')
+    },
   },
   {
     settings: [
-      { icon: ICON__JOIN, key: EventType.RoomJoinRules, title: 'Join rules' },
-      { icon: ICON__ROOM_GUEST_ACCESS, key: EventType.RoomGuestAccess, title: 'Guest access' },
-      { icon: ICON__CANONICAL_ALIAS, key: EventType.RoomCanonicalAlias, title: 'Primary alias' },
+      {
+        icon: ICON__JOIN,
+        key: EventType.RoomJoinRules,
+        get title() {
+          return t('settings.visible_events.join_rules')
+        },
+      },
+      {
+        icon: ICON__ROOM_GUEST_ACCESS,
+        key: EventType.RoomGuestAccess,
+        get title() {
+          return t('settings.visible_events.guest_access')
+        },
+      },
+      {
+        icon: ICON__CANONICAL_ALIAS,
+        key: EventType.RoomCanonicalAlias,
+        get title() {
+          return t('settings.visible_events.primary_alias')
+        },
+      },
     ],
-    title: 'Room settings',
+    get title() {
+      return t('settings.visible_events.group.room_settings')
+    },
   },
   {
     settings: [
-      { icon: ICON__ROOM_NAME, key: EventType.RoomName, title: 'Name' },
-      { icon: ICON__ROOM_TOPIC, key: EventType.RoomTopic, title: 'Topic' },
-      { icon: ICON__AVATAR, key: EventType.RoomAvatar, title: 'Avatar' },
-      { icon: ICON__ENCRYPTED, key: EventType.RoomEncryption, title: 'Encryption' },
-      { icon: ICON__IMAGE_PACK, key: CustomEventType.PoniesRoomEmotes, title: 'Emoji & stickers' },
+      {
+        icon: ICON__ROOM_NAME,
+        key: EventType.RoomName,
+        get title() {
+          return t('settings.visible_events.name')
+        },
+      },
+      {
+        icon: ICON__ROOM_TOPIC,
+        key: EventType.RoomTopic,
+        get title() {
+          return t('common.topic')
+        },
+      },
+      {
+        icon: ICON__AVATAR,
+        key: EventType.RoomAvatar,
+        get title() {
+          return t('settings.visible_events.avatar')
+        },
+      },
+      {
+        icon: ICON__ENCRYPTED,
+        key: EventType.RoomEncryption,
+        get title() {
+          return t('settings.visible_events.encryption')
+        },
+      },
+      {
+        icon: ICON__IMAGE_PACK,
+        key: CustomEventType.PoniesRoomEmotes,
+        get title() {
+          return t('settings.visible_events.emoji_stickers')
+        },
+      },
     ],
-    title: 'Room profile',
+    get title() {
+      return t('settings.visible_events.group.room_profile')
+    },
   },
 ]
 </script>
@@ -55,7 +133,7 @@ const { unsavedChanges } = injectSettingsContentMessagingContext()
     </USettingHeader>
   </USettingRoot>
 
-  <USettingGroupRoot v-for="group in settingGroups" :key="group.title">
+  <USettingGroupRoot v-for="group in settingGroups" :key="group.settings[0]!.key">
     <USettingGroupHeader>
       <USettingGroupTitle>
         {{ group.title }}

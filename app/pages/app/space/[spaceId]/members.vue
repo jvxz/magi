@@ -69,7 +69,7 @@ provideSpaceMembersListContext({
   <LayoutAppSlot name="page-header">
     <LayoutAppPageHeader class="flex gap-2 items-center">
       <Icon :name="ICON__MEMBERS" />
-      <span>Members</span>
+      <span>{{ $t('common.members') }}</span>
     </LayoutAppPageHeader>
   </LayoutAppSlot>
 
@@ -84,7 +84,7 @@ provideSpaceMembersListContext({
             v-model:model-value="inputQuery"
             variant="raised"
             class="w-64"
-            placeholder="Search..."
+            :placeholder="$t('common.search_placeholder')"
             :leading-icon="ICON__SEARCH"
           />
         </div>
@@ -121,8 +121,8 @@ provideSpaceMembersListContext({
 
           <UEmptyRoot v-if="isQueryEmpty" class="pt-12 flex h-full items-center justify-center">
             <UEmptyIcon variant="naked" :name="ICON__EMPTY" />
-            <UEmptyTitle>No members found</UEmptyTitle>
-            <UEmptyDescription>Try adjusting your search query</UEmptyDescription>
+            <UEmptyTitle>{{ $t('space.members.empty_title') }}</UEmptyTitle>
+            <UEmptyDescription>{{ $t('space.members.empty_description') }}</UEmptyDescription>
           </UEmptyRoot>
         </UCardGroupRoot>
       </UShowcaseContent>

@@ -125,7 +125,7 @@ export function useRoomActions(
       notifyError(
         roomErrors.JOIN_FAILED({
           cause: err,
-          room: room.value ? resolveRoomName(room.value) : 'room',
+          room: room.value ? resolveRoomName(room.value) : t('errors.room.fallback_name'),
           why: resolveErrorReason(err),
         }),
       ),
@@ -148,7 +148,7 @@ export function useRoomActions(
       notifyError(
         roomErrors.LEAVE_FAILED({
           cause: err,
-          room: room.value ? resolveRoomName(room.value) : 'room',
+          room: room.value ? resolveRoomName(room.value) : t('errors.room.fallback_name'),
           why: resolveErrorReason(err),
         }),
       ),

@@ -31,7 +31,7 @@ function toggle() {
         props.class,
       )
     "
-    :aria-label="modelValue.dir === 'asc' ? 'Sort ascending' : 'Sort descending'"
+    :aria-label="modelValue.dir === 'asc' ? $t('ui.sort.ascending') : $t('ui.sort.descending')"
     @click="toggle"
   >
     <slot>

@@ -10,6 +10,6 @@ defineEmits<UMenuItemEmits>()
 <template>
   <UMenuItem @select="$emit('select', $event)">
     <Icon :name="ICON__MESSAGE" />
-    <span>Message {{ resolveUserName(user) }}</span>
+    <span>{{ $t('menu.message', { name: resolveUserName(user) }) }}</span>
   </UMenuItem>
 </template>

@@ -79,7 +79,7 @@ provideSettingsContentDevicesContext({
           <USettingRoot orientation="vertical" class="w-full">
             <div class="flex w-full items-center justify-between">
               <div class="flex gap-1 items-center">
-                <p class="font-medium">Device list</p>
+                <p class="font-medium">{{ $t('settings.devices.list') }}</p>
 
                 <USpinner v-if="isFetching" class="size-1em" />
               </div>
@@ -127,7 +127,7 @@ provideSettingsContentDevicesContext({
         </SettingsContentLayout>
 
         <UTooltipRegionContent v-slot="{ payload }" name="deviceListVerifiedIcon">
-          {{ payload?.verified ? 'Verified' : 'Unverified' }}
+          {{ payload?.verified ? $t('settings.devices.verified') : $t('settings.devices.unverified') }}
         </UTooltipRegionContent>
       </UTooltipRegionRoot>
     </UScrollAreaViewport>

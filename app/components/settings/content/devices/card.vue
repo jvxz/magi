@@ -1,14 +1,3 @@
-<script lang="ts">
-const keyNameMap = {
-  device_id: 'Device ID',
-  display_name: 'Display name',
-  last_seen_ip: 'IP address',
-  last_seen_ts: 'Last active',
-  last_seen_user_agent: 'User agent',
-  'org.matrix.msc3852.last_seen_user_agent': 'User agent',
-}
-</script>
-
 <script lang="ts" setup>
 import { CollapsibleRoot } from '#components'
 
@@ -21,6 +10,17 @@ const { device } = defineProps<{
 
 const { deleteDevice, isDeletingAnyDevice, renameDevice, deviceRenaming, deviceDeleting, renameMutation, now } =
   injectSettingsContentDevicesContext()
+
+const { t } = useI18n()
+
+const keyNameMap = computed(() => ({
+  device_id: t('settings.devices.field.device_id'),
+  display_name: t('settings.devices.field.display_name'),
+  last_seen_ip: t('settings.devices.field.ip_address'),
+  last_seen_ts: t('settings.devices.field.last_active'),
+  last_seen_user_agent: t('settings.devices.field.user_agent'),
+  'org.matrix.msc3852.last_seen_user_agent': t('settings.devices.field.user_agent'),
+}))
 
 const details = computed(() =>
   device
@@ -40,8 +40,8 @@ const { isLoading: isLoadingAuthMetadata } = query
 
 const timeSinceActiveText = computed(() =>
   device?.last_seen_ts
-    ? `Last active ${formatTimeAgoIntl(new Date(device.last_seen_ts), {}, now.value)}`
-    : `Last active (unknown)`,
+    ? t('settings.devices.last_active', { time: formatTimeAgoIntl(new Date(device.last_seen_ts), {}, now.value) })
+    : t('settings.devices.last_active_unknown'),
 )
 
 const verified = computed(() => !!device?.crypto?.verified)
@@ -73,13 +73,13 @@ const isRenamingDevice = computed(() => renameMutation.isPending.value && device
           <UCardGroupItemDescription v-if="device" class="text-clip">
             <CollapsibleTrigger as-child>
               <UButton
-                title="More details"
+                :title="$t('settings.devices.more_details')"
                 variant="ghost-inline"
                 class="group font-normal gap-1.5 data-[state=open]:text-muted-foreground"
               >
                 <template v-if="isCurrent">
                   <div class="rounded-full bg-success size-0.5em" />
-                  <span class="text-success">Current device</span>
+                  <span class="text-success">{{ $t('settings.devices.current') }}</span>
                   <UInlineSeparatorRoot />
                 </template>
                 <span>{{ timeSinceActiveText }}</span>
@@ -127,7 +127,9 @@ const isRenamingDevice = computed(() => renameMutation.isPending.value && device
                 <UButton variant="link">
                   <template v-if="key === 'last_seen_ts'">
                     <NuxtTime v-if="value" v-bind="PROPS__NUXT_TIME_FULL" :datetime="value" />
-                    <span v-else class="text-muted-foreground font-normal italic"> (unknown)</span>
+                    <span v-else class="text-muted-foreground font-normal italic">{{
+                      $t('settings.devices.unknown')
+                    }}</span>
                   </template>
 
                   <span v-else>{{ value }}</span>

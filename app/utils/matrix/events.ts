@@ -11,6 +11,8 @@ import type {
 
 import { EventType, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
 
+import type { Translate } from '../i18n'
+
 export type FilterMatrixEventPredicate = EventType | string | ((event: MatrixEvent) => boolean)
 
 export function filterMatrixEvents(
@@ -674,27 +676,29 @@ interface MessageRenderPayload {
   message: string
 }
 
-const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEvent) => MessageRenderPayload } = {
-  [EventType.RoomMember]: event => {
+const systemMessageBuilders: {
+  [K in SystemMessageEventType]: (event: MatrixEvent, t: Translate) => MessageRenderPayload
+} = {
+  [EventType.RoomMember]: (event, t) => {
     const parsed = parseMembershipEvent(event)
     if (parsed.type === 'ban') {
       return {
         icon: ICON__BAN,
-        message: `${mdBold(parsed.data.bannedName)} was banned by ${mdBold(parsed.data.bannerName)}`,
+        message: t('system.banned', { by: mdBold(parsed.data.bannerName), user: mdBold(parsed.data.bannedName) }),
       }
     }
 
     if (parsed.type === 'unban') {
       return {
         icon: ICON__UNBAN,
-        message: `${mdBold(parsed.data.unbannedName)} was unbanned by ${mdBold(parsed.data.unbannerName)}`,
+        message: t('system.unbanned', { by: mdBold(parsed.data.unbannerName), user: mdBold(parsed.data.unbannedName) }),
       }
     }
 
     if (parsed.type === 'kick') {
       return {
         icon: ICON__KICK,
-        message: `${mdBold(parsed.data.kickedName)} was kicked by ${mdBold(parsed.data.kickerName)}`,
+        message: t('system.kicked', { by: mdBold(parsed.data.kickerName), user: mdBold(parsed.data.kickedName) }),
       }
     }
 
@@ -702,14 +706,14 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
       if (parsed.data.type === 'changed') {
         return {
           icon: ICON__DISPLAY_NAME,
-          message: `${mdBold(parsed.data.to)} changed their display name`,
+          message: t('system.display_name_changed', { user: mdBold(parsed.data.to) }),
         }
       }
 
       if (parsed.data.type === 'removed') {
         return {
           icon: ICON__DISPLAY_NAME_REMOVED,
-          message: `${mdBold(parsed.data.name)} removed their display name`,
+          message: t('system.display_name_removed', { user: mdBold(parsed.data.name) }),
         }
       }
     }
@@ -718,14 +722,14 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
       if (parsed.data.type === 'changed') {
         return {
           icon: ICON__AVATAR,
-          message: `${mdBold(parsed.data.name)} changed their avatar`,
+          message: t('system.avatar_changed', { user: mdBold(parsed.data.name) }),
         }
       }
 
       if (parsed.data.type === 'removed') {
         return {
           icon: ICON__AVATAR_REMOVED,
-          message: `${mdBold(parsed.data.name)} removed their avatar`,
+          message: t('system.avatar_removed', { user: mdBold(parsed.data.name) }),
         }
       }
     }
@@ -733,37 +737,37 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
     if (parsed.type === 'leave') {
       return {
         icon: ICON__LEAVE,
-        message: `${mdBold(parsed.data.name)} left the room`,
+        message: t('system.left', { user: mdBold(parsed.data.name) }),
       }
     }
 
     if (parsed.type === 'join') {
       return {
         icon: ICON__JOIN,
-        message: `${mdBold(parsed.data.name)} joined the room`,
+        message: t('system.joined', { user: mdBold(parsed.data.name) }),
       }
     }
 
     if (parsed.type === 'invite') {
       return {
         icon: ICON__INVITE,
-        message: `${mdBold(parsed.data.invitedName)} was invited to the room by ${mdBold(parsed.data.inviterName)}`,
+        message: t('system.invited', { by: mdBold(parsed.data.inviterName), user: mdBold(parsed.data.invitedName) }),
       }
     }
 
     if (parsed.type === 'knock') {
       return {
         icon: ICON__KNOCK,
-        message: `${mdBold(parsed.data.name)} knocked on the room`,
+        message: t('system.knocked', { user: mdBold(parsed.data.name) }),
       }
     }
 
     return {
       icon: ICON__UNKNOWN,
-      message: 'Unknown membership event',
+      message: t('system.unknown_membership'),
     }
   },
-  [EventType.RoomCanonicalAlias]: event => {
+  [EventType.RoomCanonicalAlias]: (event, t) => {
     const { alias } = event.getContent<RoomCanonicalAliasEventContent>()
     const { alias: prevAlias } = event.getPrevContent() as RoomCanonicalAliasEventContent
 
@@ -771,74 +775,81 @@ const systemMessageBuilders: { [K in SystemMessageEventType]: (event: MatrixEven
     if ((alias || undefined) === (prevAlias || undefined)) {
       return {
         icon: ICON__CANONICAL_ALIAS,
-        message: 'Room alternative addresses were updated',
+        message: t('system.alt_aliases_updated'),
       }
     }
 
     return {
       icon: alias ? ICON__CANONICAL_ALIAS : ICON__CANONICAL_ALIAS_REMOVED,
-      message: alias ? `Room primary alias was changed to ${mdBold(alias)}` : `Room primary alias was removed`,
+      message: alias ? t('system.alias_changed', { alias: mdBold(alias) }) : t('system.alias_removed'),
     }
   },
-  [EventType.RoomName]: event => {
+  [EventType.RoomName]: (event, t) => {
     const { name } = event.getContent<RoomNameEventContent>()
     return {
       icon: name ? ICON__ROOM_NAME : ICON__ROOM_NAME_REMOVED,
-      message: name ? `Room name was changed to ${mdBold(name)}` : `Room name was removed`,
+      message: name ? t('system.name_changed', { name: mdBold(name) }) : t('system.name_removed'),
     }
   },
-  [EventType.RoomAvatar]: event => {
+  [EventType.RoomAvatar]: (event, t) => {
     const { url } = event.getContent<RoomAvatarEventContent>()
     return {
       icon: url ? ICON__AVATAR : ICON__AVATAR_REMOVED,
-      message: url ? `Room avatar was changed` : `Room avatar was removed`,
+      message: url ? t('system.room_avatar_changed') : t('system.room_avatar_removed'),
     }
   },
-  [EventType.RoomEncryption]: () => ({
+  [EventType.RoomEncryption]: (_, t) => ({
     icon: ICON__ENCRYPTED,
-    message: 'Room encryption was enabled',
+    message: t('system.encryption_enabled'),
   }),
-  [EventType.RoomGuestAccess]: event => {
+  [EventType.RoomGuestAccess]: (event, t) => {
     const { guest_access } = event.getContent<RoomGuestAccessEventContent>()
     return {
       icon: guest_access === GuestAccess.CanJoin ? ICON__ROOM_GUEST_ACCESS : ICON__ROOM_GUEST_ACCESS_FORBIDDEN,
-      message: `Room guest access policy now ${guest_access === GuestAccess.CanJoin ? 'allows' : 'forbids'} guests`,
+      message: guest_access === GuestAccess.CanJoin ? t('system.guests_allowed') : t('system.guests_forbidden'),
     }
   },
-  [CustomEventType.PoniesRoomEmotes]: event => {
+  [CustomEventType.PoniesRoomEmotes]: (event, t) => {
     const { images, pack } = event.getContent<RoomEmotesEventContent>()
     const prev = event.getPrevContent() as RoomEmotesEventContent
     const existed = Object.keys(prev).length > 0
     const deleted = images === undefined && pack === undefined
     const packName = (deleted ? prev.pack : pack)?.display_name ?? event.getStateKey()
 
-    const suffix = deleted ? 'was deleted' : existed ? 'was updated' : 'was created'
+    const messages = {
+      deleted: () =>
+        packName ? t('system.image_pack_deleted_named', { name: mdBold(packName) }) : t('system.image_pack_deleted'),
+      updated: () =>
+        packName ? t('system.image_pack_updated_named', { name: mdBold(packName) }) : t('system.image_pack_updated'),
+      created: () =>
+        packName ? t('system.image_pack_created_named', { name: mdBold(packName) }) : t('system.image_pack_created'),
+    }
     return {
       icon: deleted ? ICON__IMAGE_PACK_DELETED : ICON__IMAGE_PACK,
-      message: `Image pack${packName ? ` ${mdBold(packName)}` : ''} ${suffix}`,
+      message: messages[deleted ? 'deleted' : existed ? 'updated' : 'created'](),
     }
   },
-  [EventType.RoomJoinRules]: event => {
+  [EventType.RoomJoinRules]: (event, t) => {
     const { join_rule } = event.getContent<RoomJoinRulesEventContent>()
     return {
       icon: ICON__JOIN,
-      message: join_rule ? `Room join policy is now ${mdBold(join_rule)}` : 'Room join policy was changed',
+      message: join_rule ? t('system.join_rule_set', { rule: mdBold(join_rule) }) : t('system.join_rule_changed'),
     }
   },
-  [EventType.RoomTopic]: event => {
+  [EventType.RoomTopic]: (event, t) => {
     const { topic } = event.getContent<RoomTopicEventContent>()
     return {
       icon: topic ? ICON__ROOM_TOPIC : ICON__ROOM_TOPIC_REMOVED,
-      message: `Room topic was ${topic ? 'updated' : 'removed'}`,
+      message: topic ? t('system.topic_updated') : t('system.topic_removed'),
     }
   },
 }
 
-export function resolveSystemMessage(event: MatrixEvent): MessageRenderPayload {
+export function resolveSystemMessage(event: MatrixEvent, t: Translate): MessageRenderPayload {
   assert(isEventRenderable(event), 'attempted to resolve system message of unrenderable event type')
 
   const type = event.getType() as SystemMessageEventType
-  return systemMessageBuilders[type](event)
+  return systemMessageBuilders[type](event, t)
 }
 
 export function isEventRenderable(event: MatrixEvent) {

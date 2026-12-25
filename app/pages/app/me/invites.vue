@@ -3,7 +3,9 @@ definePageMeta({
   name: 'invites',
 })
 
-defineAppLabel({ label: 'Invites' })
+const { t } = useI18n()
+
+defineAppLabel({ label: () => t('me.invites.title') })
 
 const { invites } = useInvites()
 
@@ -16,13 +18,13 @@ watch(
 
 <template>
   <LayoutAppSlot name="page-header">
-    <LayoutAppPageHeader :icon="ICON__INBOX"> Invites </LayoutAppPageHeader>
+    <LayoutAppPageHeader :icon="ICON__INBOX">{{ $t('me.invites.title') }}</LayoutAppPageHeader>
   </LayoutAppSlot>
 
   <LayoutAppGenericPage class="pb-page-y-padding size-full">
     <UShowcaseRoot>
       <UShowcaseHeader>
-        <UShowcaseTitle> Invites </UShowcaseTitle>
+        <UShowcaseTitle>{{ $t('me.invites.title') }}</UShowcaseTitle>
       </UShowcaseHeader>
     </UShowcaseRoot>
 
@@ -41,7 +43,7 @@ watch(
 
         <UEmptyRoot v-else class="size-full items-center justify-center">
           <UEmptyIcon variant="naked" :name="ICON__INBOX" />
-          <UEmptyDescription> No pending invites </UEmptyDescription>
+          <UEmptyDescription>{{ $t('me.invites.empty') }}</UEmptyDescription>
         </UEmptyRoot>
 
         <UContextMenuRegionContent v-slot="{ payload }" name="invite">

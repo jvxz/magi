@@ -13,8 +13,9 @@ const emits = defineEmits<UserAvatarEmits>()
 const emitsAsProps = useEmitAsProps(emits)
 const profile = useUserProfile(() => props.user ?? undefined)
 
+const { t } = useI18n()
 const alt = computed(() =>
-  profile.value?.displayname ? profile.value.displayname : props.user ? resolveUserId(props.user) : 'User',
+  profile.value?.displayname ? profile.value.displayname : props.user ? resolveUserId(props.user) : t('common.user'),
 )
 
 const fallbackPlaceholderKey = useId()

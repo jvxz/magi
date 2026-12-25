@@ -3,6 +3,7 @@ import type { UMediaPickerGridSection } from './grid.vue'
 
 import { injectMediaPickerContext } from './root.vue'
 
+const { t } = useI18n()
 const ctx = injectMediaPickerContext()
 const { client } = useMatrixClient()
 const { openDialog } = useGlobalDialog()
@@ -16,7 +17,7 @@ const sections = computed(() => {
       icon: ICON__RECENT,
       items: recentStickers.value,
       key: 'recents',
-      label: 'Recents',
+      label: t('ui.media_picker.recents'),
     })
   }
 
@@ -26,7 +27,8 @@ const sections = computed(() => {
       pack.type === 'room' ? contextRoomIds.has(pack.roomId) || toValue(ctx.userRoomPacks) : toValue(ctx.userPackImages)
     if (!isEnabled || !isPackUsableAs(pack, 'sticker')) continue
 
-    const fallbackLabel = pack.type === 'room' ? resolveRoomName(client.value.getRoom(pack.roomId)!) : 'Personal'
+    const fallbackLabel =
+      pack.type === 'room' ? resolveRoomName(client.value.getRoom(pack.roomId)!) : t('ui.media_picker.personal')
     const action =
       pack.type !== 'room' || isPackGlobal(client.value, pack)
         ? undefined
@@ -64,7 +66,7 @@ function getResolveImageUrlOpts() {
     :sections
     :columns="4"
     :cell-size="84"
-    label="Sticker"
+    :label="$t('ui.media_picker.sticker')"
     :item-title="s => s.name"
     :to-pick-item="sticker => ({ type: 'sticker', sticker })"
   >

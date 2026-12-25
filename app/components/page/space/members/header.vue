@@ -10,23 +10,23 @@ const invitedMemberCount = useRoomComputed(spaceId, r => r?.getInvitedMemberCoun
 <template>
   <UShowcaseHeader>
     <UShowcaseTitle>
-      <span>Members</span>
+      <span>{{ $t('common.members') }}</span>
     </UShowcaseTitle>
 
     <UShowcaseDetails>
       <UShowcaseDetailsItem>
         <Icon :name="ICON__MEMBER_COUNT" />
-        <span>{{ filteredMembers.length }} joined</span>
+        <span>{{ $t('space.members.joined', { count: filteredMembers.length }) }}</span>
       </UShowcaseDetailsItem>
 
       <template v-if="!hasQuery">
         <UInlineSeparatorRoot />
         <UShowcaseDetailsItem>
           <Icon :name="ICON__INVITE" />
-          <span>{{ invitedMemberCount }} invited</span>
+          <span>{{ $t('space.members.invited', { count: invitedMemberCount ?? 0 }) }}</span>
         </UShowcaseDetailsItem>
       </template>
-      <p v-else class="text-muted-foreground">(filtered)</p>
+      <p v-else class="text-muted-foreground">{{ $t('space.members.filtered') }}</p>
     </UShowcaseDetails>
   </UShowcaseHeader>
 </template>

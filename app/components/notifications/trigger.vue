@@ -14,7 +14,7 @@ const tooltipOpen = ref(false)
         </PopoverTrigger>
       </UTooltipTrigger>
 
-      <UTooltipContent> Notifications </UTooltipContent>
+      <UTooltipContent>{{ $t('notifications.title') }}</UTooltipContent>
 
       <NotificationsPopover />
     </PopoverRoot>

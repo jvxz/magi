@@ -1,6 +1,6 @@
 import type { StateEvents } from 'matrix-js-sdk'
 
-import { HistoryVisibility, AuthType, EventType, JoinRule } from 'matrix-js-sdk'
+import { AuthType, EventType, JoinRule } from 'matrix-js-sdk'
 
 import type { AvatarImageSize } from '../../utils/matrix/types'
 
@@ -114,21 +114,6 @@ export const MATRIX__DEFAULT_POWER_LEVELS = {
   state_default: 50,
   users_default: 0,
 } as const
-
-export const MATRIX__HISTORY_VISIBILITY_OPTIONS = {
-  [HistoryVisibility.WorldReadable]: { description: 'Readable without joining', label: 'Anyone' },
-  [HistoryVisibility.Shared]: { description: 'All history, including before they joined', label: 'Members' },
-  [HistoryVisibility.Invited]: { description: 'History from when they were invited', label: 'Since invite' },
-  [HistoryVisibility.Joined]: { description: 'History from when they joined', label: 'Since joining' },
-} as const satisfies Record<HistoryVisibility, { label: string; description: string }>
-
-export const MATRIX__JOIN_RULE_NAME_MAP: Record<JoinRule, string> = {
-  invite: 'Invite only',
-  knock: 'Knock or invite',
-  private: 'Private',
-  public: 'Public',
-  restricted: 'Restricted',
-}
 
 export const MATRIX__JOIN_RULE_SETTABLE_RULES: JoinRule[] = [JoinRule.Public, JoinRule.Invite, JoinRule.Knock]
 

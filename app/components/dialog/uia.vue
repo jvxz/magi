@@ -14,11 +14,15 @@ const flowMap: Partial<
   >
 > = {
   [AuthType.Email]: {
-    description: "Check your inbox to verify your account. If you don't see the email, check your spam folder",
+    get description() {
+      return t('dialog.uia.email.description')
+    },
     icon: ICON__EMAIL,
     name: 'email',
     submittable: false,
-    title: 'Email verification pending',
+    get title() {
+      return t('dialog.uia.email.title')
+    },
   },
   [AuthType.Password]: {
     component: DialogUiaStagePassword,
@@ -27,11 +31,15 @@ const flowMap: Partial<
   },
   [AuthType.Recaptcha]: {
     component: DialogUiaStageRecaptcha,
-    description: 'Solve the reCAPTCHA to verify that you are not a robot',
+    get description() {
+      return t('dialog.uia.recaptcha.description')
+    },
     icon: ICON__RECAPTCHA,
     name: 'recaptcha',
     submittable: false,
-    title: 'Verification required',
+    get title() {
+      return t('dialog.uia.recaptcha.title')
+    },
   },
 }
 
@@ -83,24 +91,24 @@ const currentState = computed(() => (authState.value?.nextStage ? flowMap[authSt
     <UAlertDialogContent class="z-uia" data-slot="uia-alert-dialog-content">
       <UAlertDialogHeader>
         <UAlertDialogTitle>
-          {{ currentState?.title || 'Additional info required' }}
+          {{ currentState?.title || $t('dialog.uia.default_title') }}
         </UAlertDialogTitle>
         <UAlertDialogDescription>
-          {{ currentState?.description || 'Fill out the form below to proceed' }}
+          {{ currentState?.description || $t('dialog.uia.default_description') }}
         </UAlertDialogDescription>
       </UAlertDialogHeader>
 
       <component :is="currentState?.component || 'div'" />
 
       <UAlertDialogFooter>
-        <UAlertDialogCancel> Cancel </UAlertDialogCancel>
+        <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
         <UButton
           v-if="currentState?.submittable !== false"
           :is-loading="isBusy"
           :disabled="!isFormValid"
           @click="handleSubmit"
         >
-          <span>Continue</span>
+          <span>{{ $t('common.continue') }}</span>
         </UButton>
       </UAlertDialogFooter>
     </UAlertDialogContent>

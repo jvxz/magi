@@ -81,7 +81,7 @@ defineExpose(dropzone)
     >
       <div :class="cn(variants({ scale }), 'rounded grid place-items-center')">
         <UBadge variant="default" :size="scale === 'default' ? 'default' : 'sm'">
-          {{ props.label ?? 'Drop files here' }}
+          {{ props.label ?? $t('ui.drop_files') }}
         </UBadge>
       </div>
     </div>

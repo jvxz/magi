@@ -17,9 +17,9 @@ watch(currentRoom, () => (open.value = false))
   <UDialogRoot v-model:open="open">
     <UDialogContent class="flex flex-col gap-0 overflow-clip md:h-[60%] md:w-108">
       <UDialogHeader>
-        <UDialogTitle>Reactions</UDialogTitle>
+        <UDialogTitle>{{ $t('dialog.reactions_viewer.title') }}</UDialogTitle>
         <VisuallyHidden>
-          <UDialogDescription>Reactions for the selected event</UDialogDescription>
+          <UDialogDescription>{{ $t('dialog.reactions_viewer.description') }}</UDialogDescription>
         </VisuallyHidden>
       </UDialogHeader>
 

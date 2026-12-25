@@ -33,7 +33,7 @@ const handleClick = async () => {
     class="w-full"
     @click="handleClick"
   >
-    <span>Continue with SSO</span>
+    <span>{{ $t('auth.continue_with_sso') }}</span>
     <Icon :name="ICON__SSO" class="size-4" />
   </UButton>
 </template>

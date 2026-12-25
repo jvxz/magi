@@ -43,7 +43,7 @@ const noRoomsAvailable = computed(() => !isLoading.value && !error.value && !con
     :class="cn('w-full relative text-sm flex items-center gap-2 text-muted-foreground ', props.class)"
   >
     <Icon name="tabler-ghost-3" class="size-1lh" />
-    <span>No rooms available</span>
+    <span>{{ $t('space.browse.empty') }}</span>
   </div>
 
   <template v-else-if="isLoading && !error">
@@ -56,6 +56,6 @@ const noRoomsAvailable = computed(() => !isLoading.value && !error.value && !con
     variant="danger"
     :class="cn('w-full relative p-3.5 border flex-row gap-3.5 ', props.class)"
   >
-    Unable to get rooms. Please try again later
+    {{ $t('space.browse.error') }}
   </UCardRoot>
 </template>
