@@ -474,6 +474,10 @@
       "description": "You were invited to {room}",
       "description_by": "You were invited to {room} by {user}",
       "go": "Go to invite"
+    },
+    "device_removed": {
+      "title": "Removed device",
+      "description": "Device ID {id}'s authentication was removed"
     }
   },
   "ui": {
@@ -543,5 +547,76 @@
       "offline": "Offline",
       "unavailable": "Unavailable"
     }
+  },
+  "errors": {
+    "auth": {
+      "email_rate_limited": "Email requests are rate limited",
+      "email_rate_limited_for": "Email requests are rate limited for {seconds}s",
+      "email_in_use": "This email is already in use",
+      "email_rate_limited_fix": "Wait, then try again",
+      "homeserver_error_fix": "Try again shortly, or try a different homeserver",
+      "homeserver_error": "The homeserver returned an error",
+      "homeserver_resolve_failed": "Failed to resolve homeserver",
+      "homeserver_unreachable_fix": "Check the URL for typos",
+      "homeserver_unreachable": "Couldn't reach the homeserver",
+      "invalid_homeserver_fix": "Check the URL for typos",
+      "invalid_homeserver": "Invalid homeserver",
+      "login_failed": "Failed to log in",
+      "popup_blocked_fix": "Allow popups for this site to continue with SSO",
+      "popup_blocked": "Popup blocked",
+      "registration_disabled": "Registration disabled",
+      "registration_disabled_why": "This homeserver has disabled users from creating new accounts",
+      "registration_failed": "Failed to register",
+      "unsupported_registration_steps": "Registration unsupported",
+      "unsupported_registration_steps_why": "This homeserver needs registration steps Magi doesn't support yet",
+      "no_login_token": "No login token found",
+      "no_base_url": "No base URL found"
+    },
+    "upload": {
+      "files_not_image": "{count} file is not an image | {count} files are not images",
+      "files_too_large": "{count} file is larger than {size} | {count} files are larger than {size}",
+      "file_too_large": "File is too large",
+      "file_larger_than": "File is larger than {size}",
+      "files_invalid_fix": "Copy the error to see which ones",
+      "files_too_large_fix": "Copy the error to see which ones",
+      "file_too_large_fix": "Pick a smaller file or compress it first",
+      "file_too_large_why": "Your homeserver denies files larger than a certain size",
+      "upload_failed": "Failed to upload file"
+    },
+    "room": {
+      "join_failed": "Failed to join {room}",
+      "leave_failed": "Failed to leave {room}",
+      "missing_permission": "Missing permission to change {key}",
+      "save_settings_failed": "Failed to save {room} settings",
+      "react_failed_with": "Failed to react with {reaction}",
+      "react_failed": "Failed to react",
+      "unreact_failed_with": "Failed to remove {reaction} reaction",
+      "unreact_failed": "Failed to remove reaction",
+      "fallback_name": "room",
+      "create_failed": "Failed to create chat",
+      "event_send_failed": "Event failed to send",
+      "redact_failed": "Failed to delete message"
+    },
+    "image_pack": {
+      "deleted_title": "\"{name}\" deleted",
+      "creation_failed": "Failed to create image pack",
+      "deleted_while_viewing_why": "The image pack was deleted while you were viewing it",
+      "edit_failed": "Failed to edit image pack"
+    },
+    "network_unreachable": "Couldn't reach the server. Check your connection",
+    "client": {
+      "account_data_creation_failed": "Failed to mutate account data",
+      "resync_failed": "Failed to re-sync Magi"
+    },
+    "device": {
+      "rename_failed": "Failed to rename device"
+    }
+  },
+  "validation": {
+    "user_id_required": "User ID is required",
+    "invalid_user_id": "Invalid user ID",
+    "no_spaces": "No spaces allowed",
+    "invalid_characters": "Invalid characters",
+    "max_length": "Maximum length exceeded"
   }
 }

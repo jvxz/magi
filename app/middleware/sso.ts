@@ -7,7 +7,7 @@ export default defineNuxtRouteMiddleware(async route => {
       name: 'login',
       query: {
         errCode: 'M_UNKNOWN',
-        errMsg: encodeURIComponent('No login token found'),
+        errMsg: encodeURIComponent(t('errors.auth.no_login_token')),
       },
     })
 
@@ -17,7 +17,7 @@ export default defineNuxtRouteMiddleware(async route => {
       name: 'login',
       query: {
         errCode: 'M_UNKNOWN',
-        errMsg: encodeURIComponent('No base URL found'),
+        errMsg: encodeURIComponent(t('errors.auth.no_base_url')),
       },
     })
 
