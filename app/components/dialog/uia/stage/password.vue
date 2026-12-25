@@ -29,7 +29,7 @@ watchEffect(() => {
     <FormInput
       v-model:model-value="r$.password.$value"
       type="password"
-      label="Password"
+      :label="$t('auth.password')"
       required
       :error="r$.password.$errors"
       @keydown.enter="handleSubmit"

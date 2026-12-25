@@ -69,7 +69,7 @@ const inputEl = useTemplateRef('inputEl')
           ref="inputEl"
           v-model="r$.userId.$value"
           :disabled="isCreating"
-          :label="$t('me.create_chat.user_id')"
+          :label="$t('common.user_id')"
           placeholder="@alice:matrix.org"
           :error="r$.userId.$errors"
           disable-pw

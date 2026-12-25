@@ -26,7 +26,6 @@
     "context_menu": {
       "add_reaction": "Add reaction",
       "view_reactions": "View reactions",
-      "delete_message": "Delete message",
       "view_source": "View source",
       "view_node_structure": "View node structure"
     },
@@ -63,7 +62,13 @@
     "owner": "Owner",
     "invite": "Invite",
     "copy_id": "Copy ID",
-    "copy_url": "Copy URL"
+    "copy_url": "Copy URL",
+    "delete_message": "Delete message",
+    "user_id": "User ID",
+    "upload": "Upload",
+    "close": "Close",
+    "leave": "Leave",
+    "continue": "Continue"
   },
   "auth": {
     "username": "Username",
@@ -140,7 +145,6 @@
     "create_chat": {
       "title": "Create chat",
       "description": "Enter a user's ID to create a chat with them",
-      "user_id": "User ID",
       "encrypt": "Encrypt room",
       "encrypt_description": "Enable end-to-end encryption for this room. {warning}",
       "encrypt_warning": "Once the room is created, this cannot be changed.",
@@ -180,6 +184,43 @@
       "initializing": "Initializing",
       "disconnected": "Disconnected",
       "reconnecting": "Reconnecting"
+    }
+  },
+  "dialog": {
+    "delete_message": {
+      "reason_label": "Reason (optional)",
+      "shift_hint": "Shift + click to skip this dialog"
+    },
+    "edit_image": {
+      "title": "Upload image"
+    },
+    "invite": {
+      "title": "Invite to \"{room}\"",
+      "fallback_room": "room",
+      "reason": "Reason",
+      "reason_not_string": "The reason must be a string",
+      "cannot_invite_self": "You cannot invite yourself"
+    },
+    "leave": {
+      "title": "Are you sure?",
+      "only_member": "You are the only remaining member of this room. Nobody will be able to access this room again.",
+      "need_invite": "You will need an invite to join this room again."
+    },
+    "reactions_viewer": {
+      "title": "Reactions",
+      "description": "Reactions for the selected event"
+    },
+    "uia": {
+      "default_title": "Additional info required",
+      "default_description": "Fill out the form below to proceed",
+      "email": {
+        "title": "Email verification pending",
+        "description": "Check your inbox to verify your account. If you don't see the email, check your spam folder"
+      },
+      "recaptcha": {
+        "title": "Verification required",
+        "description": "Solve the reCAPTCHA to verify that you are not a robot"
+      }
     }
   }
 }

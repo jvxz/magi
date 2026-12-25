@@ -54,19 +54,19 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
   <UDialogRoot v-bind="delegated" v-model:open="open">
     <UDialogContent>
       <UDialogHeader>
-        <UDialogTitle> Upload image </UDialogTitle>
+        <UDialogTitle>{{ $t('dialog.edit_image.title') }}</UDialogTitle>
       </UDialogHeader>
 
       <div class="h-26">
         <div v-if="!isUploading" class="flex gap-4 h-full items-center justify-center *:(flex-1 h-full)">
           <UButton :is-loading="isOpening" class="text-2xl flex-col" @click="openFileDialog">
             <Icon :name="ICON__UPLOAD" class="text-2xl" />
-            <span class="text-sm">Upload</span>
+            <span class="text-sm">{{ $t('common.upload') }}</span>
           </UButton>
 
           <UButton :disabled="isOpening || !canDelete" class="text-2xl flex-col" @click="handleDelete">
             <Icon :name="ICON__DELETE" class="text-2xl" />
-            <span class="text-sm">Delete</span>
+            <span class="text-sm">{{ $t('common.delete') }}</span>
           </UButton>
         </div>
 
@@ -81,7 +81,9 @@ const delegated = reactiveOmit(props, ['onAction', 'open'])
               <p class="text-sm text-muted-foreground mb-auto tabular-nums">
                 {{ formatBytes(uploadProgress * fileSize) }} / {{ formatBytes(fileSize) }}
               </p>
-              <UButton variant="danger" class="w-fit" size="sm" @click="uploadContent.abort()"> Cancel </UButton>
+              <UButton variant="danger" class="w-fit" size="sm" @click="uploadContent.abort()">{{
+                $t('common.cancel')
+              }}</UButton>
             </div>
           </div>
 

@@ -12,6 +12,8 @@ export type LeaveDialogEmits = AlertDialogEmits
 const props = defineProps<LeaveDialogProps>()
 const emits = defineEmits<LeaveDialogEmits>()
 
+const { t } = useI18n()
+
 const { leave } = useRoomActions(() => props.room)
 const { isPending: isLeaving } = leave
 
@@ -21,9 +23,7 @@ const { removeRoomFromDirectList } = useDirectRooms()
 const openModel = defineModel<boolean>('open', { default: false })
 const memberCount = useRoomMemberCount(() => props.room)
 const dialogDescription = computed(() =>
-  memberCount.value === 1
-    ? 'You are the only remaining member of this room. Nobody will be able to access this room again.'
-    : 'You will need an invite to join this room again.',
+  memberCount.value === 1 ? t('dialog.leave.only_member') : t('dialog.leave.need_invite'),
 )
 
 const delegated = reactiveOmit(props, ['room', 'open'])
@@ -42,7 +42,7 @@ async function onLeft() {
   <UAlertDialogRoot v-bind="forwarded" v-model:open="openModel" :prevent-close="isLeaving">
     <UAlertDialogContent>
       <UAlertDialogHeader>
-        <UAlertDialogTitle> Are you sure? </UAlertDialogTitle>
+        <UAlertDialogTitle>{{ $t('dialog.leave.title') }}</UAlertDialogTitle>
         <UAlertDialogDescription
           :class="{
             'text-danger': memberCount === 1,
@@ -53,7 +53,7 @@ async function onLeft() {
       </UAlertDialogHeader>
 
       <UAlertDialogFooter>
-        <UAlertDialogCancel> Cancel </UAlertDialogCancel>
+        <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
         <UButton
           :is-loading="isLeaving"
           @click="
@@ -63,7 +63,7 @@ async function onLeft() {
               })
           "
         >
-          <span>Leave</span>
+          <span>{{ $t('common.leave') }}</span>
         </UButton>
       </UAlertDialogFooter>
     </UAlertDialogContent>

@@ -24,16 +24,18 @@ whenever(open, () => (reason.value = ''))
   <UAlertDialogRoot v-bind="delegated" v-model:open="open">
     <UAlertDialogContent>
       <UAlertDialogHeader class="mb-0">
-        <UAlertDialogTitle> Delete message </UAlertDialogTitle>
+        <UAlertDialogTitle>{{ $t('common.delete_message') }}</UAlertDialogTitle>
       </UAlertDialogHeader>
 
-      <FormInput v-model:model-value="reason" label="Reason (optional)" textarea />
+      <FormInput v-model:model-value="reason" :label="$t('dialog.delete_message.reason_label')" textarea />
 
       <UAlertDialogFooter class="items-center">
-        <UAlertDialogAnnotation> Shift + click to skip this dialog </UAlertDialogAnnotation>
+        <UAlertDialogAnnotation>{{ $t('dialog.delete_message.shift_hint') }}</UAlertDialogAnnotation>
 
-        <UAlertDialogCancel> Cancel </UAlertDialogCancel>
-        <UAlertDialogAction variant="danger" @click="redact.mutate({ reason })"> Delete </UAlertDialogAction>
+        <UAlertDialogCancel>{{ $t('common.cancel') }}</UAlertDialogCancel>
+        <UAlertDialogAction variant="danger" @click="redact.mutate({ reason })">{{
+          $t('common.delete')
+        }}</UAlertDialogAction>
       </UAlertDialogFooter>
     </UAlertDialogContent>
   </UAlertDialogRoot>

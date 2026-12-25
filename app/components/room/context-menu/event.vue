@@ -87,7 +87,7 @@ const { messageNodes } = useMessageBodyNodes(props.event)
   </template>
 
   <UContextMenuItem v-if="canRedact" variant="danger" @select="handleDeleteMessage">{{
-    $t('room.context_menu.delete_message')
+    $t('common.delete_message')
   }}</UContextMenuItem>
 
   <template v-if="$settings.value.advanced.developerMode">
