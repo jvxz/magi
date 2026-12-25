@@ -1,6 +1,22 @@
 <script lang="ts" setup>
 const { self } = useSelf()
 const status = useMatrixStatus()
+
+const { t } = useI18n()
+const presenceLabel = computed(() => {
+  const presence = self.value?.presence
+  switch (presence) {
+    case 'online':
+      return t('user_card.presence.online')
+    case 'unavailable':
+      return t('user_card.presence.unavailable')
+    case 'offline':
+    case undefined:
+      return t('user_card.presence.offline')
+    default:
+      return upperFirst(presence)
+  }
+})
 </script>
 
 <template>
@@ -37,7 +53,7 @@ const status = useMatrixStatus()
           <p
             class="text-2xs text-muted-foreground bottom-0 absolute group-data-[popover-open]:bottom-1lh group-hover:bottom-1lh"
           >
-            {{ self?.presence ? upperFirst(self?.presence) : 'Offline' }}
+            {{ presenceLabel }}
           </p>
           <p class="text-2xs text-muted-foreground top-1lh absolute group-data-[popover-open]:top-0 group-hover:top-0">
             {{ self?.userId }}

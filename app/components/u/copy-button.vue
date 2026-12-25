@@ -39,8 +39,8 @@ const delegated = reactiveOmit(props, ['class', 'value'])
 <template>
   <UButton
     v-bind="delegated"
-    title="Click to copy"
-    :aria-label="copied ? 'Copied' : 'Copy'"
+    :title="$t('ui.copy.click_to_copy')"
+    :aria-label="copied ? $t('ui.copy.copied') : $t('ui.copy.copy')"
     :disabled="copied"
     data-slot="copy-button"
     :class="cn(copied && !disabled && 'disabled:opacity-100', props.class)"

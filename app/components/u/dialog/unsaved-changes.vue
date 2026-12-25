@@ -42,22 +42,24 @@ defineExpose({ animatePrevent })
     >
       <div class="flex w-full items-center justify-between">
         <div class="flex gap-2 items-center">
-          <span class="text-sm font-medium ps-1">There are unsaved changes</span>
+          <span class="text-sm font-medium ps-1">{{ $t('ui.unsaved_changes.title') }}</span>
           <UTooltipRoot v-if="sourceHasChanges && !isLoading">
             <UTooltipTrigger as-child>
               <Icon :name="ICON__WARNING" class="text-warn" />
             </UTooltipTrigger>
 
             <UTooltipContent class="text-center w-xs">
-              <span>Confirming will override changes that were made while you were editing</span>
+              <span>{{ $t('ui.unsaved_changes.override_warning') }}</span>
             </UTooltipContent>
           </UTooltipRoot>
         </div>
 
         <div class="flex gap-2 items-center">
-          <UButton :disabled="isLoading" variant="ghost-raised" @click="emit('reset')">Reset</UButton>
+          <UButton :disabled="isLoading" variant="ghost-raised" @click="emit('reset')">{{
+            $t('ui.unsaved_changes.reset')
+          }}</UButton>
           <UButton :is-loading="isLoading" variant="default" @click="emit('confirm')">
-            <span>Confirm</span>
+            <span>{{ $t('ui.unsaved_changes.confirm') }}</span>
           </UButton>
         </div>
       </div>

@@ -54,7 +54,7 @@ const avatarUrl = computed(() => resolveImagePackAvatar(pack))
           />
         </UCardGroupItemTitle>
         <UCardGroupItemDescription>
-          <span>{{ objectKeys(pack.images).length }} images</span>
+          <span>{{ $t('common.image_count', objectKeys(pack.images).length) }}</span>
 
           <template v-if="linksShown && roomName">
             <UInlineSeparatorRoot />

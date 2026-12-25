@@ -14,8 +14,7 @@
       }
     },
     "input": {
-      "placeholder": "Message {room}",
-      "no_results": "No results"
+      "placeholder": "Message {room}"
     },
     "message": {
       "original_deleted": "Original message was deleted",
@@ -75,7 +74,12 @@
     "search": "Search",
     "general": "General",
     "messaging": "Messaging",
-    "emojis_stickers": "Emojis & stickers"
+    "emojis_stickers": "Emojis & stickers",
+    "dismiss": "Dismiss",
+    "learn_more": "Learn more",
+    "no_results": "No results",
+    "search_placeholder": "Search...",
+    "room": "Room"
   },
   "auth": {
     "username": "Username",
@@ -167,7 +171,6 @@
       "error": "Unable to get rooms. Please try again later"
     },
     "members": {
-      "search": "Search...",
       "empty_title": "No members found",
       "empty_description": "Try adjusting your search query",
       "joined": "{count} joined",
@@ -458,6 +461,87 @@
     "logout": {
       "action": "Log out",
       "confirm": "Are you sure you want to log out?"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "copy_error": "Copy error",
+    "dismiss_all": "Dismiss all",
+    "none_to_dismiss": "No notifications to dismiss",
+    "caught_up": "You're all caught up",
+    "invite": {
+      "title": "Invited to {room}",
+      "description": "You were invited to {room}",
+      "description_by": "You were invited to {room} by {user}",
+      "go": "Go to invite"
+    }
+  },
+  "ui": {
+    "copy": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "copied_text": "Copied text",
+      "click_to_copy": "Click to copy"
+    },
+    "codeblock": {
+      "view_in_dialog": "View in dialog"
+    },
+    "drop_files": "Drop files here",
+    "unsaved_changes": {
+      "title": "There are unsaved changes",
+      "override_warning": "Confirming will override changes that were made while you were editing",
+      "reset": "Reset",
+      "confirm": "Confirm"
+    },
+    "media_picker": {
+      "emojis": "Emojis",
+      "stickers": "Stickers",
+      "emoji": "Emoji",
+      "sticker": "Sticker",
+      "recents": "Recents",
+      "personal": "Personal",
+      "search_emoji": "Search emoji",
+      "result_count": "{count} result | {count} results"
+    },
+    "profile": {
+      "explore_rooms": "Explore rooms",
+      "message_placeholder": "Message {name}",
+      "unknown_mutual_rooms": "Unknown mutual rooms",
+      "mutual_room_count": "{count} mutual room | {count} mutual rooms"
+    },
+    "sort": {
+      "name": "Name",
+      "date_modified": "Date modified",
+      "date_created": "Date created",
+      "last_active": "Last active",
+      "verified": "Verified",
+      "enabled": "Enabled",
+      "ascending": "Sort ascending",
+      "descending": "Sort descending"
+    },
+    "display_mode": {
+      "all": "All rooms",
+      "direct": "Direct rooms",
+      "loose": "Loose rooms",
+      "orphan": "Orphan rooms"
+    },
+    "tooltip_icon": {
+      "direct": "Direct room",
+      "encrypted": "Encrypted",
+      "image_pack_emoji": "Usable as emojis",
+      "image_pack_sticker": "Usable as stickers"
+    }
+  },
+  "user_card": {
+    "mute": "Mute",
+    "deafen": "Deafen",
+    "input_settings": "Input Settings",
+    "output_settings": "Output Settings",
+    "user_settings": "User Settings",
+    "presence": {
+      "online": "Online",
+      "offline": "Offline",
+      "unavailable": "Unavailable"
     }
   }
 }

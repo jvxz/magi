@@ -3,6 +3,7 @@ import type { UMediaPickerGridSection } from './grid.vue'
 
 import { injectMediaPickerContext } from './root.vue'
 
+const { t } = useI18n()
 const ctx = injectMediaPickerContext()
 const { client } = useMatrixClient()
 const { categories, isLoading, groupedEmojis } = useEmojibase()
@@ -25,7 +26,7 @@ const customSections = computed(() => {
       icon: ICON__RECENT,
       items: recentEmojis.value,
       key: 'recents',
-      label: 'Recents',
+      label: t('ui.media_picker.recents'),
     })
   }
 
@@ -40,7 +41,8 @@ const customSections = computed(() => {
       if (emoji.type === 'custom') srcs.set(emoji.key, resolveImageUrl(emoji.url, opts))
     }
 
-    const fallbackLabel = pack.type === 'room' ? resolveRoomName(client.value.getRoom(pack.roomId)!) : 'Personal'
+    const fallbackLabel =
+      pack.type === 'room' ? resolveRoomName(client.value.getRoom(pack.roomId)!) : t('ui.media_picker.personal')
     const action =
       pack.type !== 'room' || isPackGlobal(client.value, pack)
         ? undefined
@@ -95,7 +97,7 @@ function getResolveImageUrlOpts() {
     :sections
     :columns="9"
     :cell-size="32"
-    label="Emoji"
+    :label="$t('ui.media_picker.emoji')"
     :loading="isLoading"
     :item-title="resolveEmojiReadableName"
     :to-pick-item="emoji => ({ type: 'emoji', emoji })"

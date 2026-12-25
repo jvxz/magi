@@ -13,6 +13,7 @@ const props = defineProps<MatrixRoomAvatarProps>()
 const emits = defineEmits<MatrixRoomAvatarEmits>()
 const emitsAsProps = useEmitAsProps(emits)
 const { client } = useMatrixClient()
+const { t } = useI18n()
 
 const src = useRoomComputed(
   () => props.room ?? undefined,
@@ -27,7 +28,7 @@ const src = useRoomComputed(
 
 const alt = useRoomComputed(
   () => props.room ?? undefined,
-  r => (r ? resolveRoomName(r) : 'Room'),
+  r => (r ? resolveRoomName(r) : t('common.room')),
 )
 
 const fallbackPlaceholderKey = useId()

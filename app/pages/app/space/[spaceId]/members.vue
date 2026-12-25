@@ -84,7 +84,7 @@ provideSpaceMembersListContext({
             v-model:model-value="inputQuery"
             variant="raised"
             class="w-64"
-            :placeholder="$t('space.members.search')"
+            :placeholder="$t('common.search_placeholder')"
             :leading-icon="ICON__SEARCH"
           />
         </div>

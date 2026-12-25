@@ -48,7 +48,7 @@ const { isYOverflowed } = useElementOverflow(microlighterRoot)
       <div class="flex gap-px items-center">
         <UButton
           v-if="dialog"
-          title="View in dialog"
+          :title="$t('ui.codeblock.view_in_dialog')"
           size="icon-xs"
           variant="ghost"
           @click="openDialog('codeViewer', { code, lang })"

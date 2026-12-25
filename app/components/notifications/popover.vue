@@ -36,8 +36,8 @@ const { sortState } = useSortRegion('notificationsPopover')
           </UTooltipTrigger>
 
           <UTooltipContent>
-            <span v-if="notifications.length"> Dismiss all </span>
-            <span v-else> No notifications to dismiss </span>
+            <span v-if="notifications.length">{{ $t('notifications.dismiss_all') }}</span>
+            <span v-else>{{ $t('notifications.none_to_dismiss') }}</span>
           </UTooltipContent>
         </UTooltipRoot>
       </div>
@@ -56,7 +56,7 @@ const { sortState } = useSortRegion('notificationsPopover')
         <UEmptyRoot>
           <UEmptyIcon variant="naked" :name="ICON__INBOX" size="sm" />
 
-          <UEmptyDescription> You're all caught up </UEmptyDescription>
+          <UEmptyDescription>{{ $t('notifications.caught_up') }}</UEmptyDescription>
         </UEmptyRoot>
       </div>
     </PopoverContent>

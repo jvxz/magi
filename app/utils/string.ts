@@ -1,8 +1,4 @@
-import { upperFirst, words } from 'es-toolkit/string'
-
 import { REGEX__ALPHANUMERIC } from '../constants/regex'
-
-export const kebabToSentence = (string: string) => upperFirst(words(string).join(' '))
 
 export const createGenericFilename = () => `magi-${Date.now()}`
 

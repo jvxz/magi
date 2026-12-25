@@ -23,10 +23,12 @@ const { data: mutualRooms, error: mutualRoomsError, isPending: isPendingMutualRo
           <USkeleton class="h-[1em] w-24" />
         </div>
 
-        <p v-else-if="mutualRoomsError" class="text-muted-foreground w-fit">Unknown mutual rooms</p>
+        <p v-else-if="mutualRoomsError" class="text-muted-foreground w-fit">
+          {{ $t('ui.profile.unknown_mutual_rooms') }}
+        </p>
 
         <p v-else-if="isDefined(mutualRooms)" class="text-muted-foreground w-fit">
-          {{ mutualRooms.length }} mutual rooms
+          {{ $t('ui.profile.mutual_room_count', mutualRooms.length) }}
         </p>
       </Transition>
     </div>

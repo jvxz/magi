@@ -28,8 +28,8 @@ const handlePick = (item: MediaPickerItem) => {
   <UMediaPickerRoot :room @pick="handlePick" @section-action="e => emit('sectionAction', e)">
     <template #tab-list>
       <UMediaPickerTabList :default-value>
-        <UMediaPickerTabListItem value="emoji"> Emojis </UMediaPickerTabListItem>
-        <UMediaPickerTabListItem value="sticker"> Stickers </UMediaPickerTabListItem>
+        <UMediaPickerTabListItem value="emoji">{{ $t('ui.media_picker.emojis') }}</UMediaPickerTabListItem>
+        <UMediaPickerTabListItem value="sticker">{{ $t('ui.media_picker.stickers') }}</UMediaPickerTabListItem>
       </UMediaPickerTabList>
     </template>
 

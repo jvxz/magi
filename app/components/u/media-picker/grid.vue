@@ -34,6 +34,8 @@ defineSlots<{ cell: (props: { item: T }) => any }>()
 
 const HEADER_SIZE = 24
 
+const { t } = useI18n()
+
 const {
   activeCellId,
   activeItem,
@@ -276,7 +278,7 @@ watchDebounced(
   () => [searchQuery.value, flatItems.value.length],
   ([query, count]) => {
     if (!query) return
-    polite(count === 0 ? 'No results' : `${count} ${count === 1 ? 'result' : 'results'}`)
+    polite(count === 0 ? t('common.no_results') : t('ui.media_picker.result_count', count as number))
   },
   { debounce: 300 },
 )

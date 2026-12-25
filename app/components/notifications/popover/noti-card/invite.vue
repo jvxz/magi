@@ -11,17 +11,21 @@ const { handleNotiDismiss } = useInvites()
 
 <template>
   <NotificationsPopoverNotiCard v-bind="notification" @dismiss="handleNotiDismiss(notification.id)">
-    <UToastTitle>Invited to {{ roomName }}</UToastTitle>
+    <UToastTitle>{{ $t('notifications.invite.title', { room: roomName }) }}</UToastTitle>
 
     <UToastDescription>
-      You were invited to {{ roomName }}{{ `${inviter && ` by ${resolveUserName(inviter)}`}` }}
+      {{
+        inviter
+          ? $t('notifications.invite.description_by', { room: roomName, user: resolveUserName(inviter) })
+          : $t('notifications.invite.description', { room: roomName })
+      }}
     </UToastDescription>
 
     <template #footer="{ handleDismiss, isToast, removeToast }">
       <UAlertFooter>
-        <UButton v-if="!isToast" size="sm" @click="handleDismiss"> Dismiss </UButton>
+        <UButton v-if="!isToast" size="sm" @click="handleDismiss">{{ $t('common.dismiss') }}</UButton>
         <UButton variant="default" size="sm" as-child @click="removeToast">
-          <NuxtLink :to="{ name: 'invites' }">Go to invite</NuxtLink>
+          <NuxtLink :to="{ name: 'invites' }">{{ $t('notifications.invite.go') }}</NuxtLink>
         </UButton>
       </UAlertFooter>
     </template>
