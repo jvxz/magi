@@ -13,7 +13,7 @@ const roomSettingsTabs = [
     icon: ICON__SETTINGS,
     key: 'general',
     get title() {
-      return t('dialog.room_settings.tabs.general')
+      return t('common.general')
     },
   },
   {
@@ -27,7 +27,7 @@ const roomSettingsTabs = [
     icon: ICON__EMOJI,
     key: 'emoji',
     get title() {
-      return t('dialog.room_settings.tabs.emoji')
+      return t('common.emojis_stickers')
     },
   },
 ] as const satisfies SidebarLayoutGroupItem[]

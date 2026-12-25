@@ -132,7 +132,7 @@ function handlePaginate(dir: 'f' | 'b') {
           v-model="query"
           variant="raised"
           class="w-64 justify-self-end"
-          :placeholder="$t('explore.search')"
+          :placeholder="$t('common.search')"
           :leading-icon="ICON__SEARCH"
         />
       </div>

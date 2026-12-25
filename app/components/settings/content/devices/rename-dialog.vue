@@ -54,19 +54,24 @@ const { executeImmediate: handleRename, isLoading: isRenamingDevice } = useAsync
     <UDialogContent v-if="device" as-child>
       <Form @submit="handleRename">
         <UDialogHeader>
-          <UDialogTitle> Rename "{{ resolveDeviceName(device) }}" </UDialogTitle>
+          <UDialogTitle>{{ $t('settings.devices.rename_title', { name: resolveDeviceName(device) }) }}</UDialogTitle>
         </UDialogHeader>
 
-        <FormInput v-model:model-value="r$.$value.name" data-autofocus label="Device name" :error="r$.$errors.name" />
+        <FormInput
+          v-model:model-value="r$.$value.name"
+          data-autofocus
+          :label="$t('settings.devices.name_label')"
+          :error="r$.$errors.name"
+        />
 
         <UDialogFooter>
           <UDialogAnnotation>
             {{ renameError }}
           </UDialogAnnotation>
 
-          <UDialogClose :disabled="isRenamingDevice" variant="ghost"> Cancel </UDialogClose>
+          <UDialogClose :disabled="isRenamingDevice" variant="ghost">{{ $t('common.cancel') }}</UDialogClose>
           <UButton :is-loading="isRenamingDevice" type="submit">
-            <span>Rename</span>
+            <span>{{ $t('settings.devices.rename') }}</span>
           </UButton>
         </UDialogFooter>
       </Form>

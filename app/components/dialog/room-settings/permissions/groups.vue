@@ -112,7 +112,7 @@ const groupMap: {
       ),
     ],
     key: 'messaging',
-    label: () => t('dialog.room_settings.permissions.group.messaging'),
+    label: () => t('common.messaging'),
   },
   {
     items: [

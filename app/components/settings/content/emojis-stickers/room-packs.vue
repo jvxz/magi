@@ -25,7 +25,7 @@ const handleRemove = (pack: RoomImagePack) => {
 
 <template>
   <USettingCompositeImagePacks
-    label="Room packs"
+    :label="$t('settings.image_packs.room')"
     sort-region="userSettingsRoomPacks"
     editable
     :packs

@@ -71,7 +71,11 @@
     "continue": "Continue",
     "create": "Create",
     "proceed": "Proceed",
-    "image_count": "{count} image | {count} images"
+    "image_count": "{count} image | {count} images",
+    "search": "Search",
+    "general": "General",
+    "messaging": "Messaging",
+    "emojis_stickers": "Emojis & stickers"
   },
   "auth": {
     "username": "Username",
@@ -103,7 +107,6 @@
   },
   "explore": {
     "title": "Explore",
-    "search": "Search",
     "error_title": "An error occurred",
     "error_description": "The desired homeserver's public rooms could not be loaded. Make sure you have inputted the correct URL",
     "empty_title": "No rooms found",
@@ -226,9 +229,7 @@
     },
     "room_settings": {
       "tabs": {
-        "general": "General",
-        "permissions": "Permissions",
-        "emoji": "Emojis & stickers"
+        "permissions": "Permissions"
       },
       "encryption": {
         "title": "Room encryption",
@@ -281,7 +282,6 @@
         "default_description": "Power level for users who were not specifically assigned one",
         "group": {
           "users": "Users",
-          "messaging": "Messaging",
           "moderation": "Moderation",
           "profile": {
             "room": "Room profile",
@@ -366,6 +366,98 @@
         "label": "Since joining",
         "description": "History from when they joined"
       }
+    }
+  },
+  "settings": {
+    "category": {
+      "accessibility": "Accessibility",
+      "advanced": "Advanced",
+      "appearance": "Appearance",
+      "devices": "Devices"
+    },
+    "item": {
+      "ui_animations": {
+        "title": "UI animations",
+        "description": "Whether to enable animations in the app"
+      },
+      "developer_mode": {
+        "title": "Developer mode",
+        "description": "Enable developer mode"
+      },
+      "resync": {
+        "title": "Re-sync Magi",
+        "description": "Delete all cached data in Magi and fetch fresh data from the homeserver. This may fix some issues if you are having issues with state in the app."
+      },
+      "palette": {
+        "title": "Color palette",
+        "description": "Color palette of the app"
+      },
+      "system_font": {
+        "title": "System font",
+        "description": "Use system's default font instead of Magi's custom font"
+      },
+      "typing_events": {
+        "title": "Emit typing status",
+        "description": "Share your typing status with the current room"
+      },
+      "visible_event_types": {
+        "title": "Visible system event types",
+        "description": "Choose which system events show up in the event list"
+      }
+    },
+    "resync": {
+      "confirm": "Re-syncing Magi does not log you out or invalidate your recovery key. Continuing will refresh the page when finished."
+    },
+    "visible_events": {
+      "group": {
+        "room_settings": "Room settings",
+        "room_profile": "Room profile"
+      },
+      "joins_leaves": "Joins & leaves",
+      "invites_knocks": "Invites & knocks",
+      "kicks_bans": "Kicks & bans",
+      "profile_changes": "Profile changes",
+      "join_rules": "Join rules",
+      "guest_access": "Guest access",
+      "primary_alias": "Primary alias",
+      "name": "Name",
+      "avatar": "Avatar",
+      "encryption": "Encryption",
+      "emoji_stickers": "Emoji & stickers"
+    },
+    "devices": {
+      "list": "Device list",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "current": "Current device",
+      "more_details": "More details",
+      "last_active": "Last active {time}",
+      "last_active_unknown": "Last active (unknown)",
+      "unknown": "(unknown)",
+      "field": {
+        "device_id": "Device ID",
+        "display_name": "Display name",
+        "ip_address": "IP address",
+        "last_active": "Last active",
+        "user_agent": "User agent"
+      },
+      "rename": "Rename",
+      "rename_title": "Rename \"{name}\"",
+      "name_label": "Device name"
+    },
+    "image_packs": {
+      "room": "Room packs",
+      "user": "User pack",
+      "set_up": "Set up",
+      "user_description": "A user pack is an image pack scoped to your account. Only you can manage it and use the images in it."
+    },
+    "general_placeholder": "General settings",
+    "sidebar": {
+      "edit_profile": "Edit Profile"
+    },
+    "logout": {
+      "action": "Log out",
+      "confirm": "Are you sure you want to log out?"
     }
   }
 }

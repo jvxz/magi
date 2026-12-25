@@ -29,7 +29,7 @@ const handleSetup = async () => {
 <template>
   <USettingGroupRoot>
     <USettingGroupHeader class="flex-row max-h-1lh items-center justify-between">
-      <USettingGroupTitle>User pack</USettingGroupTitle>
+      <USettingGroupTitle>{{ $t('settings.image_packs.user') }}</USettingGroupTitle>
     </USettingGroupHeader>
 
     <USettingGroupContent as-child>
@@ -43,13 +43,10 @@ const handleSetup = async () => {
         />
 
         <USettingGroupItem v-else variant="raised">
-          <USettingComposite
-            variant="raised"
-            description="A user pack is an image pack scoped to your account. Only you can manage it and use the images in it."
-          >
+          <USettingComposite variant="raised" :description="$t('settings.image_packs.user_description')">
             <UButton :is-loading="editAccountData.isPending.value" variant="default" @click="handleSetup">
               <div class="flex gap-2 items-center">
-                <span>Set up</span>
+                <span>{{ $t('settings.image_packs.set_up') }}</span>
                 <Icon :name="ICON__GO" />
               </div>
             </UButton>

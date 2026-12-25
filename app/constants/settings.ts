@@ -50,37 +50,51 @@ export const SETTINGS__CATEGORY_METADATA: SettingsCategoryMetadata = {
   accessibility: {
     icon: ICON__ACCESSIBILITY,
     key: 'accessibility',
-    title: 'Accessibility',
+    get title() {
+      return t('settings.category.accessibility')
+    },
   },
   advanced: {
     icon: ICON__ADVANCED,
     key: 'advanced',
-    title: 'Advanced',
+    get title() {
+      return t('settings.category.advanced')
+    },
   },
   appearance: {
     icon: ICON__APPEARANCE,
     key: 'appearance',
-    title: 'Appearance',
+    get title() {
+      return t('settings.category.appearance')
+    },
   },
   devices: {
     icon: ICON__DEVICE,
     key: 'devices',
-    title: 'Devices',
+    get title() {
+      return t('settings.category.devices')
+    },
   },
   'emojis-stickers': {
     icon: ICON__EMOJI,
     key: 'emojis-stickers',
-    title: 'Emojis & stickers',
+    get title() {
+      return t('common.emojis_stickers')
+    },
   },
   general: {
     icon: ICON__SETTINGS,
     key: 'general',
-    title: 'General',
+    get title() {
+      return t('common.general')
+    },
   },
   messaging: {
     icon: ICON__MESSAGE,
     key: 'messaging',
-    title: 'Messaging',
+    get title() {
+      return t('common.messaging')
+    },
   },
 }
 
@@ -123,30 +137,49 @@ export const SETTINGS__DEFAULTS: EnforcedSettingsKeys<Settings> = {
 export const SETTINGS__ITEM_METADATA: SettingsItemMetadata = {
   accessibility: {
     uiAnimations: {
-      description: 'Whether to enable animations in the app',
+      get description() {
+        return t('settings.item.ui_animations.description')
+      },
       options: [true, false],
-      title: 'UI animations',
+      get title() {
+        return t('settings.item.ui_animations.title')
+      },
     },
   },
   advanced: {
     developerMode: {
-      description: 'Enable developer mode',
-      title: 'Developer mode',
+      get description() {
+        return t('settings.item.developer_mode.description')
+      },
+      get title() {
+        return t('settings.item.developer_mode.title')
+      },
     },
     resync: {
-      description:
-        'Delete all cached data in Magi and fetch fresh data from the homeserver. This may fix some issues if you are having issues with state in the app.',
-      title: 'Re-sync Magi',
+      get description() {
+        return t('settings.item.resync.description')
+      },
+      get title() {
+        return t('settings.item.resync.title')
+      },
     },
   },
   appearance: {
     palette: {
-      description: 'Color palette of the app',
-      title: 'Color palette',
+      get description() {
+        return t('settings.item.palette.description')
+      },
+      get title() {
+        return t('settings.item.palette.title')
+      },
     },
     useSystem: {
-      description: "Use system's default font instead of Magi's custom font",
-      title: 'System font',
+      get description() {
+        return t('settings.item.system_font.description')
+      },
+      get title() {
+        return t('settings.item.system_font.title')
+      },
     },
   },
   devices: {},
@@ -154,12 +187,20 @@ export const SETTINGS__ITEM_METADATA: SettingsItemMetadata = {
   general: {},
   messaging: {
     typingEvents: {
-      description: 'Share your typing status with the current room',
-      title: 'Emit typing status',
+      get description() {
+        return t('settings.item.typing_events.description')
+      },
+      get title() {
+        return t('settings.item.typing_events.title')
+      },
     },
     visibleEventTypes: {
-      description: 'Choose which system events show up in the event list',
-      title: 'Visible system event types',
+      get description() {
+        return t('settings.item.visible_event_types.description')
+      },
+      get title() {
+        return t('settings.item.visible_event_types.title')
+      },
     },
   },
 }
