@@ -10,7 +10,7 @@ const count = useCachedCount(
 <template>
   <LayoutAppSlot name="page-header">
     <LayoutAppPageHeader>
-      <USkeleton class="w-32 h-1lh" />
+      <USkeleton class="h-1lh w-32" />
     </LayoutAppPageHeader>
   </LayoutAppSlot>
 
@@ -21,7 +21,7 @@ const count = useCachedCount(
     </div>
 
     <RoomInputShell>
-      <USkeleton class="w-lg rounded-sm h-1lh text-lg absolute top-1/2 -translate-y-1/2" />
+      <USkeleton class="text-lg rounded-sm h-1lh w-lg top-1/2 absolute -translate-y-1/2" />
     </RoomInputShell>
 
     <template #aside>
