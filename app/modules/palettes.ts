@@ -1,5 +1,5 @@
 import { readdir } from 'node:fs/promises'
-import { defineNuxtModule, addTypeTemplate, addImports } from 'nuxt/kit'
+import { defineNuxtModule, addTypeTemplate, addImports, useLogger } from 'nuxt/kit'
 import { resolve } from 'pathe'
 
 export default defineNuxtModule({
@@ -14,6 +14,10 @@ export default defineNuxtModule({
     paletteNames.forEach(p => nuxt.options.css.push(`~/assets/css/palettes/${p}.css`))
 
     nuxt.options.runtimeConfig.public.colorModes = paletteNames
+
+    if (!paletteNames.includes('default')) {
+      useLogger().error('`default` palette is missing')
+    }
 
     const { dst } = addTypeTemplate({
       filename: 'types/palettes.d.ts',
