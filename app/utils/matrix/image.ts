@@ -4,7 +4,7 @@ import type { StickerEventContent } from 'matrix-js-sdk/lib/types'
 
 import { EventType } from 'matrix-js-sdk'
 
-export interface ImagePackBase extends ImagePackMeta {
+interface ImagePackBase extends ImagePackMeta {
   id: string
   stateKey: string
   creator: string | undefined
@@ -74,7 +74,7 @@ export function getRoomImagePack(room: Room, packStateKey: string) {
   return event.find(e => e.getStateKey() === packStateKey)
 }
 
-export function getImagePackId(roomId: string, stateKey: string) {
+function getImagePackId(roomId: string, stateKey: string) {
   return `${roomId}/${stateKey}`
 }
 

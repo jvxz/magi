@@ -1,7 +1,7 @@
 import type { VariantProps } from 'tailwind-variants'
 
 // @unocss-include
-export const interactionStates = tv({
+const interactionStates = tv({
   base: 'cursor-pointer text-start outline-none select-none focus-visible:(ring-ring/40 ring-[3px]) disabled:(pointer-events-none opacity-50 cursor-not-allowed)',
 })
 

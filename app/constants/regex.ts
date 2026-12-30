@@ -1,14 +1,12 @@
 export const REGEX__ALPHANUMERIC = /^[a-z0-9]+$/
 export const REGEX__CSS_FILE = /\.(?:css|less|sass|scss|styl|stylus|pcss|postcss)(?:\?[^.]+)?$/
 export const REGEX__DATA_MX_COLOR = /^#[0-9a-f]{6}$/i
-export const REGEX__EMOJI = /\p{RGI_Emoji}/gv
 export const REGEX__EMOJI_CODEPOINT = /^(?:U\+)?[0-9a-f]{4,6}$/i
 export const REGEX__EMOJI_CUSTOM = /^:|:$/g
 export const REGEX__EMOJI_HEXCODE = /^[0-9A-F]{4,6}(?:-[0-9A-F]{4,6})*$/
 export const REGEX__EMOJI_HEXCODE_UPLUS = /^U\+/i
 export const REGEX__EMOJI_SHORTCODE = /[a-z0-9]/i
 export const REGEX__EMOJI_STRICT = /(\p{RGI_Emoji})/v
-export const REGEX__EMOJI_VARIATION = /[\uFE00-\uFE0F]/gu
 export const REGEX__FILE_EXTENSION = /\.[a-z0-9]+$/i
 export const REGEX__IMAGE_PACK_SHORTCODE = /^[\w-]{1,100}$/
 export const REGEX__MATRIX_MEDIA_PATH = /^\/_matrix\/(?:client\/v1\/media|media\/(?:v3|r0))\/(?:download|thumbnail)\//

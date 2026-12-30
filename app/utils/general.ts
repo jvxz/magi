@@ -4,11 +4,6 @@ export function toArray<T>(value: T | T[]): T[] {
 
 export const getCurrentTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 
-export function toggleColorMode() {
-  const colorMode = useColorMode()
-  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-}
-
 export function onPaste(fn: (data: string | File) => void, options?: { disabled?: Ref<boolean> }) {
   const activeElement = useActiveElement()
   const isFocusedOnField = computed(

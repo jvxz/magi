@@ -1,31 +1,8 @@
-import type { Maybe } from '@regle/core'
-
-import { required, withAsync, withMessage } from '@regle/rules'
+import { required, withMessage } from '@regle/rules'
 
 export const regleUserIdDefs = {
   required: withMessage(required, () => t('validation.user_id_required')),
   validId: withMessage(isUserId, () => t('validation.invalid_user_id')),
-}
-
-export function getValidHomeserverRule() {
-  const queryClient = useQueryClient()
-
-  return withMessage(
-    withAsync(async (value: Maybe<string>) => {
-      if (!value) return true
-
-      try {
-        const config = await queryClient.ensureQueryData({
-          queryFn: () => getHomeserverConfig(value),
-          queryKey: $qk.homeserverConfig(value).map(toValue),
-        })
-        return isHomeserverValid(config)
-      } catch {
-        return false
-      }
-    }),
-    () => t('errors.auth.invalid_homeserver'),
-  )
 }
 
 export const noSpaces = createRule({

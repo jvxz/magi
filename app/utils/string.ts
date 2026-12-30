@@ -1,7 +1,5 @@
 import { REGEX__ALPHANUMERIC } from '../constants/regex'
 
-export const createGenericFilename = () => `magi-${Date.now()}`
-
 export function getFileExtension(value: string) {
   if (!value.trim()) {
     return null

@@ -39,7 +39,7 @@ export function getEmojiFromCompactEmoji(emoji: CompactEmoji): Extract<Emoji, { 
   }
 }
 
-export function getEmojiFromPackImage(packId: string, shortcode: string, packImage: PackImage): Emoji {
+function getEmojiFromPackImage(packId: string, shortcode: string, packImage: PackImage): Emoji {
   return {
     key: `${packId}/${shortcode}`,
     label: shortcode,
@@ -91,11 +91,11 @@ export const getTwemojiUrl: TwemojiFn<string | undefined> = (input, options = { 
   return unicode ? twemoji.parse(unicode, options).match(REGEX__SRC_URL)?.[1] : undefined
 }
 
-export function isEmojiHexcode(input: string): boolean {
+function isEmojiHexcode(input: string): boolean {
   return REGEX__EMOJI_HEXCODE.test(input)
 }
 
-export function isEmojiCodepoint(input: string): boolean {
+function isEmojiCodepoint(input: string): boolean {
   return REGEX__EMOJI_CODEPOINT.test(input)
 }
 

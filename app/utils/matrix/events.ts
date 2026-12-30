@@ -1,4 +1,4 @@
-import type { IContent, IEvent, Room, ImageContent } from 'matrix-js-sdk'
+import type { Room, ImageContent } from 'matrix-js-sdk'
 import type {
   RoomAvatarEventContent,
   RoomCanonicalAliasEventContent,
@@ -34,18 +34,6 @@ export function isEditEvent(event: MatrixEvent) {
 
 export function checkReplyEvent(event: MatrixEvent) {
   return event.replyEventId !== undefined
-}
-
-export function getEventContent(event: MatrixEvent | undefined): IContent {
-  if (!event) return { body: 'Could not load event content' }
-
-  const content = event.isEncrypted() ? event.getClearContent() : event.getContent()
-
-  if (event.isEncrypted() && content?.msgtype === 'm.bad.encrypted') return { body: 'Unable to decrypt message' }
-
-  if (!content) return { body: 'Could not load event content' }
-
-  return content
 }
 
 const BLOCK_TAGS = new Set([
@@ -239,15 +227,6 @@ export function getFirstLineNodes(nodes: MessageNode[]): MessageNode[] {
   return resolve(nodes)
 }
 
-export function getEventChildren(room: Room, event: MaybeEventOrId) {
-  if (!room) return
-
-  const eventId = resolveEventId(event)
-  if (!eventId) return
-
-  return room.relations.getAllChildEventsForEvent(eventId)
-}
-
 export function getEventRelations(room: Room, event: MaybeEventOrId, relationType: RelationType, eventType: EventType) {
   const eventId = resolveEventId(event)
   if (!eventId) return
@@ -325,18 +304,6 @@ export function isUserReacting(
   })
 
   return userReactionEvent
-}
-
-export const isBadEncrypted = (event: MatrixEvent) => event.getContent().msgtype === 'm.bad.encrypted'
-
-export function canDecryptEvent(event: MatrixEvent | Partial<IEvent> | undefined) {
-  if (!event) return false
-
-  if (event instanceof MatrixEvent) return event.shouldAttemptDecryption()
-
-  const matrixEvent = new MatrixEvent(event)
-
-  return matrixEvent.shouldAttemptDecryption()
 }
 
 // https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/room.ts#L330-L334
@@ -656,7 +623,7 @@ export type TimelineToggle =
   | NonNullable<(typeof MEMBERSHIP_TOGGLES)[MembershipKind]>
   | Exclude<SystemMessageEventType, EventType.RoomMember>
 
-export function getTimelineToggle(event: MatrixEvent): TimelineToggle | undefined {
+function getTimelineToggle(event: MatrixEvent): TimelineToggle | undefined {
   const type = event.getType() as RenderableEventType
 
   switch (type) {
@@ -817,12 +784,12 @@ const systemMessageBuilders: {
     const packName = (deleted ? prev.pack : pack)?.display_name ?? event.getStateKey()
 
     const messages = {
+      created: () =>
+        packName ? t('system.image_pack_created_named', { name: mdBold(packName) }) : t('system.image_pack_created'),
       deleted: () =>
         packName ? t('system.image_pack_deleted_named', { name: mdBold(packName) }) : t('system.image_pack_deleted'),
       updated: () =>
         packName ? t('system.image_pack_updated_named', { name: mdBold(packName) }) : t('system.image_pack_updated'),
-      created: () =>
-        packName ? t('system.image_pack_created_named', { name: mdBold(packName) }) : t('system.image_pack_created'),
     }
     return {
       icon: deleted ? ICON__IMAGE_PACK_DELETED : ICON__IMAGE_PACK,

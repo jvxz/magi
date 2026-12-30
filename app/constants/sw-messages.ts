@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-export type SwMessage = v.InferOutput<typeof SW_MESSAGES__SCHEMA>
+type SwMessage = v.InferOutput<typeof SW_MESSAGES__SCHEMA>
 export type SwMessagePayload<T extends SwMessage['type']> = Extract<SwMessage, { type: T }>['payload']
 export type SwMessageType = SwMessage['type']
 

@@ -4,7 +4,7 @@ interface AppNotificationGeneric {
   icon?: string
 }
 
-export interface AppNotificationRegions {
+interface AppNotificationRegions {
   generic: AppNotificationGeneric
   invite: {
     roomId: string

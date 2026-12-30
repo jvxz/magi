@@ -5,14 +5,6 @@ import { getHttpUriForMxc } from 'matrix-js-sdk'
 
 import { MATRIX__BASE_URL } from '~/constants/matrix'
 
-export function getMatrixIdType(id: string | undefined): 'user' | 'room' | 'unknown' {
-  if (!id) return 'unknown'
-
-  if (isUserId(id)) return 'user'
-  if (isRoomId(id)) return 'room'
-  return 'unknown'
-}
-
 export interface MatrixToUrl {
   type: 'userId' | 'roomId' | 'roomAlias' | 'event' | 'unknown'
   action?: 'join' | 'chat'
@@ -152,7 +144,7 @@ export async function toImageInfo(file: File, opts?: ToImageInfoOpts): Promise<I
   return info
 }
 
-export async function createBlurhash(file: File) {
+async function createBlurhash(file: File) {
   const bmp = await createImageBitmap(file, { resizeQuality: 'low', resizeWidth: 32 })
   const cv = new OffscreenCanvas(bmp.width, bmp.height)
 

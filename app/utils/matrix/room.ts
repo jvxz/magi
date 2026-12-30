@@ -1,5 +1,4 @@
 import type { HierarchyRoom, MatrixClient, MatrixEvent, RoomMember } from 'matrix-js-sdk'
-import type { IHierarchyRoom } from 'matrix-js-sdk/lib/@types/spaces'
 import type {
   RoomCanonicalAliasEventContent,
   RoomCreateEventContent,
@@ -27,10 +26,6 @@ export interface GetAvatarUrlOpts {
   useAuthentication?: boolean
   size?: 32 | 96
   mxc?: boolean
-}
-export interface RoomsWithBatchToken {
-  nextBatchToken?: string
-  rooms: IHierarchyRoom[]
 }
 
 export async function joinRoom(client: MatrixClient, roomId: string, via?: string[], inviteSignUrl?: string) {
@@ -88,7 +83,7 @@ export function getStateEvents<T extends EventType>(room: Room, eventType: T): M
   return room.getLiveTimeline().getState(EventTimeline.FORWARDS)?.getStateEvents(eventType) ?? []
 }
 
-export function getRoomAvatarUrl({
+function getRoomAvatarUrl({
   client,
   mxc = false,
   room,
@@ -152,44 +147,6 @@ export function flattenRoomAliases(aliases: RoomCanonicalAliasEventContent | und
 export function getCurrentRoomState(room: Room) {
   const timeline = room.getLiveTimeline()
   return timeline.getState(Direction.Forward)
-}
-
-export async function getSpaceRooms(
-  client: MatrixClient,
-  space: Room,
-  nextBatchToken?: string,
-): Promise<RoomsWithBatchToken> {
-  if (!space.isSpaceRoom()) {
-    return {
-      nextBatchToken: undefined,
-      rooms: [],
-    }
-  }
-
-  const spaceState = space.getLiveTimeline().getState(EventTimeline.FORWARDS)
-  if (!spaceState) {
-    console.warn('No room state found when getting space children')
-    return {
-      nextBatchToken: undefined,
-      rooms: [],
-    }
-  }
-
-  if (!nextBatchToken) {
-    const res = await client.getRoomHierarchy(space.roomId, 50)
-
-    return {
-      nextBatchToken: res.next_batch,
-      rooms: res.rooms,
-    }
-  }
-
-  const res = await client.getRoomHierarchy(space.roomId, 50, undefined, false, nextBatchToken)
-
-  return {
-    nextBatchToken: res.next_batch,
-    rooms: res.rooms,
-  }
 }
 
 export function getRoomSettings(room: Room) {
@@ -301,7 +258,7 @@ export async function getMutualRooms(client: MatrixClient, otherUser: MaybeUserO
 }
 
 // https://github.com/cinnyapp/cinny/blob/098684973ebb28592158efa43e79741ab27afab9/src/app/utils/room.ts#L96-L100
-export function isSpaceChild(event: MatrixEvent) {
+function isSpaceChild(event: MatrixEvent) {
   return event.getType() === EventType.SpaceChild && Array.isArray(event.getContent().via)
 }
 
@@ -362,7 +319,7 @@ export function getRoomTopic(room: Room | undefined) {
   if (events[0]) return events[0].getContent<{ topic?: string }>().topic
 }
 
-export function getRoomCreationEvent(room: Room | undefined) {
+function getRoomCreationEvent(room: Room | undefined) {
   return getStateEvent(room, EventType.RoomCreate)
 }
 
@@ -402,7 +359,7 @@ export function getRoomMembersTyping(room: Room) {
 /**
  * you will likely want to call this after calling `room.loadMembersIfNeeded()`
  */
-export function getMostPowerfulRoomMember(room: Room, maxLevel?: number) {
+function getMostPowerfulRoomMember(room: Room, maxLevel?: number) {
   let mostPowerfulMember: { member: RoomMember; powerLevel: number } | undefined
 
   const members = room.getJoinedMembers()
@@ -424,7 +381,7 @@ export function getMostPowerfulRoomMember(room: Room, maxLevel?: number) {
 /**
  * you will likely want to call this after calling `room.loadMembersIfNeeded()`
  */
-export function getPopularHomeservers(room: Room) {
+function getPopularHomeservers(room: Room) {
   const homeserverPopMap = new Map<string, number>()
 
   const members = room.getJoinedMembers()

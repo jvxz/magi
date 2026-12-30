@@ -17,8 +17,6 @@ export interface MemberCachePayload {
   memberCount: number
 }
 
-export type GroupedMemberListItem = Prettify<Member | MemberHeader>
-
 const roomMemberGroupCache = new QuickLRU<Room['roomId'], MemberCachePayload>({ maxSize: 12 })
 
 export function useRoomMemberGrouping(
