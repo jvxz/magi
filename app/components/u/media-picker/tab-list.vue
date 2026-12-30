@@ -13,7 +13,7 @@ export interface UMediaPickerTabListProps extends UTabsRootProps, UTabsListProps
 const props = defineProps<UMediaPickerTabListProps>()
 const { activeTab, searchQuery } = injectMediaPickerContext()
 
-onMounted(() => (activeTab.value = props.defaultValue))
+onMounted(() => (activeTab.value = props.defaultValue ?? undefined))
 
 const delegated = reactiveOmit(props, ['loop', 'modelValue'])
 </script>
