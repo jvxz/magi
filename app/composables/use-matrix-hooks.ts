@@ -29,7 +29,7 @@ const roomLocalEchoUpdatedHook = createEventHook<Parameters<EmitterListener<Room
 const roomRedactionHook = createEventHook<Parameters<EmitterListener<RoomEvent.Redaction>>>()
 const roomAccountDataHook = createEventHook<Parameters<EmitterListener<RoomEvent.AccountData>>>()
 const roomMembersHook = createEventHook<Parameters<EmitterListener<RoomStateEvent.Members>>>()
-export const roomMemberTypingHook = createEventHook<Parameters<EmitterListener<RoomMemberEvent.Typing>>>()
+const roomMemberTypingHook = createEventHook<Parameters<EmitterListener<RoomMemberEvent.Typing>>>()
 
 export const useMatrixHooks = createSharedComposable(() => {
   const { client } = useMatrixClient()

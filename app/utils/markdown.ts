@@ -28,7 +28,7 @@ export const MARKED_INSTANCE = new Marked({ async: false, extensions: [underline
 export const MARKED_MESSAGE_INSTANCE = new Marked({ async: false, extensions: [underlineExt] })
 
 // https://gist.github.com/xorgy/0ae65c3fa2e7b631654edf8f4c80b5ea
-export function encodeHtmlEntity(str: string) {
+function encodeHtmlEntity(str: string) {
   let buf = ''
   for (const char of str) buf += `&#${char.codePointAt(0)};`
   return buf

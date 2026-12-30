@@ -2,7 +2,7 @@ import type { IMatrixProfile } from 'matrix-js-sdk'
 
 import { User } from 'matrix-js-sdk'
 
-export const useUserProfileRevisions = createSharedComposable(() => {
+const useUserProfileRevisions = createSharedComposable(() => {
   const { client } = useMatrixClient()
   const revisions = shallowReactive(new Map<string, number>())
   const cache = new Map<string, Promise<IMatrixProfile | undefined>>()

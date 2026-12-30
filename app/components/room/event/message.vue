@@ -116,7 +116,7 @@ const shouldRender = computed(() => {
                 >
                   <UButton
                     variant="link"
-                    class="data-popover-open:underline! context-menu-open:underline data-[state=open]:no-underline"
+                    class="context-menu-open:underline data-[state=open]:no-underline data-popover-open:underline!"
                   >
                     {{ eventProfile.displayname }}
                   </UButton>

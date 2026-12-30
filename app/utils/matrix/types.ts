@@ -23,10 +23,6 @@ export type EmitterListener<T extends EventEmitterEvents | EmittedEvents> = List
 
 export type Reaction = string
 
-export interface RoomMemberTypingEventContent {
-  user_ids: string[]
-}
-
 export type MaybeUserOrId = User | User['userId']
 export type MaybeRoomOrId = Room | Room['roomId']
 export type MaybeEventOrId = MatrixEvent | string
@@ -38,17 +34,10 @@ export enum PowerLevelByName {
   Member = 0,
   Moderator = 50,
   Admin = 100,
-  Owner = 101,
 }
 
 export type IRoomHierarchy = Awaited<ReturnType<MatrixClient['getRoomHierarchy']>>
 export type IMediaConfig = Awaited<ReturnType<MatrixClient['getMediaConfig']>>
-
-export enum RoomAccountDataEvent {
-  FullyRead = 'm.fully_read',
-  Tag = 'm.tag',
-  MarkedUnread = 'm.marked_unread',
-}
 
 export type RenderableEventType = (typeof MATRIX__RENDERABLE_EVENT_TYPES)[number]
 export type SystemMessageEventType = Exclude<
@@ -100,10 +89,6 @@ export interface ImagePackMeta {
 export interface RoomEmotesEventContent {
   pack?: ImagePackMeta
   images: Record<string, PackImage>
-}
-
-export interface ImagePackRoomsContent {
-  rooms: Record<string, Record<string, object>>
 }
 
 export interface UserRoomImagePackContent {

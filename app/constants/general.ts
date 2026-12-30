@@ -1,8 +1,6 @@
 import { ICON__DIRECT_ROOM, ICON__EMOJI, ICON__ENCRYPTED, ICON__STICKER } from './icon.ts'
 
-export type AppLayoutSlotName = (typeof GENERAL__APP_LAYOUT_SLOT_NAMES)[number]
-
-export const GENERAL__APP_LAYOUT_SLOT_NAMES = ['aside-header', 'aside', 'page-header'] as const
+export type AppLayoutSlotName = 'aside-header' | 'aside' | 'page-header'
 
 export const GENERAL__ASIDE_DISPLAY_MODES = {
   get all() {

@@ -38,7 +38,7 @@ onUnmounted(clearLongPress)
     :as
     :as-child
     :data-disabled="disabled ? '' : undefined"
-    :style="{ webkitTouchCallout: 'none' }"
+    :style="{ WebkitTouchCallout: 'none' }"
     data-slot="context-menu-region-trigger"
     @contextmenu="onContextMenu"
     @pointerdown="onPointerDown"

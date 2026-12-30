@@ -52,7 +52,7 @@ withDefaults(defineProps<UButtonProps>(), { as: 'button' })
         isLoading && 'grid *:col-start-1 *:row-start-1 *:not-first:opacity-0',
       )
     "
-    :aria-busy="isLoading || undefined"
+    :aria-busy="toValue(isLoading) || undefined"
   >
     <LazyUSpinner v-if="isLoading" :invert="true" class="mx-auto shrink-0 size-1em" />
     <slot />

@@ -1,7 +1,6 @@
 import type { NuxtPage } from 'nuxt/schema'
 
 import { pwa } from './app/config/pwa.ts'
-import { COLOR_MODE__DEFAULT } from './app/constants/color-mode.ts'
 
 export default defineNuxtConfig({
   app: {
@@ -14,8 +13,8 @@ export default defineNuxtConfig({
   },
 
   colorMode: {
-    fallback: COLOR_MODE__DEFAULT,
-    preference: COLOR_MODE__DEFAULT,
+    fallback: 'default',
+    preference: 'default',
     storage: 'cookie',
     storageKey: 'theme',
   },

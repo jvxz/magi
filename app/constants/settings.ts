@@ -34,7 +34,7 @@ export interface Settings {
 
 export type SettingsCategory = (typeof SETTINGS__CATEGORIES)[number]
 
-export type SettingsCategoryValue<T extends SettingsCategory> = Settings[T]
+type SettingsCategoryValue<T extends SettingsCategory> = Settings[T]
 
 export const SETTINGS__CATEGORIES = [
   'general',

@@ -5,7 +5,8 @@ import type { UToastRootEmits, UToastRootProps } from '~/components/u/toast/root
 
 export const INJECTION_KEY__TOAST_MAX: InjectionKey<Ref<number | undefined>> = Symbol('toast-max')
 
-export interface Toast extends Omit<UToastRootProps, 'defaultOpen'>, EmitsToProps<UToastRootEmits>, AppNotification {
+export interface Toast
+  extends Omit<UToastRootProps, 'defaultOpen' | 'id' | 'onClick'>, EmitsToProps<UToastRootEmits>, AppNotification {
   onClick?: (toast: Toast) => void
   _duplicate?: number
   _updated?: boolean

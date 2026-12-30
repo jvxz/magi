@@ -6,7 +6,6 @@ export const isSpace = (room: Room) => room.isSpaceRoom()
 export const isDirect = (room: Room, a: RoomAxes) => !isSpace(room) && a.directRoomIds.has(room.roomId)
 export const isGroup = (room: Room, a: RoomAxes) => !isSpace(room) && !a.directRoomIds.has(room.roomId)
 export const isOrphan = (room: Room, a: RoomAxes) => !a.inSpaceRoomIds.has(room.roomId)
-export const isInvite = (room: Room) => room.getMyMembership() === KnownMembership.Invite
 export const isEncrypted = (room: Room) => room.hasEncryptionStateEvent()
 export const isUserId = (input: unknown): input is string => isString(input) && REGEX__USER_ID.test(input)
 export const isRoomId = (input: unknown): input is string => isString(input) && REGEX__ROOM_ID.test(input)

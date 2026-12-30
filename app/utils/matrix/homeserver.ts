@@ -55,7 +55,7 @@ export async function getLoginFlows(homeserver: string) {
   return loginFlows
 }
 
-export function getAuthFlow(loginFlows: LoginFlow[], targetFlows: string[]) {
+function getAuthFlow(loginFlows: LoginFlow[], targetFlows: string[]) {
   return loginFlows.find(f => targetFlows.includes(f.type))
 }
 

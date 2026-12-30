@@ -33,13 +33,3 @@ export const useRoomRevisions = createSharedComposable(() => {
 
   return { getRevision, revisions }
 })
-
-export function useRoomRevision(roomOrId: MaybeRefOrGetter<MaybeRoomOrId | undefined>) {
-  const roomId = useResolveRoomId(roomOrId)
-  const { revisions } = useRoomRevisions()
-
-  return computed(() => {
-    if (!roomId.value) return -1
-    return revisions.get(roomId.value) ?? -1
-  })
-}
