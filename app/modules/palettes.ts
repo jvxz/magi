@@ -23,7 +23,7 @@ export default defineNuxtModule({
       filename: 'types/palettes.d.ts',
       getContents: () => `export type Palette = ${paletteNames.map(p => `'${p}'`).join(` | `)}`,
     })
-    addImports({ from: dst, name: 'Palette' })
+    addImports({ from: dst, name: 'Palette', type: true })
 
     nuxt.hook('builder:watch', (event, path) => {
       if (['add', 'unlink'].includes(event) && path.includes('app/assets/css/palettes')) return nuxt.callHook('restart')
