@@ -312,6 +312,18 @@ export function getRoomSpaces(client: MatrixClient, room: MaybeRoomOrId): Set<st
   return new Set(getRoomParentMap(client).get(resolveRoomId(room)))
 }
 
+export function getSpaceRooms(client: MatrixClient, space: MaybeRoomOrId) {
+  const room = client.getRoom(resolveRoomId(space))
+  if (!room?.isSpaceRoom() || !isJoined(room)) return new Set<string>()
+
+  return new Set(
+    getStateEvents(room, EventType.SpaceChild)
+      .filter(isSpaceChild)
+      .map(e => e.getStateKey())
+      .filter((id): id is string => !!id),
+  )
+}
+
 export function getRoomTopic(room: Room | undefined) {
   if (!room) return
 
