@@ -94,7 +94,6 @@ export function startClient(client: MatrixClient) {
   return client.startClient({
     initialSyncLimit: 8,
     lazyLoadMembers: true,
-    threadSupport: true,
   })
 }
 
