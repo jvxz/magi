@@ -50,7 +50,6 @@ const type = computed(() => props.event.getType())
     v-if="type === EventType.RoomMessage || type === EventType.RoomMessageEncrypted || type === EventType.Sticker"
   />
   <template v-else-if="isEventShown(event, $settings.value.messaging.visibleEventTypes)">
-    <RoomEventMember v-if="type === EventType.RoomMember" />
-    <RoomEventSystemMessage v-else-if="isEventRenderable(event)" />
+    <RoomEventSystemMessage v-if="isEventRenderable(event)" />
   </template>
 </template>
