@@ -641,6 +641,7 @@ function getTimelineToggle(event: MatrixEvent): TimelineToggle | undefined {
 interface MessageRenderPayload {
   icon?: string
   message: string
+  unknown?: true
 }
 
 const systemMessageBuilders: {
@@ -732,6 +733,7 @@ const systemMessageBuilders: {
     return {
       icon: ICON__UNKNOWN,
       message: t('system.unknown_membership'),
+      unknown: true,
     }
   },
   [EventType.RoomCanonicalAlias]: (event, t) => {

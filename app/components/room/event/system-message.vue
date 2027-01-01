@@ -7,7 +7,12 @@ const body = computed(() => resolveSystemMessage(event.value, t))
 </script>
 
 <template>
-  <RoomEvent :event-type="event.getType()" data-event-type="member" class="flex gap-2 items-center">
+  <RoomEvent
+    v-if="!body.unknown"
+    :event-type="event.getType()"
+    data-event-type="member"
+    class="flex gap-2 items-center"
+  >
     <Icon v-if="body.icon" :name="body.icon" class="text-muted-foreground size-4" />
     <p class="text-sm text-muted-foreground">
       <RenderMd :content="body.message" />
