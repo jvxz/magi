@@ -72,7 +72,14 @@ export function createMockRoom(client: MatrixClient, opts: CreateMockRoomOptions
   const annotationsByTarget = new Map<string, Map<string, Set<MatrixEvent>>>()
   const members = new Map<string, RoomMember>()
 
+  const liveTimeline = {
+    getEvents: () => events,
+    getPaginationToken: () => 'token',
+    getState: () => ({ getStateEvents: (type: string) => state.get(type) ?? [] }),
+  }
+
   const timelineSet = {
+    getLiveTimeline: () => liveTimeline,
     relations: {
       getChildEventsForEvent: (eventId: string, relType: string, eventType: string) => {
         if (relType !== 'm.annotation' || eventType !== 'm.reaction') return
@@ -88,17 +95,14 @@ export function createMockRoom(client: MatrixClient, opts: CreateMockRoomOptions
   }
 
   const room = {
+    client,
     currentState: { getMembers: () => [], on: () => {} },
     findEventById: (eventId: string) => events.find(e => e.getId() === eventId),
     getCanonicalAlias: () => alias,
     getCreator: () => null,
     getDirectionalContent: () => {},
     getJoinedMembers: () => members.values().toArray(),
-    getLiveTimeline: () => ({
-      getEvents: () => events,
-      getPaginationToken: () => 'token',
-      getState: () => ({ getStateEvents: (type: string) => state.get(type) ?? [] }),
-    }),
+    getLiveTimeline: () => liveTimeline,
     getMember: (userId: string) => {
       const member = members.get(userId)
       if (member) return member
@@ -110,6 +114,7 @@ export function createMockRoom(client: MatrixClient, opts: CreateMockRoomOptions
     getMembers: () => [...members.values()],
     getMxcAvatarUrl: () => null,
     getMyMembership: () => members.get(client.getSafeUserId())?.membership ?? KnownMembership.Leave,
+    getOrCreateFilteredTimelineSet: () => timelineSet,
     getStateEvents: (type: string) => state.get(type),
     getUnfilteredTimelineSet: () => timelineSet,
     isSpaceRoom: () => isSpace,

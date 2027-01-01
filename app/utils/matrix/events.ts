@@ -9,7 +9,7 @@ import type {
   RoomTopicEventContent,
 } from 'matrix-js-sdk/lib/types'
 
-import { EventType, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
+import { EventType, Filter, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
 
 import type { Translate } from '../i18n'
 
@@ -829,4 +829,43 @@ export function isEventShown(event: MatrixEvent, toggles: Record<TimelineToggle,
   if (!isEventRenderable(event)) return false
   const key = getTimelineToggle(event)
   return !key || toggles[key]
+}
+
+const MEMBER_TOGGLES = ['invitesKnocks', 'joinsLeaves', 'moderation', 'profile'] as const satisfies TimelineToggle[]
+export function getTimelineTypes(toggles: Record<TimelineToggle, boolean>) {
+  return [
+    EventType.RoomMessage,
+    EventType.RoomMessageEncrypted,
+    EventType.Reaction,
+    EventType.Sticker,
+    ...(MEMBER_TOGGLES.some(k => toggles[k]) ? [EventType.RoomMember] : []),
+    ...objectKeys(toggles).filter(
+      k => toggles[k] && /* skip already-processed member toggles */ !MEMBER_TOGGLES.includes(k as any),
+    ),
+  ].toSorted()
+}
+
+// sdk only searches events in unfiltered timeline. patch the function to search filtered timelines as well
+function patchFindEventById(room: Room) {
+  if (Object.hasOwn(room, 'findEventById')) return
+
+  const findEventById = room.findEventById.bind(room)
+  room.findEventById = id =>
+    findEventById(id) ??
+    room
+      .getTimelineSets()
+      .values()
+      .map(s => s.findEventById(id))
+      .find(Boolean)
+}
+
+export function getTimelineSet(room: Room, types: string[]) {
+  patchFindEventById(room)
+
+  const filter = Filter.fromJson(room.client.getUserId(), `timeline-set:${types.join(',')}`, {
+    room: {
+      timeline: { types },
+    },
+  })
+  return room.getOrCreateFilteredTimelineSet(filter)
 }

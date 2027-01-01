@@ -1,4 +1,4 @@
-import type { MatrixEvent, Room } from 'matrix-js-sdk'
+import type { EventTimelineSet, MatrixEvent, Room } from 'matrix-js-sdk'
 
 import { Direction } from 'matrix-js-sdk'
 
@@ -17,37 +17,28 @@ export function useRoomEvents(
   opts?: { isBusy?: Ref<boolean>; filter?: FilterMatrixEventPredicate | FilterMatrixEventPredicate[] },
 ) {
   const { client } = useMatrixClient()
+  const settings = useSettings()
 
   const events = shallowRef<MatrixEvent[]>([])
 
   const roomId = computed(() => room.value?.roomId)
 
-  const isFullyLoaded = computed({
-    get: () => (roomId.value ? roomEventsFullyLoadedSet.has(roomId.value) : false),
-    set: (v: boolean) => {
-      if (!roomId.value) return false
+  const types = computed(() => getTimelineTypes(settings.value.messaging.visibleEventTypes))
+  const timelineSet = computed(() => room.value && getTimelineSet(room.value, types.value))
+  const timelineKey = computed(() => roomId.value && `${roomId.value}|${types.value.join(',')}`)
 
-      if (v) roomEventsFullyLoadedSet.add(roomId.value)
-      else roomEventsFullyLoadedSet.delete(roomId.value)
-    },
-  })
+  const isFullyLoaded = computed(() => !!timelineKey.value && roomEventsFullyLoadedSet.has(timelineKey.value))
 
-  const selectEvents = (liveEvents: MatrixEvent[] | undefined) => {
-    const cloned = [...(liveEvents ?? [])]
-    return opts?.filter ? filterMatrixEvents(cloned, opts.filter) : cloned
+  const readEvents = (set = timelineSet.value) => {
+    const liveEvents = set?.getLiveTimeline().getEvents() ?? []
+    return opts?.filter ? filterMatrixEvents(liveEvents, opts.filter) : [...liveEvents]
   }
 
-  const renderableCount = () => selectEvents(room.value?.getLiveTimeline().getEvents()).length
-
-  const isBackfilled = computed(() => (roomId.value ? roomEventsBackfilledSet.has(roomId.value) : false))
-
-  const isBootstrapping = () => !isBackfilled.value && !isFullyLoaded.value
-
-  const sync = () => {
-    if (isBootstrapping()) return
-    events.value = selectEvents(room.value?.getLiveTimeline().getEvents())
+  function sync() {
+    events.value = readEvents()
   }
 
+  let latestKey: string | undefined
   const mutex = new Mutex()
   const {
     isPending: isScrolling,
@@ -55,29 +46,29 @@ export function useRoomEvents(
     mutateAsync: scrollEventsAsync,
   } = useMutation({
     mutationFn: async (dir: Direction) => {
-      if (mutex.isLocked) {
+      const set = timelineSet.value
+      const key = timelineKey.value
+      if (!set || !key) return
+
+      if (mutex.isLocked && latestKey === key) {
         await mutex.acquire()
         mutex.release()
         return
       }
 
+      latestKey = key
       await mutex.acquire()
       try {
-        const r = toValue(room)
-        if (!r) return
-
-        const targetRoomId = r.roomId
-
         if (dir === Direction.Backward) {
           try {
-            const canLoadMore = await scrollBack()
-            if (targetRoomId === roomId.value) isFullyLoaded.value = !canLoadMore
+            const canLoadMore = await scrollBack(set, key)
+            if (!canLoadMore) roomEventsFullyLoadedSet.add(key)
           } finally {
-            roomEventsBackfilledSet.add(targetRoomId)
+            roomEventsBackfilledSet.add(key)
           }
         }
 
-        if (targetRoomId === roomId.value) sync()
+        if (key === timelineKey.value) sync()
       } finally {
         mutex.release()
       }
@@ -86,15 +77,12 @@ export function useRoomEvents(
   })
 
   watch(
-    roomId,
-    id => {
-      if (!id) return
+    timelineKey,
+    key => {
+      if (!key) return
 
-      if (roomEventsBackfilledSet.has(id) || isFullyLoaded.value) {
-        sync()
-        return
-      }
-      void scrollEventsAsync(Direction.Backward)
+      sync()
+      if (!roomEventsBackfilledSet.has(key)) void scrollEventsAsync(Direction.Backward)
     },
     { immediate: true },
   )
@@ -133,13 +121,13 @@ export function useRoomEvents(
     eventVersions.set(id, (eventVersions.get(id) ?? 0) + 1)
   })
 
-  async function scrollBack() {
-    if (isFullyLoaded.value || !room.value) return false
-    if (isTestMode() && !client.value.getRoom(room.value.roomId)) return false
+  async function scrollBack(set: EventTimelineSet, key: string) {
+    if (roomEventsFullyLoadedSet.has(key)) return false
+    if (isTestMode() && !client.value.getRoom(set.room?.roomId)) return false
 
-    const tl = room.value.getLiveTimeline()
+    const tl = set.getLiveTimeline()
 
-    const prevRenderable = renderableCount()
+    const prevRenderable = readEvents(set).length
     const known = new Set(tl.getEvents().map(e => e.getId()))
 
     let canLoadMore = true
@@ -147,7 +135,7 @@ export function useRoomEvents(
     for (let attempt = 0; attempt < 7; attempt++) {
       canLoadMore = await client.value.paginateEventTimeline(tl, { backwards: true, limit })
 
-      if (!canLoadMore || renderableCount() !== prevRenderable) break
+      if (!canLoadMore || readEvents(set).length !== prevRenderable) break
 
       limit += 10
     }
