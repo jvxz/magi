@@ -1,4 +1,4 @@
-import type { Room, ImageContent } from 'matrix-js-sdk'
+import type { EventTimelineSet, Room, ImageContent } from 'matrix-js-sdk'
 import type {
   RoomAvatarEventContent,
   RoomCanonicalAliasEventContent,
@@ -9,7 +9,7 @@ import type {
   RoomTopicEventContent,
 } from 'matrix-js-sdk/lib/types'
 
-import { EventType, Filter, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
+import { Direction, EventType, Filter, GuestAccess, KnownMembership, MatrixEvent, RelationType } from 'matrix-js-sdk'
 
 import type { Translate } from '../i18n'
 
@@ -859,6 +859,19 @@ function patchFindEventById(room: Room) {
       .find(Boolean)
 }
 
+// sdk drops the pagination token of pages without matching events. this is a bug. patch the function to set
+// the token if the page has no matching events
+function patchAddEventsToTimeline(set: EventTimelineSet, filter: Filter) {
+  if (Object.hasOwn(set, 'addEventsToTimeline')) return
+
+  const { addEventsToTimeline } = set
+  set.addEventsToTimeline = (events, toStart, addToState, timeline, token) => {
+    addEventsToTimeline.call(set, events, toStart, addToState, timeline, token)
+    if (token && !filter.filterRoomTimeline(events).length)
+      timeline.setPaginationToken(token, toStart ? Direction.Backward : Direction.Forward)
+  }
+}
+
 export function getTimelineSet(room: Room, types: string[]) {
   patchFindEventById(room)
 
@@ -867,5 +880,7 @@ export function getTimelineSet(room: Room, types: string[]) {
       timeline: { types },
     },
   })
-  return room.getOrCreateFilteredTimelineSet(filter)
+  const set = room.getOrCreateFilteredTimelineSet(filter)
+  patchAddEventsToTimeline(set, filter)
+  return set
 }
